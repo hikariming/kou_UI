@@ -1,13 +1,7 @@
-import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
-import "./styles.css";
 import { App } from "./App.js";
+import { mount } from "./mount.js";
 
-const rootEl = document.getElementById("root");
-if (rootEl) {
-  createRoot(rootEl).render(
-    <StrictMode>
-      <App />
-    </StrictMode>
-  );
-}
+// The admin demo used to live at #demo/<page>
+const oldDemo = /^#\/?demo(?:\/(.*))?$/.exec(window.location.hash);
+if (oldDemo) window.location.replace(`./admin/${oldDemo[1] ? `#${oldDemo[1]}` : ""}`);
+else mount(<App />);

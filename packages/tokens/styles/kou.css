@@ -1,5 +1,5 @@
 /* ==========================================================================
-   kou_UI (扣 · 皇 · 工) — Official Standalone Stylesheet (@kou-ui/tokens/styles.css)
+   kou_UI — Official Standalone Stylesheet (@kou-ui/tokens/styles.css)
    Framework-agnostic CSS Tokens + Primitives for React, Vue 3, Next.js & HTML
    ========================================================================== */
 
@@ -10,139 +10,109 @@
   }
 }
 
-/* 1. Default Official Theme: 京漆朱印 (Kyoto Lacquer & Vermilion) */
+/* Light */
 .kou-root,
-[data-kou-theme="kyoto-vermilion"],
-[data-ui-theme="kyoto-vermilion"] {
+[data-kou-theme="kou-light"],
+[data-ui-theme="kou-light"] {
+  color-scheme: light;
   --sh-bg: #111317;
-  --sh-fg: #f3f4f6;
-  --sh-muted: rgba(243, 244, 246, 0.62);
-  --sh-subtle: rgba(243, 244, 246, 0.38);
+  --sh-fg: #f2f3f5;
+  --sh-muted: rgba(242, 243, 245, 0.62);
+  --sh-subtle: rgba(242, 243, 245, 0.38);
   --sh-surface: rgba(255, 255, 255, 0.045);
   --sh-hover: rgba(255, 255, 255, 0.06);
   --sh-active: rgba(255, 255, 255, 0.105);
   --sh-line: rgba(255, 255, 255, 0.09);
-  --sh-indicator: #b83b2a;
-
+  --sh-indicator: #f2f3f5;
   --vp-bg: #ffffff;
   --vp-margin: 8px 8px 8px 0;
   --vp-sheet-radius: 10px;
-  --vp-shadow: 0 4px 16px rgba(0, 0, 0, 0.22), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --vp-shadow: 0 4px 16px rgba(0,0,0,0.22), 0 0 0 1px rgba(255,255,255,0.08);
   --vp-well: #f7f8f8;
-  --vp-hover: #f4f5f6;
-
-  --ink-1: #15181e;
-  --ink-2: #525a66;
-  --ink-3: #868e9b;
+  --vp-hover: #f4f5f5;
+  --vp-raised: #ffffff;
+  --shadow-card: 0 1px 2px rgba(15,23,42,0.04), 0 2px 8px -2px rgba(15,23,42,0.04);
+  --shadow-pop: 0 2px 6px rgba(15,23,42,0.05), 0 12px 32px -4px rgba(15,23,42,0.14);
+  --shadow-modal: 0 4px 12px rgba(15,23,42,0.06), 0 24px 64px -8px rgba(15,23,42,0.24);
+  --ink-1: #1a1c21;
+  --ink-2: #565b66;
+  --ink-3: #767c88;
   --rule: rgba(15, 23, 42, 0.08);
   --rule-strong: rgba(15, 23, 42, 0.17);
-
-  --accent: #b83b2a;
-  --accent-fg: #ffffff;
-  --mark-alert: #b83b2a;
-
-  --code-bg: #14171c;
-  --code-fg: #ecedf0;
-  --code-hl: rgba(220, 76, 56, 0.24);
-
-  --h1: #f9efee;
-  --h2: #edccc8;
-  --h3: #dda199;
-  --h4: #cc7266;
-  --h5: #b83b2a;
-
-  --panel-radius: 8px;
-  --ctrl-radius: 6px;
-  --chip-radius: 4px;
-  --heat-radius: 2px;
-}
-
-/* 2. Official Theme II: 重工蓝印 (Imperial Iron & Blueprint) */
-[data-kou-theme="imperial-prussian"],
-[data-ui-theme="imperial-prussian"] {
-  --sh-bg: #0c1726;
-  --sh-fg: #f3f4f6;
-  --sh-muted: rgba(243, 244, 246, 0.62);
-  --sh-subtle: rgba(243, 244, 246, 0.38);
-  --sh-surface: rgba(255, 255, 255, 0.045);
-  --sh-hover: rgba(255, 255, 255, 0.06);
-  --sh-active: rgba(255, 255, 255, 0.105);
-  --sh-line: rgba(255, 255, 255, 0.09);
-  --sh-indicator: #1f5573;
-
-  --vp-bg: #f6f8fb;
-  --vp-margin: 8px 8px 8px 0;
-  --vp-sheet-radius: 10px;
-  --vp-shadow: 0 4px 16px rgba(0, 0, 0, 0.22), 0 0 0 1px rgba(255, 255, 255, 0.08);
-  --vp-well: #eef0f4;
-  --vp-hover: #ebedf1;
-
-  --ink-1: #15181e;
-  --ink-2: #525a66;
-  --ink-3: #868e9b;
-  --rule: rgba(15, 23, 42, 0.08);
-  --rule-strong: rgba(15, 23, 42, 0.17);
-
   --accent: #1f5573;
   --accent-fg: #ffffff;
-  --mark-alert: #b83b2a;
-
-  --code-bg: #14171c;
-  --code-fg: #ecedf0;
-  --code-hl: rgba(220, 76, 56, 0.24);
-
-  --h1: #e5eff5;
-  --h2: #bed5e3;
-  --h3: #8baec3;
-  --h4: #55829c;
+  --accent-hover: #2d6280;
+  --accent-press: #0e4764;
+  --accent-ink: #1f5573;
+  --accent-soft: #e6f0f6;
+  --mark-alert: #c8372d;
+  --code-bg: #1a1c21;
+  --code-fg: #eceef1;
+  --code-hl: rgba(214, 69, 56, 0.3);
+  --h1: #ebf3f8;
+  --h2: #c7ddec;
+  --h3: #93b7ce;
+  --h4: #5d8aa6;
   --h5: #1f5573;
-
+  --s1: #0c6b97;
+  --s2: #d9951a;
+  --s3: #8a5fa8;
+  --s4: #c4553b;
+  --s5: #0f957d;
   --panel-radius: 8px;
   --ctrl-radius: 6px;
   --chip-radius: 4px;
   --heat-radius: 2px;
 }
 
-/* 3. Official Theme III: 玄铁金继 (Kurogane & Brass Kintsugi) */
-[data-kou-theme="graphite-amber"],
-[data-ui-theme="graphite-amber"] {
+/* Dark */
+[data-kou-theme="kou-dark"],
+[data-ui-theme="kou-dark"] {
+  color-scheme: dark;
   --sh-bg: #08090b;
-  --sh-fg: #f3f4f6;
-  --sh-muted: rgba(243, 244, 246, 0.62);
-  --sh-subtle: rgba(243, 244, 246, 0.38);
+  --sh-fg: #f2f3f5;
+  --sh-muted: rgba(242, 243, 245, 0.62);
+  --sh-subtle: rgba(242, 243, 245, 0.38);
   --sh-surface: rgba(255, 255, 255, 0.045);
   --sh-hover: rgba(255, 255, 255, 0.06);
   --sh-active: rgba(255, 255, 255, 0.105);
   --sh-line: rgba(255, 255, 255, 0.09);
-  --sh-indicator: #c88723;
-
-  --vp-bg: #17191e;
+  --sh-indicator: #f2f3f5;
+  --vp-bg: #17181c;
   --vp-margin: 8px 8px 8px 0;
   --vp-sheet-radius: 10px;
-  --vp-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 0 0 1px rgba(255, 255, 255, 0.07);
-  --vp-well: #222429;
-  --vp-hover: #27292d;
-
-  --ink-1: #f2f4f7;
-  --ink-2: #9ca3af;
-  --ink-3: #6b7280;
+  --vp-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 0 0 1px rgba(255,255,255,0.07);
+  --vp-well: #222327;
+  --vp-hover: #27282b;
+  --vp-raised: #242528;
+  --shadow-card: inset 0 1px 0 rgba(255,255,255,0.04);
+  --shadow-pop: inset 0 1px 0 rgba(255,255,255,0.06), 0 2px 6px rgba(0,0,0,0.3), 0 12px 32px -4px rgba(0,0,0,0.5);
+  --shadow-modal: inset 0 1px 0 rgba(255,255,255,0.06), 0 24px 64px -8px rgba(0,0,0,0.65);
+  --ink-1: #f2f3f5;
+  --ink-2: #a3a8b3;
+  --ink-3: #7d838f;
   --rule: rgba(255, 255, 255, 0.075);
   --rule-strong: rgba(255, 255, 255, 0.17);
-
-  --accent: #c88723;
-  --accent-fg: #111317;
+  --accent: #5a9cc2;
+  --accent-fg: #1a1c21;
+  --accent-hover: #68aad1;
+  --accent-press: #4b8db2;
+  --accent-ink: #5a9cc2;
+  --accent-soft: #182832;
   --mark-alert: #f0715f;
-
-  --code-bg: #0f1014;
-  --code-fg: #ecedf0;
-  --code-hl: rgba(220, 76, 56, 0.24);
-
-  --h1: #29241e;
-  --h2: #45361f;
-  --h3: #6c4e20;
-  --h4: #966922;
-  --h5: #c88723;
-
+  --code-bg: #0f1012;
+  --code-fg: #eceef1;
+  --code-hl: rgba(214, 69, 56, 0.3);
+  --h1: #1a242b;
+  --h2: #213845;
+  --h3: #2c546b;
+  --h4: #3e7594;
+  --h5: #5a9cc2;
+  --s1: #4a9dcb;
+  --s2: #c9932a;
+  --s3: #b07ccc;
+  --s4: #cf6449;
+  --s5: #2f9b88;
   --panel-radius: 8px;
   --ctrl-radius: 6px;
   --chip-radius: 4px;
@@ -154,7 +124,9 @@
    ========================================================================== */
 .kou-tabular,
 .tabular {
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
   font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
 }
 
 .kou-shell {
@@ -175,8 +147,77 @@
 @media (max-width: 1023px) {
   .kou-viewport {
     margin: 0 !important;
-    border-radius: 0 !important;
+    border-bottom-left-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
   }
+}
+
+.kou-viewport.is-under-bar {
+  margin-left: 8px;
+  margin-top: 0;
+}
+
+.kou-sheet-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background-color: var(--vp-bg);
+  border-bottom: 1px solid var(--rule);
+}
+
+/* A block of content on the sheet: one rule above, no frame */
+.kou-section {
+  border-top: 1px solid var(--rule-strong);
+}
+
+.kou-stack > .kou-section:first-child {
+  border-top: 0;
+}
+
+.kou-side-search {
+  color: var(--sh-muted);
+  background-color: var(--sh-surface);
+  border: 1px solid var(--sh-line);
+  border-radius: var(--ctrl-radius);
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.kou-side-search:hover {
+  color: var(--sh-fg);
+  background-color: var(--sh-hover);
+}
+
+.kou-side-scroll {
+  scrollbar-width: none;
+}
+
+.kou-menu .kou-nav-item {
+  height: 29px;
+  margin-bottom: 1px;
+}
+
+.kou-drawer .kou-menu,
+.kou-drawer .kou-menu .kou-nav-item {
+  font-size: 14px;
+}
+
+.kou-drawer .kou-menu .kou-nav-item {
+  height: 38px;
+}
+
+/* Children hang off a hairline; the current one marks its place on it */
+.kou-nav-sub {
+  margin: 2px 0 6px 17px;
+  padding-left: 8px;
+  border-left: 1px solid var(--sh-line);
+}
+
+.kou-nav-sub .kou-nav-item::before {
+  left: -9px !important;
+}
+
+.kou-nav-item.is-open {
+  color: var(--sh-fg);
 }
 
 .kou-nav-item {
@@ -210,43 +251,83 @@
   background-color: var(--sh-indicator);
 }
 
-/* Sole Filled Primary CTA Button */
+/* The one filled button on a page */
+.kou-btn-primary,
+.kou-btn-secondary,
+.kou-btn-ghost {
+  border: 1px solid transparent;
+  border-radius: var(--ctrl-radius);
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease, box-shadow 0.12s ease;
+}
+
 .kou-btn-primary {
   background-color: var(--accent);
   color: var(--accent-fg);
-  border: 1px solid transparent;
-  border-radius: var(--ctrl-radius);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 1px 2px rgba(0, 0, 0, 0.16);
-  transition: opacity 0.12s ease, transform 0.08s ease;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 0 0 1px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(15, 23, 42, 0.18);
 }
 
 .kou-btn-primary:hover:not(:disabled) {
-  opacity: 0.92;
+  background-color: var(--accent-hover);
+}
+
+.kou-btn-primary:active:not(:disabled) {
+  background-color: var(--accent-press);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.24);
 }
 
 .kou-btn-secondary {
-  background-color: transparent;
+  background-color: var(--vp-raised);
   color: var(--ink-1);
-  border: 1px solid var(--rule-strong);
-  border-radius: var(--ctrl-radius);
-  transition: background-color 0.12s ease;
+  border-color: var(--rule-strong);
+  box-shadow: 0 1px 1px rgba(15, 23, 42, 0.04);
 }
 
 .kou-btn-secondary:hover:not(:disabled) {
+  background-color: var(--vp-well);
+  border-color: var(--ink-3);
+}
+
+.kou-btn-secondary:active:not(:disabled) {
   background-color: var(--vp-hover);
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.08);
 }
 
 .kou-btn-ghost {
   background-color: transparent;
   color: var(--ink-2);
-  border: 1px solid transparent;
-  border-radius: var(--ctrl-radius);
-  transition: background-color 0.12s ease, color 0.12s ease;
 }
 
 .kou-btn-ghost:hover:not(:disabled) {
   background-color: var(--vp-hover);
   color: var(--ink-1);
+}
+
+.kou-btn-ghost:active:not(:disabled) {
+  background-color: var(--rule);
+}
+
+/* Keyboard focus looks the same everywhere */
+:where(.kou-root) :where(button, a, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 2px;
+}
+
+.is-loading > :not(.kou-spinner) {
+  visibility: hidden;
+}
+
+.kou-spinner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 1.75px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: kou-spin 0.7s linear infinite;
+}
+
+@keyframes kou-spin {
+  to { transform: rotate(360deg); }
 }
 
 /* Hairline Monochrome Ink Chip (Zero Confetti Badge Soup) */
@@ -255,19 +336,526 @@
   color: var(--ink-2);
   border-radius: var(--chip-radius);
   background-color: transparent;
+  white-space: nowrap;
 }
 
 .kou-input {
-  background-color: transparent;
+  background-color: var(--vp-bg);
   color: var(--ink-1);
   border: 1px solid var(--rule-strong);
   border-radius: var(--ctrl-radius);
   outline: none;
-  transition: border-color 0.12s ease;
+  transition: border-color 0.12s ease, box-shadow 0.12s ease;
 }
 
-.kou-input:focus {
-  border-color: var(--ink-1);
+.kou-input:hover:not(:disabled) {
+  border-color: var(--ink-3);
+}
+
+.kou-input:focus,
+.kou-input:focus-within,
+.kou-input[data-open] {
+  border-color: var(--accent-ink);
+  outline: none;
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.kou-input:disabled {
+  background-color: var(--vp-well);
+  color: var(--ink-3);
+  cursor: not-allowed;
+}
+
+/* One-line controls and medium buttons share a height, so rows line up */
+.kou-control {
+  height: 34px;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.kou-caret {
+  color: var(--ink-3);
+  transition: transform 0.16s ease;
+}
+
+[data-open] > .kou-caret {
+  transform: rotate(180deg);
+}
+
+.kou-input[aria-invalid="true"],
+.kou-input:has([aria-invalid="true"]) {
+  border-color: var(--mark-alert);
+}
+
+.kou-input[aria-invalid="true"]:is(:focus, [data-open]),
+.kou-input:has([aria-invalid="true"]):focus-within {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--mark-alert) 16%, transparent);
+}
+
+.kou-input option {
+  background-color: var(--vp-bg);
+  color: var(--ink-1);
+}
+
+.kou-drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(480px, 100vw);
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: var(--vp-bg);
+  color: var(--ink-1);
+  box-shadow: -12px 0 40px rgba(0, 0, 0, 0.18);
+}
+
+.kou-modal {
+  margin: auto;
+  width: min(520px, calc(100vw - 32px));
+  max-height: calc(100dvh - 64px);
+  padding: 0;
+  border: 0;
+  border-radius: var(--panel-radius);
+  background-color: var(--vp-raised);
+  color: var(--ink-1);
+  box-shadow: var(--shadow-modal);
+}
+
+.kou-popover {
+  background-color: var(--vp-raised);
+  color: var(--ink-1);
+  border: 1px solid var(--rule);
+  border-radius: var(--panel-radius);
+  box-shadow: var(--shadow-pop);
+}
+
+/* Positioned by script, drawn in the browser's top layer */
+.kou-floating {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 0;
+  max-width: calc(100vw - 16px);
+  overflow: auto;
+  font-size: 13px;
+  font-weight: 400;
+  text-align: left;
+  z-index: 60;
+  animation: kou-drop 0.14s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.kou-floating[data-side="top"] {
+  animation-name: kou-rise;
+}
+
+@keyframes kou-drop {
+  from { opacity: 0; transform: translateY(-4px); }
+}
+
+@keyframes kou-rise {
+  from { opacity: 0; transform: translateY(4px); }
+}
+
+.kou-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px 6px 10px;
+  line-height: 20px;
+  border-radius: var(--chip-radius);
+  cursor: pointer;
+}
+
+.kou-option[data-active] {
+  background-color: var(--vp-hover);
+}
+
+.kou-option[aria-selected="true"] {
+  font-weight: 600;
+}
+
+.kou-option[aria-disabled] {
+  color: var(--ink-3);
+  cursor: not-allowed;
+}
+
+.kou-swatch {
+  display: inline-block;
+  flex-shrink: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink-1) 18%, transparent);
+}
+
+.kou-shell .kou-menu-item > .kou-swatch {
+  box-shadow: 0 0 0 1.5px var(--sh-muted);
+}
+
+.kou-accent-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 0 6px;
+  font-size: 12px;
+  color: var(--ink-2);
+  border-radius: var(--ctrl-radius);
+  cursor: pointer;
+}
+
+.kou-accent-option:hover {
+  background-color: var(--vp-hover);
+}
+
+.kou-accent-option[aria-pressed="true"] {
+  color: var(--ink-1);
+  font-weight: 600;
+}
+
+.kou-accent-option[aria-pressed="true"] > .kou-swatch {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 2px;
+}
+
+/* Calendar day. The band is the range, the inner square is the day itself. */
+.kou-day {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-1);
+  cursor: pointer;
+}
+
+.kou-day > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 6px;
+  border-radius: var(--ctrl-radius);
+  transition: background-color 0.1s ease;
+}
+
+.kou-day:hover:not(:disabled) > span {
+  background-color: var(--vp-hover);
+}
+
+.kou-day[data-range] {
+  background: linear-gradient(var(--accent-soft), var(--accent-soft)) center / 100% 32px no-repeat;
+}
+
+.kou-day[data-range="start"] {
+  background-size: 50% 32px;
+  background-position: right center;
+}
+
+.kou-day[data-range="end"] {
+  background-size: 50% 32px;
+  background-position: left center;
+}
+
+.kou-day[data-outside] {
+  color: var(--ink-3);
+}
+
+.kou-day[aria-current="date"] > span {
+  box-shadow: inset 0 0 0 1px var(--rule-strong);
+  font-weight: 600;
+}
+
+.kou-day[data-range="middle"]:hover > span {
+  background-color: transparent;
+  box-shadow: inset 0 0 0 1px var(--accent-ink);
+}
+
+.kou-day[aria-pressed="true"] > span,
+.kou-day[aria-pressed="true"]:hover > span {
+  background-color: var(--accent);
+  color: var(--accent-fg);
+  font-weight: 600;
+}
+
+.kou-day:disabled {
+  color: var(--ink-3);
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.kou-day:focus-visible {
+  outline: none !important;
+}
+
+.kou-day:focus-visible > span {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 1px;
+}
+
+.kou-checkbox {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  background-color: var(--vp-bg);
+  border: 1px solid var(--ink-3);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.kou-checkbox:hover:not(:disabled) {
+  border-color: var(--accent-ink);
+}
+
+.kou-checkbox:checked,
+.kou-checkbox:indeterminate {
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+
+.kou-checkbox:checked::before {
+  content: "";
+  width: 9px;
+  height: 5px;
+  margin-top: -3px;
+  border: solid var(--accent-fg);
+  border-width: 0 0 1.75px 1.75px;
+  transform: rotate(-45deg);
+}
+
+.kou-checkbox:indeterminate::before {
+  content: "";
+  width: 8px;
+  height: 1.75px;
+  margin: 0;
+  border: 0;
+  background-color: var(--accent-fg);
+  transform: none;
+}
+
+.kou-checkbox:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 2px;
+}
+
+.kou-checkbox:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.kou-table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.kou-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: 38px;
+  padding: 0 12px;
+  background-color: var(--vp-well);
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.kou-table th:first-child {
+  padding-left: 16px;
+  border-top-left-radius: var(--ctrl-radius);
+}
+
+.kou-table th:last-child {
+  padding-right: 16px;
+  border-top-right-radius: var(--ctrl-radius);
+}
+
+.kou-table td {
+  height: 46px;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--rule);
+  transition: background-color 0.1s ease;
+}
+
+.kou-table td:first-child {
+  padding-left: 16px;
+}
+
+.kou-table td:last-child {
+  padding-right: 16px;
+}
+
+.kou-table :is(th, td) > label:has(> .kou-checkbox:only-child) {
+  display: flex;
+}
+
+.kou-table tbody tr:hover > td {
+  background-color: var(--vp-well);
+}
+
+.kou-table tbody tr:is(.is-checked, .is-selected) > td {
+  background-color: color-mix(in srgb, var(--accent-soft) 50%, transparent);
+}
+
+.kou-table tbody tr.is-selected > td:first-child {
+  box-shadow: inset 2px 0 0 var(--accent-ink);
+}
+
+.kou-table tbody tr:focus-visible {
+  outline-offset: -2px;
+}
+
+.kou-th-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.kou-th-button:hover {
+  color: var(--ink-1);
+}
+
+.kou-sort {
+  fill: var(--ink-3);
+  opacity: 0.55;
+}
+
+.kou-sort[data-direction] {
+  opacity: 1;
+}
+
+.kou-sort[data-direction] path {
+  opacity: 0.35;
+}
+
+.kou-sort[data-direction="up"] path:first-child,
+.kou-sort[data-direction="down"] path:last-child {
+  fill: var(--accent-ink);
+  opacity: 1;
+}
+
+.kou-skeleton {
+  display: block;
+  height: 10px;
+  border-radius: 3px;
+  background-color: var(--vp-hover);
+  animation: kou-pulse 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes kou-pulse {
+  to { opacity: 0.45; }
+}
+
+.kou-page {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 6px;
+  border-radius: var(--ctrl-radius);
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.kou-page:hover:not(:disabled) {
+  background-color: var(--vp-hover);
+  color: var(--ink-1);
+}
+
+.kou-page[aria-current="page"] {
+  background-color: var(--accent-soft);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.kou-page:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* Charts draw themselves once, then stay still */
+.kou-tooltip {
+  transition: transform 0.14s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.kou-reveal {
+  transform-origin: left;
+  animation: kou-reveal 0.6s cubic-bezier(0.3, 0, 0.1, 1);
+}
+
+@keyframes kou-reveal {
+  from { transform: scaleX(0); }
+}
+
+.kou-grow {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: kou-grow 0.36s cubic-bezier(0.2, 0, 0, 1) backwards;
+}
+
+@keyframes kou-grow {
+  from { transform: scaleY(0); }
+}
+
+.kou-card {
+  background-color: var(--vp-bg);
+  color: var(--ink-1);
+  border: 1px solid var(--rule);
+  border-radius: var(--panel-radius);
+  box-shadow: var(--shadow-card);
+}
+
+/* Reuses menu and header styles on the content background */
+.kou-on-canvas,
+.kou-drawer {
+  --sh-bg: var(--vp-bg);
+  --sh-fg: var(--ink-1);
+  --sh-muted: var(--ink-2);
+  --sh-subtle: var(--ink-3);
+  --sh-surface: var(--vp-well);
+  --sh-hover: var(--vp-hover);
+  --sh-active: var(--vp-hover);
+  --sh-line: var(--rule);
+  --sh-indicator: var(--accent-ink);
+}
+
+.kou-menu-item {
+  color: var(--sh-muted);
+  border-radius: var(--ctrl-radius);
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.kou-menu-item:hover {
+  background-color: var(--sh-hover);
+  color: var(--sh-fg);
+}
+
+.kou-menu-item.is-open {
+  color: var(--sh-fg);
+}
+
+.kou-menu-item[aria-current="page"] {
+  background-color: var(--sh-active);
+  color: var(--sh-fg);
+  font-weight: 600;
+}
+
+.kou-modal::backdrop,
+.kou-drawer::backdrop {
+  background-color: rgba(9, 10, 14, 0.4);
 }
 
 .kou-input::placeholder {

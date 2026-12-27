@@ -2,17 +2,15 @@ export type KouShellMode = "inset" | "flush";
 export type KouIndicatorMode = "accent" | "ink";
 export type KouRadiusScale = "sharp" | "crisp" | "soft";
 
-export type KouOfficialThemeId =
-  | "kyoto-vermilion"
-  | "imperial-prussian"
-  | "graphite-amber";
+export type KouThemeMode = "light" | "dark";
+export type KouOfficialThemeId = "kou-light" | "kou-dark";
 
 export interface KouThemeSeeds {
   /** Outer shell / sidebar tray background hex (e.g. "#111317") */
   sidebar: string;
   /** Main viewport sheet background hex (e.g. "#ffffff") */
   canvas: string;
-  /** Sole primary CTA & data-ink accent hex (e.g. "#b83b2a") */
+  /** Sole primary CTA & data-ink accent hex (e.g. "#1f5573") */
   accent: string;
   /** Floating inset sheet vs flush split layout (default: "inset") */
   shellMode?: KouShellMode;
@@ -20,6 +18,14 @@ export interface KouThemeSeeds {
   indicatorMode?: KouIndicatorMode;
   /** Geometric radius scale (default: "crisp" = 6px) */
   radius?: KouRadiusScale;
+}
+
+/** One accent colour, tuned separately for light and dark backgrounds. */
+export interface KouAccentPreset {
+  id: string;
+  name: string;
+  light: string;
+  dark: string;
 }
 
 export interface KouColorSwatch {
@@ -30,6 +36,7 @@ export interface KouColorSwatch {
 
 export interface KouThemePreset {
   id: KouOfficialThemeId;
+  mode: KouThemeMode;
   name: string;
   nameEn: string;
   tagline: string;
@@ -53,6 +60,11 @@ export interface KouDerivedTokens {
   "--vp-shadow": string;
   "--vp-well": string;
   "--vp-hover": string;
+  "--vp-raised": string;
+
+  "--shadow-card": string;
+  "--shadow-pop": string;
+  "--shadow-modal": string;
 
   "--ink-1": string;
   "--ink-2": string;
@@ -62,6 +74,10 @@ export interface KouDerivedTokens {
 
   "--accent": string;
   "--accent-fg": string;
+  "--accent-hover": string;
+  "--accent-press": string;
+  "--accent-ink": string;
+  "--accent-soft": string;
   "--mark-alert": string;
 
   "--code-bg": string;
@@ -73,6 +89,12 @@ export interface KouDerivedTokens {
   "--h3": string;
   "--h4": string;
   "--h5": string;
+
+  "--s1": string;
+  "--s2": string;
+  "--s3": string;
+  "--s4": string;
+  "--s5": string;
 
   "--panel-radius": string;
   "--ctrl-radius": string;

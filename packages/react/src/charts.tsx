@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 export interface KouTrendPoint {
   label: string;
@@ -29,9 +29,22 @@ export function KouTrendChart({
 }: KouTrendChartProps) {
   const [hoverIdx, setHoverIdx] = useState<number>(Math.max(0, points.length - 1));
 
+  // Draw at the container's real width so the chart fills it and text stays 12px
+  const frameRef = useRef<HTMLDivElement>(null);
+  const [width, setWidth] = useState(520);
+  useEffect(() => {
+    const el = frameRef.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(([entry]) => {
+      setWidth(Math.max(240, Math.round(entry.contentRect.width)));
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   const geometry = useMemo(() => {
     const xStart = 36;
-    const xEnd = 502;
+    const xEnd = width - 18;
     const yTop = 20;
     const yBottom = 130;
     const spanX = points.length > 1 ? (xEnd - xStart) / (points.length - 1) : 0;
@@ -71,7 +84,7 @@ export function KouTrendChart({
       yTop,
       yBottom
     };
-  }, [points, maxValue, thresholdValue]);
+  }, [points, maxValue, thresholdValue, width]);
 
   const activePoint = points[hoverIdx] ?? points[points.length - 1];
   const readoutText =
@@ -80,9 +93,9 @@ export function KouTrendChart({
 
   const tickIndices = useMemo(() => {
     if (points.length <= 5) return points.map((_, i) => i);
-    const step = Math.max(1, Math.floor((points.length - 1) / 4));
+    const step = Math.max(1, Math.ceil((points.length - 1) / 4));
     const indices: number[] = [];
-    for (let i = 0; i < points.length - 1; i += step) {
+    for (let i = 0; i < points.length - 1 - step / 2; i += step) {
       indices.push(i);
     }
     indices.push(points.length - 1);
@@ -111,7 +124,7 @@ export function KouTrendChart({
             </span>
           ) : null}
           <span
-            className="font-mono font-semibold kou-tabular"
+            className="font-semibold kou-tabular"
             style={{ color: "var(--ink-1)" }}
           >
             {readoutText}
@@ -119,12 +132,12 @@ export function KouTrendChart({
         </div>
       </div>
 
-      <div className="w-full overflow-x-auto">
-        <svg viewBox="0 0 520 154" className="w-full min-w-[320px] h-[154px] overflow-visible">
+      <div ref={frameRef} className="w-full overflow-x-auto">
+        <svg width={width} height={154} viewBox={`0 0 ${width} 154`} className="block">
           <line
             x1="28"
             y1={geometry.yTop}
-            x2="508"
+            x2={width - 12}
             y2={geometry.yTop}
             stroke="currentColor"
             style={{ color: "var(--rule)" }}
@@ -133,7 +146,7 @@ export function KouTrendChart({
           <line
             x1="28"
             y1={geometry.yThreshold}
-            x2="508"
+            x2={width - 12}
             y2={geometry.yThreshold}
             stroke="currentColor"
             strokeDasharray="2 3"
@@ -143,7 +156,7 @@ export function KouTrendChart({
           <line
             x1="28"
             y1={geometry.yBottom}
-            x2="508"
+            x2={width - 12}
             y2={geometry.yBottom}
             stroke="currentColor"
             style={{ color: "var(--rule-strong)" }}
@@ -153,7 +166,7 @@ export function KouTrendChart({
           <text
             x="0"
             y={geometry.yTop + 4}
-            className="font-mono"
+            className="kou-tabular"
             style={{ fill: "var(--ink-3)", fontSize: "12px" }}
           >
             {maxValue}
@@ -161,7 +174,7 @@ export function KouTrendChart({
           <text
             x="6"
             y={geometry.yThreshold + 4}
-            className="font-mono"
+            className="kou-tabular"
             style={{ fill: "var(--ink-2)", fontSize: "12px" }}
           >
             {thresholdValue}
@@ -169,7 +182,7 @@ export function KouTrendChart({
           <text
             x="12"
             y={geometry.yBottom + 4}
-            className="font-mono"
+            className="kou-tabular"
             style={{ fill: "var(--ink-3)", fontSize: "12px" }}
           >
             0
@@ -225,7 +238,7 @@ export function KouTrendChart({
                 x={c.x}
                 y="149"
                 textAnchor="middle"
-                className="font-mono"
+                className="kou-tabular"
                 style={{ fill: "var(--ink-3)", fontSize: "12px" }}
               >
                 {c.pt.label}
@@ -270,7 +283,7 @@ export function KouMonochromeHeatmap({
     <div className="flex flex-col justify-between space-y-3 min-w-0">
       <div className="flex items-center justify-between gap-2 text-xs">
         <span className="font-semibold">{title}</span>
-        <span className="font-mono kou-tabular" style={{ color: "var(--ink-2)" }}>
+        <span className="kou-tabular" style={{ color: "var(--ink-2)" }}>
           {readout}
         </span>
       </div>
@@ -285,7 +298,7 @@ export function KouMonochromeHeatmap({
               {row.label}
             </span>
             <div
-              className="grid gap-1.5 flex-1 min-w-[210px]"
+              className="grid gap-1.5 flex-1 min-w-[160px]"
               style={{
                 gridTemplateColumns: `repeat(${Math.max(1, row.levels.length)}, minmax(0, 1fr))`
               }}

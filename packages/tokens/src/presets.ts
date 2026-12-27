@@ -1,62 +1,82 @@
-import type { KouColorSwatch, KouOfficialThemeId, KouThemePreset } from "./types.js";
+import { getContrastRatio, hexToOklch, normalizeHex, oklchToHex } from "./color-math.js";
+import type { KouAccentPreset, KouColorSwatch, KouOfficialThemeId, KouThemeMode, KouThemePreset } from "./types.js";
 
-/**
- * 3 Official Built-in Themes of kou_UI (扣 · 皇 · 工)
- * Combining Kyoto Imperial Lacquer/Seal Elegance with Industrial Instrument Precision.
- */
+/** One official theme in two modes. */
 export const KOU_OFFICIAL_THEMES: readonly KouThemePreset[] = [
   {
-    id: "kyoto-vermilion",
-    name: "京漆朱印",
-    nameEn: "Kyoto Lacquer & Vermilion",
-    tagline: "默认旗舰：曜石黑漆侧栏 × 奉书纯白纸视口 × 皇室朱砂唯一印记，典雅克制且极具东方秩序定力。",
+    id: "kou-light",
+    mode: "light",
+    name: "亮色",
+    nameEn: "Light",
+    tagline: "默认主题。白色内容区，近黑底框，钢青主题色。",
     seeds: {
       sidebar: "#111317",
       canvas: "#ffffff",
-      accent: "#b83b2a",
-      shellMode: "inset",
-      indicatorMode: "accent",
-      radius: "crisp"
-    }
-  },
-  {
-    id: "imperial-prussian",
-    name: "重工蓝印",
-    nameEn: "Imperial Iron & Blueprint",
-    tagline: "工程冷钢：深海锻铁外托盘 × 白磁素瓷冷白视口 × 近代重工蓝图钢青，适合高密度架构与核心业务台账。",
-    seeds: {
-      sidebar: "#0c1726",
-      canvas: "#f6f8fb",
       accent: "#1f5573",
       shellMode: "inset",
-      indicatorMode: "accent",
+      indicatorMode: "ink",
       radius: "crisp"
     }
   },
   {
-    id: "graphite-amber",
-    name: "玄铁金继",
-    nameEn: "Kurogane & Brass Kintsugi",
-    tagline: "暗夜仪器：真漆纯墨底壳 × 玄铁暗曜视口（顶边 1px 镜面高光）× 金继黄铜琥珀单色刻度，零廉价霓虹感。",
+    id: "kou-dark",
+    mode: "dark",
+    name: "暗色",
+    nameEn: "Dark",
+    tagline: "深灰内容区，钢青主题色，适合夜间和暗光环境。",
     seeds: {
       sidebar: "#08090b",
-      canvas: "#17191e",
-      accent: "#c88723",
+      canvas: "#17181c",
+      accent: "#5a9cc2",
       shellMode: "inset",
-      indicatorMode: "accent",
+      indicatorMode: "ink",
       radius: "crisp"
     }
   }
 ] as const;
 
-export const KOU_DEFAULT_THEME_ID: KouOfficialThemeId = "kyoto-vermilion";
+export const KOU_DEFAULT_THEME_ID: KouOfficialThemeId = "kou-light";
 
 export function getOfficialTheme(id: KouOfficialThemeId): KouThemePreset {
   const found = KOU_OFFICIAL_THEMES.find((preset) => preset.id === id);
   return found ?? KOU_OFFICIAL_THEMES[0];
 }
 
+/** Accent colours to choose from. The first one is the default. */
+export const KOU_ACCENTS: readonly KouAccentPreset[] = [
+  { id: "steel", name: "钢青", light: "#1f5573", dark: "#5a9cc2" },
+  { id: "indigo", name: "深蓝", light: "#1b3f8b", dark: "#5584e0" },
+  { id: "blue", name: "亮蓝", light: "#2457e6", dark: "#6a94ff" },
+  { id: "green", name: "绿色", light: "#0b7350", dark: "#35b085" },
+  { id: "violet", name: "紫色", light: "#5a41cf", dark: "#9583f5" },
+  { id: "red", name: "红色", light: "#bf3324", dark: "#f0796a" },
+  { id: "orange", name: "橙色", light: "#b04c06", dark: "#ee9550" },
+  { id: "ink", name: "黑色", light: "#22252b", dark: "#dfe2e8" }
+] as const;
+
+/** The preset a colour belongs to, in either mode */
+export function findAccent(hex: string): KouAccentPreset | undefined {
+  const value = normalizeHex(hex);
+  return KOU_ACCENTS.find((accent) => accent.light === value || accent.dark === value);
+}
+
+/** The same accent for the other mode. Unknown colours are lightened until they show on dark. */
+export function accentForMode(hex: string, mode: KouThemeMode): string {
+  const preset = findAccent(hex);
+  if (preset) return preset[mode];
+  const value = normalizeHex(hex);
+  if (mode === "light") return value;
+  const color = hexToOklch(value);
+  let result = value;
+  for (let l = color.l; l < 1 && getContrastRatio(result, "#17181c") < 4.6; l += 0.02) {
+    result = oklchToHex({ ...color, l });
+  }
+  return result;
+}
+
 export const KOU_SIDEBAR_SWATCHES: readonly KouColorSwatch[] = [
+  { name: "近黑", hex: "#16181d", group: "carbon" },
+  { name: "深黑", hex: "#0e0f12", group: "carbon" },
   { name: "曜石碳黑", hex: "#111317", group: "carbon" },
   { name: "纯墨极黑", hex: "#08090b", group: "carbon" },
   { name: "星夜靛黑", hex: "#13141c", group: "carbon" },
@@ -82,6 +102,7 @@ export const KOU_CANVAS_SWATCHES: readonly KouColorSwatch[] = [
   { name: "羊皮暖米", hex: "#f5f2ea" },
   { name: "青瓷微白", hex: "#f3f7f5" },
   { name: "建筑微灰", hex: "#f1f3f6" },
+  { name: "深灰", hex: "#17181c" },
   { name: "暗曜碳灰", hex: "#17191e" },
   { name: "深空玄黑", hex: "#111215" },
   { name: "暖炭夜读", hex: "#191715" },
@@ -89,12 +110,14 @@ export const KOU_CANVAS_SWATCHES: readonly KouColorSwatch[] = [
 ] as const;
 
 export const KOU_ACCENT_SWATCHES: readonly KouColorSwatch[] = [
-  { name: "皇室朱砂", hex: "#b83b2a" },
+  { name: "靛蓝", hex: "#1b3f8b" },
+  { name: "浅靛蓝", hex: "#5584e0" },
+  { name: "印泥朱砂", hex: "#b83b2a" },
   { name: "工程钢青", hex: "#1f5573" },
-  { name: "金继琥珀", hex: "#c88723" },
+  { name: "琥珀", hex: "#c88723" },
   { name: "极简纯墨", hex: "#18191c" },
   { name: "精密靛青", hex: "#474bc2" },
-  { name: "皇家钴蓝", hex: "#1d4ed8" },
+  { name: "钴蓝", hex: "#1d4ed8" },
   { name: "松针墨绿", hex: "#1d6148" },
   { name: "青玉冷翠", hex: "#0f6a6b" },
   { name: "青铜橄榄", hex: "#4b5d3b" },

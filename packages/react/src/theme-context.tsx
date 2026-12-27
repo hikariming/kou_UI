@@ -11,21 +11,32 @@ import {
 import {
   KOU_DEFAULT_THEME_ID,
   KOU_OFFICIAL_THEMES,
+  accentForMode,
   createThemeTokens,
+  findAccent,
+  getThemeMode,
   getOfficialTheme,
   serializeThemeCss,
   type KouDerivedTokens,
   type KouOfficialThemeId,
+  type KouThemeMode,
   type KouThemePreset,
   type KouThemeSeeds
 } from "@kou-ui/tokens";
 
 export interface KouThemeContextValue {
   activePresetId: KouOfficialThemeId | "custom";
+  mode: KouThemeMode;
   seeds: Required<KouThemeSeeds>;
   tokens: KouDerivedTokens;
   officialThemes: readonly KouThemePreset[];
   setPreset: (id: KouOfficialThemeId) => void;
+  /** The chosen accent as it looks in light mode; seeds.accent is the one in use */
+  accent: string;
+  /** Changes the accent in both modes. Pass the light-mode colour. */
+  setAccent: (hex: string) => void;
+  /** Switches between the light and dark official theme, keeping accent, layout and radius choices */
+  setMode: (mode: KouThemeMode) => void;
   updateSeeds: (partial: Partial<KouThemeSeeds>) => void;
   exportCss: (selector?: string) => string;
 }
@@ -75,7 +86,7 @@ function matchOfficialPreset(seeds: Required<KouThemeSeeds>): KouOfficialThemeId
 export function KouThemeProvider({
   defaultTheme = KOU_DEFAULT_THEME_ID,
   defaultSeeds,
-  storageKey = "kou_ui_theme_seeds_v1",
+  storageKey = "kou_ui_theme_seeds_v5",
   className = "",
   children
 }: KouThemeProviderProps) {
@@ -96,24 +107,58 @@ export function KouThemeProvider({
     return resolveCompleteSeeds(defaultTheme, defaultSeeds);
   });
 
+  // Dark mode lightens a custom accent, so the original has to be remembered too
+  const accentKey = storageKey ? `${storageKey}_accent` : "";
+  const [accent, setAccentBase] = useState<string>(() => {
+    if (typeof window !== "undefined" && accentKey) {
+      try {
+        const saved = window.localStorage.getItem(accentKey);
+        if (saved && accentForMode(saved, getThemeMode(seeds)) === seeds.accent) return saved;
+      } catch {
+        // Fall through to the colour in use
+      }
+    }
+    return findAccent(seeds.accent)?.light ?? seeds.accent;
+  });
+
   useEffect(() => {
     if (typeof window !== "undefined" && storageKey) {
       try {
+        window.localStorage.setItem(accentKey, accent);
         window.localStorage.setItem(storageKey, JSON.stringify(seeds));
       } catch {
         // Ignore storage quota errors in restricted sandboxes
       }
     }
-  }, [seeds, storageKey]);
+  }, [seeds, accent, accentKey, storageKey]);
 
   const activePresetId = useMemo(() => matchOfficialPreset(seeds), [seeds]);
+  const mode = getThemeMode(seeds);
   const tokens = useMemo(() => createThemeTokens(seeds), [seeds]);
 
   const setPreset = useCallback((id: KouOfficialThemeId) => {
-    setSeeds({ ...getOfficialTheme(id).seeds });
+    const next = getOfficialTheme(id).seeds;
+    setAccentBase(findAccent(next.accent)?.light ?? next.accent);
+    setSeeds({ ...next });
+  }, []);
+
+  const setMode = useCallback((next: KouThemeMode) => {
+    setSeeds((prev) => ({
+      ...getOfficialTheme(next === "dark" ? "kou-dark" : "kou-light").seeds,
+      accent: accentForMode(accent, next),
+      shellMode: prev.shellMode,
+      indicatorMode: prev.indicatorMode,
+      radius: prev.radius
+    }));
+  }, [accent]);
+
+  const setAccent = useCallback((hex: string) => {
+    setAccentBase(hex);
+    setSeeds((prev) => ({ ...prev, accent: accentForMode(hex, getThemeMode(prev)) }));
   }, []);
 
   const updateSeeds = useCallback((partial: Partial<KouThemeSeeds>) => {
+    if (partial.accent) setAccentBase(findAccent(partial.accent)?.light ?? partial.accent);
     setSeeds((prev) => ({
       sidebar: partial.sidebar ?? prev.sidebar,
       canvas: partial.canvas ?? prev.canvas,
@@ -130,24 +175,31 @@ export function KouThemeProvider({
   );
 
   const inlineVars = useMemo(() => {
-    const styleObj: Record<string, string> = {};
+    // Native checkboxes, date pickers and scrollbars follow color-scheme
+    const styleObj: Record<string, string> = {
+      colorScheme: mode
+    };
     for (const [k, v] of Object.entries(tokens)) {
       styleObj[k] = v;
     }
     return styleObj as CSSProperties;
-  }, [tokens]);
+  }, [tokens, mode]);
 
   const ctxValue = useMemo<KouThemeContextValue>(
     () => ({
       activePresetId,
+      mode,
       seeds,
       tokens,
       officialThemes: KOU_OFFICIAL_THEMES,
       setPreset,
+      accent,
+      setAccent,
+      setMode,
       updateSeeds,
       exportCss
     }),
-    [activePresetId, seeds, tokens, setPreset, updateSeeds, exportCss]
+    [activePresetId, mode, seeds, tokens, accent, setAccent, setPreset, setMode, updateSeeds, exportCss]
   );
 
   return (

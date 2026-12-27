@@ -4,11 +4,11 @@
   "private": true,
   "type": "module",
   "license": "MIT",
-  "description": "kou_UI (扣 · 皇 · 工) — Kyoto Imperial Elegance × Industrial Precision UI Framework & 3-Seed Theme Engine",
+  "description": "kou_UI — React components and themes for industrial and enterprise software",
   "scripts": {
     "build": "pnpm --filter @kou-ui/tokens build && pnpm --filter @kou-ui/react build && pnpm --filter @kou-ui/playground build",
     "typecheck": "pnpm -r typecheck",
-    "test": "node --test packages/tokens/test/theme-engine.test.ts",
+    "test": "pnpm --filter @kou-ui/tokens build && node --test packages/tokens/test/theme-engine.test.ts apps/playground/test/dispatch.test.ts",
     "dev": "pnpm --filter @kou-ui/playground dev",
     "preview": "pnpm --filter @kou-ui/playground preview"
   },

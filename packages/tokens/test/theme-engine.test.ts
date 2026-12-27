@@ -1,44 +1,43 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import {
+  KOU_ACCENTS,
   KOU_OFFICIAL_THEMES,
+  accentForMode,
   createThemeTokens,
   getContrastRatio,
+  getThemeMode,
+  hexToOklch,
   serializeThemeCss
 } from "../dist/index.js";
 
 describe("@kou-ui/tokens 3-seed theme engine", () => {
-  it("reproduces the exact Kyoto Lacquer & Vermilion flagship tokens (#111317 x #ffffff x #b83b2a)", () => {
-    const tokens = createThemeTokens({
-      sidebar: "#111317",
-      canvas: "#ffffff",
-      accent: "#b83b2a",
-      shellMode: "inset",
-      indicatorMode: "accent",
-      radius: "crisp"
-    });
-
-    assert.equal(tokens["--sh-bg"], "#111317");
-    assert.equal(tokens["--vp-bg"], "#ffffff");
-    assert.equal(tokens["--accent"], "#b83b2a");
-    assert.equal(tokens["--sh-fg"], "#f3f4f6");
-    assert.equal(tokens["--sh-indicator"], "#b83b2a");
-    assert.equal(tokens["--ink-1"], "#15181e");
-    assert.equal(tokens["--ink-2"], "#525a66");
-    assert.equal(tokens["--vp-well"], "#f7f8f8");
-    assert.equal(tokens["--ctrl-radius"], "6px");
-    assert.equal(tokens["--h1"], "#f9efee");
-    assert.equal(tokens["--h2"], "#edccc8");
-    assert.equal(tokens["--h3"], "#dda199");
-    assert.equal(tokens["--h4"], "#cc7266");
-    assert.equal(tokens["--h5"], "#b83b2a");
+  it("ships one theme in a light and a dark mode", () => {
+    assert.deepEqual(KOU_OFFICIAL_THEMES.map((preset) => preset.mode), ["light", "dark"]);
+    for (const preset of KOU_OFFICIAL_THEMES) {
+      assert.equal(getThemeMode(preset.seeds), preset.mode);
+    }
   });
 
-  it("guarantees WCAG AA (>= 4.5:1) primary ink & CTA foreground contrast across all 3 official themes", () => {
+  it("keeps styles/kou.css in step with the engine", () => {
+    const css = readFileSync(new URL("../styles/kou.css", import.meta.url), "utf8");
+    for (const preset of KOU_OFFICIAL_THEMES) {
+      const start = css.indexOf(`[data-kou-theme="${preset.id}"]`);
+      const block = css.slice(start, css.indexOf("}", start));
+      for (const [name, value] of Object.entries(createThemeTokens(preset.seeds))) {
+        assert.ok(block.includes(`${name}: ${value};`), `${preset.id} ${name} should be ${value}`);
+      }
+    }
+  });
+
+  it("guarantees WCAG AA (>= 4.5:1) primary ink & CTA foreground contrast in both modes", () => {
     for (const preset of KOU_OFFICIAL_THEMES) {
       const tokens = createThemeTokens(preset.seeds);
       const sidebarContrast = getContrastRatio(tokens["--sh-bg"], tokens["--sh-fg"]);
       const canvasContrast = getContrastRatio(tokens["--vp-bg"], tokens["--ink-1"]);
+      const accentTextContrast = getContrastRatio(tokens["--vp-bg"], tokens["--accent-ink"]);
+      assert.ok(accentTextContrast >= 4.5, `${preset.id} accent text contrast too low`);
       const buttonContrast = getContrastRatio(tokens["--accent"], tokens["--accent-fg"]);
 
       assert.ok(
@@ -62,9 +61,9 @@ describe("@kou-ui/tokens 3-seed theme engine", () => {
       canvas: "#17191e",
       accent: "#e5e7eb"
     });
-    assert.equal(tokens["--sh-fg"], "#17191e");
-    assert.equal(tokens["--ink-1"], "#f2f4f7");
-    assert.equal(tokens["--accent-fg"], "#111317");
+    assert.equal(tokens["--sh-fg"], "#1a1c21");
+    assert.equal(tokens["--ink-1"], "#f2f3f5");
+    assert.equal(tokens["--accent-fg"], "#1a1c21");
   });
 
   it("serializes valid CSS selector blocks", () => {
@@ -75,5 +74,22 @@ describe("@kou-ui/tokens 3-seed theme engine", () => {
     });
     assert.match(css, /^\[data-kou-theme="custom"\] \{/);
     assert.match(css, /--h5: #b83b2a;/);
+  });
+
+  it("keeps every accent readable, clean and reversible in both modes", () => {
+    for (const accent of KOU_ACCENTS) {
+      for (const preset of KOU_OFFICIAL_THEMES) {
+        const tokens = createThemeTokens({ ...preset.seeds, accent: accent[preset.mode] });
+        const name = `${accent.id} ${preset.mode}`;
+        assert.ok(getContrastRatio(tokens["--accent"], tokens["--accent-fg"]) >= 4.5, `${name} button text`);
+        assert.ok(getContrastRatio(tokens["--accent-ink"], tokens["--vp-bg"]) >= 4.5, `${name} text`);
+        assert.ok(getContrastRatio(tokens["--accent-ink"], tokens["--accent-soft"]) >= 4, `${name} text on tint`);
+        assert.equal(new Set([1, 2, 3, 4, 5].map((i) => tokens[`--s${i}` as "--s1"])).size, 5, `${name} chart colours`);
+      }
+      // A tint that lost its colour looks dirty
+      const soft = createThemeTokens({ ...KOU_OFFICIAL_THEMES[0].seeds, accent: accent.light })["--accent-soft"];
+      if (accent.id !== "ink") assert.ok(hexToOklch(soft).c > 0.012, `${accent.id} tint is grey`);
+      assert.equal(accentForMode(accentForMode(accent.light, "dark"), "light"), accent.light);
+    }
   });
 });

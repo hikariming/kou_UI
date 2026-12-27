@@ -18,11 +18,11 @@ export interface ComponentDemoSpec {
 }
 
 export type ComponentCategory =
-  | "通用 General"
-  | "布局与壳层 Layout"
-  | "录入与导航 Entry & Nav"
-  | "数据与图表 Data & Viz"
-  | "高阶工作台 Patterns";
+  | "通用"
+  | "布局"
+  | "录入与导航"
+  | "数据展示"
+  | "组合组件";
 
 export interface ComponentDocSpec {
   id: string;
