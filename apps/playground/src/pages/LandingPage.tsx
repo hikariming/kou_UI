@@ -2,6 +2,7 @@ import { KouButton } from "@kou-ui/react";
 import { NotifyProvider } from "../components/Notify.js";
 import { Principles } from "../components/Principles.js";
 import { WorkSample } from "../components/WorkSample.js";
+import { InstallCommand } from "../framework.js";
 import { openPage } from "../site.js";
 import { HeroStage } from "../stage/HeroStage.js";
 
@@ -35,6 +36,9 @@ export function LandingPage({ onOpenShowcase }: LandingPageProps) {
               <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="kou-btn-ghost h-10 px-4 inline-flex items-center text-sm font-medium">
                 GitHub
               </a>
+            </div>
+            <div className="mt-4">
+              <InstallCommand />
             </div>
           </div>
         </section>

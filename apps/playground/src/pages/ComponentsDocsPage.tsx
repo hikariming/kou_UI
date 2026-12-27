@@ -3,7 +3,6 @@ import { ArrowLeft, ArrowRight, Check, Copy } from "lucide-react";
 import {
   KouButton,
   KouDataTable,
-  KouSegmented,
   useKouTheme,
   type KouTableColumn
 } from "@kou-ui/react";
@@ -12,14 +11,12 @@ import {
   DocPageLayout,
   type DocTocAnchor
 } from "../components/DocLayout.js";
+import { FrameworkSwitch, useFramework } from "../framework.js";
 import { VueDemo } from "../components/VueDemo.js";
 import type { ComponentPropRow } from "../data/component-doc-types.js";
 import { ALL_COMPONENT_DOCS, CATEGORIES } from "../data/component-docs.js";
 import { vueProps } from "../data/vue-props.js";
 
-type Framework = "react" | "vue";
-const FRAMEWORK_KEY = "kou_ui_docs_framework";
-const savedFramework = (): Framework => (window.localStorage.getItem(FRAMEWORK_KEY) === "vue" ? "vue" : "react");
 
 const PROP_COLUMNS: readonly KouTableColumn<ComponentPropRow>[] = [
   {
@@ -101,11 +98,7 @@ export function ComponentsDocsPage({
 }: ComponentsDocsPageProps) {
   const { tokens } = useKouTheme();
   const [copiedImport, setCopiedImport] = useState(false);
-  const [framework, setFramework] = useState<Framework>(savedFramework);
-  const chooseFramework = (next: Framework) => {
-    window.localStorage.setItem(FRAMEWORK_KEY, next);
-    setFramework(next);
-  };
+  const [framework, chooseFramework] = useFramework();
 
   const currentIdx = ALL_COMPONENT_DOCS.findIndex((c) => c.id === activeComponentId);
   const currentDoc = currentIdx >= 0 ? ALL_COMPONENT_DOCS[currentIdx] : null;
@@ -130,7 +123,10 @@ export function ComponentsDocsPage({
     <DocPageLayout tocAnchors={tocAnchors}>
       {!currentDoc ? (
         <div className="space-y-12">
-          <h1 className="text-2xl font-semibold tracking-tight">组件</h1>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h1 className="text-2xl font-semibold tracking-tight">组件</h1>
+            <FrameworkSwitch value={framework} onChange={chooseFramework} />
+          </div>
           {CATEGORIES.map((cat) => (
             <section key={cat}>
               <h2 className="pb-2 text-sm" style={{ color: "var(--ink-3)" }}>
@@ -160,14 +156,7 @@ export function ComponentsDocsPage({
           <header className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h1 className="text-2xl font-semibold tracking-tight">{currentDoc.name}</h1>
-              <KouSegmented
-                value={framework}
-                onChange={chooseFramework}
-                options={[
-                  { value: "react", label: "React" },
-                  { value: "vue", label: "Vue" }
-                ]}
-              />
+              <FrameworkSwitch value={framework} onChange={chooseFramework} />
             </div>
             <p className="text-base" style={{ color: "var(--ink-2)" }}>
               {currentDoc.summary}

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Check, Copy } from "lucide-react";
 import { KouButton, KouDataTable } from "@kou-ui/react";
+import { PACKAGE_VERSION } from "../framework.js";
 import skillText from "../../../../skills/kou-ui/SKILL.md?raw";
 import {
   DocPageLayout,
@@ -160,7 +161,7 @@ export function DevGuidePage({ chapter }: { chapter: GuideChapter }) {
               快速开始
             </h1>
             <p className="text-sm leading-relaxed" style={{ color: "var(--ink-2)" }}>
-              选你用的框架安装就行，主题包会一起装好。现在是 0.0.1，接口还可能调整。
+              选你用的框架安装就行，主题包会一起装好。现在是 {PACKAGE_VERSION}，接口还可能调整。
             </p>
           </header>
 
