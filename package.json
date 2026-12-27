@@ -1,0 +1,19 @@
+{
+  "name": "kou-ui-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "kou_UI (扣 · 皇 · 工) — Kyoto Imperial Elegance × Industrial Precision UI Framework & 3-Seed Theme Engine",
+  "scripts": {
+    "build": "pnpm --filter @kou-ui/tokens build && pnpm --filter @kou-ui/react build && pnpm --filter @kou-ui/playground build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "node --test packages/tokens/test/theme-engine.test.ts",
+    "dev": "pnpm --filter @kou-ui/playground dev",
+    "preview": "pnpm --filter @kou-ui/playground preview"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.3"
+  }
+}

@@ -1,0 +1,310 @@
+/* ==========================================================================
+   kou_UI (扣 · 皇 · 工) — Official Standalone Stylesheet (@kou-ui/tokens/styles.css)
+   Framework-agnostic CSS Tokens + Primitives for React, Vue 3, Next.js & HTML
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* 1. Default Official Theme: 京漆朱印 (Kyoto Lacquer & Vermilion) */
+.kou-root,
+[data-kou-theme="kyoto-vermilion"],
+[data-ui-theme="kyoto-vermilion"] {
+  --sh-bg: #111317;
+  --sh-fg: #f3f4f6;
+  --sh-muted: rgba(243, 244, 246, 0.62);
+  --sh-subtle: rgba(243, 244, 246, 0.38);
+  --sh-surface: rgba(255, 255, 255, 0.045);
+  --sh-hover: rgba(255, 255, 255, 0.06);
+  --sh-active: rgba(255, 255, 255, 0.105);
+  --sh-line: rgba(255, 255, 255, 0.09);
+  --sh-indicator: #b83b2a;
+
+  --vp-bg: #ffffff;
+  --vp-margin: 8px 8px 8px 0;
+  --vp-sheet-radius: 10px;
+  --vp-shadow: 0 4px 16px rgba(0, 0, 0, 0.22), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --vp-well: #f7f8f8;
+  --vp-hover: #f4f5f6;
+
+  --ink-1: #15181e;
+  --ink-2: #525a66;
+  --ink-3: #868e9b;
+  --rule: rgba(15, 23, 42, 0.08);
+  --rule-strong: rgba(15, 23, 42, 0.17);
+
+  --accent: #b83b2a;
+  --accent-fg: #ffffff;
+  --mark-alert: #b83b2a;
+
+  --code-bg: #14171c;
+  --code-fg: #ecedf0;
+  --code-hl: rgba(220, 76, 56, 0.24);
+
+  --h1: #f9efee;
+  --h2: #edccc8;
+  --h3: #dda199;
+  --h4: #cc7266;
+  --h5: #b83b2a;
+
+  --panel-radius: 8px;
+  --ctrl-radius: 6px;
+  --chip-radius: 4px;
+  --heat-radius: 2px;
+}
+
+/* 2. Official Theme II: 重工蓝印 (Imperial Iron & Blueprint) */
+[data-kou-theme="imperial-prussian"],
+[data-ui-theme="imperial-prussian"] {
+  --sh-bg: #0c1726;
+  --sh-fg: #f3f4f6;
+  --sh-muted: rgba(243, 244, 246, 0.62);
+  --sh-subtle: rgba(243, 244, 246, 0.38);
+  --sh-surface: rgba(255, 255, 255, 0.045);
+  --sh-hover: rgba(255, 255, 255, 0.06);
+  --sh-active: rgba(255, 255, 255, 0.105);
+  --sh-line: rgba(255, 255, 255, 0.09);
+  --sh-indicator: #1f5573;
+
+  --vp-bg: #f6f8fb;
+  --vp-margin: 8px 8px 8px 0;
+  --vp-sheet-radius: 10px;
+  --vp-shadow: 0 4px 16px rgba(0, 0, 0, 0.22), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --vp-well: #eef0f4;
+  --vp-hover: #ebedf1;
+
+  --ink-1: #15181e;
+  --ink-2: #525a66;
+  --ink-3: #868e9b;
+  --rule: rgba(15, 23, 42, 0.08);
+  --rule-strong: rgba(15, 23, 42, 0.17);
+
+  --accent: #1f5573;
+  --accent-fg: #ffffff;
+  --mark-alert: #b83b2a;
+
+  --code-bg: #14171c;
+  --code-fg: #ecedf0;
+  --code-hl: rgba(220, 76, 56, 0.24);
+
+  --h1: #e5eff5;
+  --h2: #bed5e3;
+  --h3: #8baec3;
+  --h4: #55829c;
+  --h5: #1f5573;
+
+  --panel-radius: 8px;
+  --ctrl-radius: 6px;
+  --chip-radius: 4px;
+  --heat-radius: 2px;
+}
+
+/* 3. Official Theme III: 玄铁金继 (Kurogane & Brass Kintsugi) */
+[data-kou-theme="graphite-amber"],
+[data-ui-theme="graphite-amber"] {
+  --sh-bg: #08090b;
+  --sh-fg: #f3f4f6;
+  --sh-muted: rgba(243, 244, 246, 0.62);
+  --sh-subtle: rgba(243, 244, 246, 0.38);
+  --sh-surface: rgba(255, 255, 255, 0.045);
+  --sh-hover: rgba(255, 255, 255, 0.06);
+  --sh-active: rgba(255, 255, 255, 0.105);
+  --sh-line: rgba(255, 255, 255, 0.09);
+  --sh-indicator: #c88723;
+
+  --vp-bg: #17191e;
+  --vp-margin: 8px 8px 8px 0;
+  --vp-sheet-radius: 10px;
+  --vp-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 0 0 1px rgba(255, 255, 255, 0.07);
+  --vp-well: #222429;
+  --vp-hover: #27292d;
+
+  --ink-1: #f2f4f7;
+  --ink-2: #9ca3af;
+  --ink-3: #6b7280;
+  --rule: rgba(255, 255, 255, 0.075);
+  --rule-strong: rgba(255, 255, 255, 0.17);
+
+  --accent: #c88723;
+  --accent-fg: #111317;
+  --mark-alert: #f0715f;
+
+  --code-bg: #0f1014;
+  --code-fg: #ecedf0;
+  --code-hl: rgba(220, 76, 56, 0.24);
+
+  --h1: #29241e;
+  --h2: #45361f;
+  --h3: #6c4e20;
+  --h4: #966922;
+  --h5: #c88723;
+
+  --panel-radius: 8px;
+  --ctrl-radius: 6px;
+  --chip-radius: 4px;
+  --heat-radius: 2px;
+}
+
+/* ==========================================================================
+   Core Utility & Structural Primitives
+   ========================================================================== */
+.kou-tabular,
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.kou-shell {
+  background-color: var(--sh-bg);
+  color: var(--sh-fg);
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.kou-viewport {
+  background-color: var(--vp-bg);
+  color: var(--ink-1);
+  margin: var(--vp-margin);
+  border-radius: var(--vp-sheet-radius);
+  box-shadow: var(--vp-shadow);
+  transition: background-color 0.18s ease, color 0.18s ease, border-radius 0.18s ease, margin 0.18s ease;
+}
+
+@media (max-width: 1023px) {
+  .kou-viewport {
+    margin: 0 !important;
+    border-radius: 0 !important;
+  }
+}
+
+.kou-nav-item {
+  position: relative;
+  color: var(--sh-muted);
+  border-radius: var(--ctrl-radius);
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.kou-nav-item:hover {
+  background-color: var(--sh-hover);
+  color: var(--sh-fg);
+}
+
+.kou-nav-item.is-active,
+.kou-nav-item[aria-current="page"] {
+  background-color: var(--sh-active);
+  color: var(--sh-fg);
+  font-weight: 500;
+}
+
+.kou-nav-item.is-active::before,
+.kou-nav-item[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  border-radius: 2px;
+  background-color: var(--sh-indicator);
+}
+
+/* Sole Filled Primary CTA Button */
+.kou-btn-primary {
+  background-color: var(--accent);
+  color: var(--accent-fg);
+  border: 1px solid transparent;
+  border-radius: var(--ctrl-radius);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 1px 2px rgba(0, 0, 0, 0.16);
+  transition: opacity 0.12s ease, transform 0.08s ease;
+}
+
+.kou-btn-primary:hover:not(:disabled) {
+  opacity: 0.92;
+}
+
+.kou-btn-secondary {
+  background-color: transparent;
+  color: var(--ink-1);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--ctrl-radius);
+  transition: background-color 0.12s ease;
+}
+
+.kou-btn-secondary:hover:not(:disabled) {
+  background-color: var(--vp-hover);
+}
+
+.kou-btn-ghost {
+  background-color: transparent;
+  color: var(--ink-2);
+  border: 1px solid transparent;
+  border-radius: var(--ctrl-radius);
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.kou-btn-ghost:hover:not(:disabled) {
+  background-color: var(--vp-hover);
+  color: var(--ink-1);
+}
+
+/* Hairline Monochrome Ink Chip (Zero Confetti Badge Soup) */
+.kou-chip {
+  border: 1px solid var(--rule-strong);
+  color: var(--ink-2);
+  border-radius: var(--chip-radius);
+  background-color: transparent;
+}
+
+.kou-input {
+  background-color: transparent;
+  color: var(--ink-1);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--ctrl-radius);
+  outline: none;
+  transition: border-color 0.12s ease;
+}
+
+.kou-input:focus {
+  border-color: var(--ink-1);
+}
+
+.kou-input::placeholder {
+  color: var(--ink-3);
+}
+
+.kou-well {
+  background-color: var(--vp-well);
+  border-radius: var(--panel-radius);
+}
+
+.kou-row {
+  border-bottom: 1px solid var(--rule);
+  border-radius: var(--ctrl-radius);
+  transition: background-color 0.12s ease;
+}
+
+.kou-row:hover {
+  background-color: var(--vp-hover);
+}
+
+.kou-row.is-selected {
+  background-color: var(--vp-well);
+}
+
+.kou-code {
+  background-color: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: var(--ctrl-radius);
+}
+
+.kou-heat-cell {
+  border-radius: var(--heat-radius);
+  transition: transform 0.1s ease;
+}
+
+.kou-heat-cell:hover {
+  transform: scale(1.18);
+  outline: 1.5px solid var(--ink-1);
+}

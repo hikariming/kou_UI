@@ -1,0 +1,30 @@
+{
+  "name": "@kou-ui/tokens",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hikariming/kou_UI.git",
+    "directory": "packages/tokens"
+  },
+  "homepage": "https://hikariming.github.io/kou_UI/",
+  "description": "Zero-dependency 3-seed CSS Design Tokens & WCAG contrast derivation engine for kou_UI (React, Vue 3, Vanilla)",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./styles/kou.css"
+  },
+  "files": [
+    "dist",
+    "styles"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit"
+  }
+}
