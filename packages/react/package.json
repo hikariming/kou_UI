@@ -1,11 +1,11 @@
 {
   "name": "@kou-ui/react",
-  "version": "0.1.0",
+  "version": "0.0.1",
   "type": "module",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/hikariming/kou_UI.git",
+    "url": "git+https://github.com/hikariming/kou_UI.git",
     "directory": "packages/react"
   },
   "homepage": "https://hikariming.github.io/kou_UI/",
@@ -27,8 +27,7 @@
     "react-dom": ">=18.0.0"
   },
   "dependencies": {
-    "@kou-ui/tokens": "workspace:*",
-    "lucide-react": "^0.511.0"
+    "@kou-ui/tokens": "workspace:^"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.5",
@@ -41,5 +40,19 @@
   "scripts": {
     "build": "tsc -p tsconfig.json && tailwindcss -i src/styles.css -o dist/styles.css --minify",
     "typecheck": "tsc --noEmit"
-  }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "keywords": [
+    "react",
+    "ui",
+    "components",
+    "design-system",
+    "enterprise",
+    "dashboard"
+  ]
 }

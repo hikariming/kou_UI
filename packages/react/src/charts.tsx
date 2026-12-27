@@ -269,7 +269,7 @@ export function KouMonochromeHeatmap({
   title,
   rows,
   columnPrefix = "W",
-  caption = "由当前唯一主色自动派生的 5 阶单色浓度"
+  caption = "颜色越深，数值越高"
 }: KouMonochromeHeatmapProps) {
   const initialReadout =
     rows.length > 0

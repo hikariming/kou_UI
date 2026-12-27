@@ -8,11 +8,11 @@ export const KOU_OFFICIAL_THEMES: readonly KouThemePreset[] = [
     mode: "light",
     name: "亮色",
     nameEn: "Light",
-    tagline: "默认主题。白色内容区，近黑底框，钢青主题色。",
+    tagline: "默认主题。白色内容区，近黑底框，橙色主题色。",
     seeds: {
       sidebar: "#111317",
       canvas: "#ffffff",
-      accent: "#1f5573",
+      accent: "#b04c06",
       shellMode: "inset",
       indicatorMode: "ink",
       radius: "crisp"
@@ -23,11 +23,11 @@ export const KOU_OFFICIAL_THEMES: readonly KouThemePreset[] = [
     mode: "dark",
     name: "暗色",
     nameEn: "Dark",
-    tagline: "深灰内容区，钢青主题色，适合夜间和暗光环境。",
+    tagline: "深灰内容区，橙色主题色，适合夜间和暗光环境。",
     seeds: {
       sidebar: "#08090b",
       canvas: "#17181c",
-      accent: "#5a9cc2",
+      accent: "#ee9550",
       shellMode: "inset",
       indicatorMode: "ink",
       radius: "crisp"
@@ -44,13 +44,13 @@ export function getOfficialTheme(id: KouOfficialThemeId): KouThemePreset {
 
 /** Accent colours to choose from. The first one is the default. */
 export const KOU_ACCENTS: readonly KouAccentPreset[] = [
+  { id: "orange", name: "橙色", light: "#b04c06", dark: "#ee9550" },
   { id: "steel", name: "钢青", light: "#1f5573", dark: "#5a9cc2" },
   { id: "indigo", name: "深蓝", light: "#1b3f8b", dark: "#5584e0" },
   { id: "blue", name: "亮蓝", light: "#2457e6", dark: "#6a94ff" },
   { id: "green", name: "绿色", light: "#0b7350", dark: "#35b085" },
   { id: "violet", name: "紫色", light: "#5a41cf", dark: "#9583f5" },
   { id: "red", name: "红色", light: "#bf3324", dark: "#f0796a" },
-  { id: "orange", name: "橙色", light: "#b04c06", dark: "#ee9550" },
   { id: "ink", name: "黑色", light: "#22252b", dark: "#dfe2e8" }
 ] as const;
 
@@ -110,6 +110,8 @@ export const KOU_CANVAS_SWATCHES: readonly KouColorSwatch[] = [
 ] as const;
 
 export const KOU_ACCENT_SWATCHES: readonly KouColorSwatch[] = [
+  { name: "橙色", hex: "#b04c06" },
+  { name: "浅橙", hex: "#ee9550" },
   { name: "靛蓝", hex: "#1b3f8b" },
   { name: "浅靛蓝", hex: "#5584e0" },
   { name: "印泥朱砂", hex: "#b83b2a" },

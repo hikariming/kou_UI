@@ -10,7 +10,7 @@ export interface KouThemeSeeds {
   sidebar: string;
   /** Main viewport sheet background hex (e.g. "#ffffff") */
   canvas: string;
-  /** Sole primary CTA & data-ink accent hex (e.g. "#1f5573") */
+  /** Sole primary CTA & data-ink accent hex (e.g. "#b04c06") */
   accent: string;
   /** Floating inset sheet vs flush split layout (default: "inset") */
   shellMode?: KouShellMode;

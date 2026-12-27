@@ -98,6 +98,8 @@ export function KouCommandDialog({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={(e) => {
+              // Enter also confirms Chinese input; that one is not a choice
+              if (e.nativeEvent.isComposing) return;
               if (e.key === "ArrowDown") {
                 e.preventDefault();
                 setActiveIdx((i) => (filtered.length ? (i + 1) % filtered.length : 0));

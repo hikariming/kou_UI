@@ -3,6 +3,7 @@
 
 /* Tailwind skips node_modules, so point it at the component source */
 @source "../../../packages/react/src";
+@source "../../../packages/vue/src";
 
 html, body {
   margin: 0;

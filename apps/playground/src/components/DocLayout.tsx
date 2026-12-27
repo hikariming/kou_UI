@@ -39,7 +39,7 @@ export interface DemoCardProps {
   id: string;
   title: string;
   description: string;
-  tsxCode: string;
+  code: string;
   cssCode?: string;
   children: ReactNode;
 }
@@ -49,7 +49,7 @@ export function DemoCard({
   id,
   title,
   description,
-  tsxCode,
+  code,
   cssCode,
   children
 }: DemoCardProps) {
@@ -57,7 +57,7 @@ export function DemoCard({
   const [codeTab, setCodeTab] = useState<"tsx" | "css">("tsx");
   const [copied, setCopied] = useState(false);
 
-  const activeCode = codeTab === "css" && cssCode ? cssCode : tsxCode;
+  const activeCode = codeTab === "css" && cssCode ? cssCode : code;
 
   const handleCopy = () => {
     navigator.clipboard?.writeText(activeCode);

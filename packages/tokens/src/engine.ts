@@ -149,11 +149,12 @@ export function createThemeTokens(input: KouThemeSeeds): KouDerivedTokens {
     "--accent-press": lighten(accent, -0.05),
     "--accent-ink": readableAccent(accent, canvas, ink),
     "--accent-soft": tint(canvas, accent, vpDark ? 0.13 : 0.09, vpDark ? 0.32 : 0.19),
-    "--mark-alert": vpDark ? "#f0715f" : "#c8372d",
+    // Leans towards crimson, so it stays apart from the orange accent
+    "--mark-alert": vpDark ? "#f2587a" : "#c4124a",
 
     "--code-bg": vpDark ? mixHex(canvas, "#000000", 0.35) : "#1a1c21",
     "--code-fg": "#eceef1",
-    "--code-hl": "rgba(214, 69, 56, 0.3)",
+    "--code-hl": "rgba(214, 46, 92, 0.32)",
 
     "--h1": tint(canvas, accent, vpDark ? 0.1 : 0.07, vpDark ? 0.22 : 0.14),
     "--h2": tint(canvas, accent, vpDark ? 0.26 : 0.2, 0.42),

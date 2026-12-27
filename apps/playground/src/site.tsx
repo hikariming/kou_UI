@@ -38,7 +38,7 @@ export const SITE_NAV: readonly KouNavItem[] = [
     children: [
       { id: "guide/quickstart", label: "快速开始" },
       { id: "guide/react-guide", label: "React" },
-      { id: "guide/vue-guide", label: "Vue 与 HTML" },
+      { id: "guide/vue-guide", label: "Vue" },
       { id: "guide/ai-skill", label: "给 AI 的规则" }
     ]
   },

@@ -34,3 +34,10 @@
     border-collapse: collapse;
   }
 }
+
+/* The tray has to reach the window edge. Layered, so any page style still wins. */
+@layer base {
+  body {
+    margin: 0;
+  }
+}

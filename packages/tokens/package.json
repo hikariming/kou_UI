@@ -1,15 +1,15 @@
 {
   "name": "@kou-ui/tokens",
-  "version": "0.1.0",
+  "version": "0.0.1",
   "type": "module",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/hikariming/kou_UI.git",
+    "url": "git+https://github.com/hikariming/kou_UI.git",
     "directory": "packages/tokens"
   },
   "homepage": "https://hikariming.github.io/kou_UI/",
-  "description": "Zero-dependency 3-seed CSS Design Tokens & WCAG contrast derivation engine for kou_UI (React, Vue 3, Vanilla)",
+  "description": "Theme engine and design tokens for kou_UI: three colours in, a full accessible CSS variable set out",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
@@ -26,5 +26,18 @@
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit"
-  }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "keywords": [
+    "design-tokens",
+    "theme",
+    "css-variables",
+    "dark-mode",
+    "design-system"
+  ]
 }

@@ -1,12 +1,12 @@
 {
   "name": "kou-ui-monorepo",
-  "version": "0.1.0",
+  "version": "0.0.1",
   "private": true,
   "type": "module",
   "license": "MIT",
-  "description": "kou_UI — React components and themes for industrial and enterprise software",
+  "description": "kou_UI — React and Vue components for industrial and enterprise software",
   "scripts": {
-    "build": "pnpm --filter @kou-ui/tokens build && pnpm --filter @kou-ui/react build && pnpm --filter @kou-ui/playground build",
+    "build": "pnpm --filter @kou-ui/tokens build && pnpm --filter @kou-ui/react --filter @kou-ui/vue build && pnpm --filter @kou-ui/playground build",
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm --filter @kou-ui/tokens build && node --test packages/tokens/test/theme-engine.test.ts apps/playground/test/dispatch.test.ts apps/playground/test/project.test.ts",
     "dev": "pnpm --filter @kou-ui/playground dev",

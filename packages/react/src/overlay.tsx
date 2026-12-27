@@ -26,6 +26,8 @@ export function KouModal({ open, onClose, title, footer, children }: KouModalPro
       ref={ref}
       aria-labelledby={titleId}
       onCancel={(e) => {
+        // A file picker inside also sends "cancel"
+        if (e.target !== e.currentTarget) return;
         e.preventDefault();
         onClose();
       }}

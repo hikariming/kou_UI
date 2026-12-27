@@ -1,0 +1,44 @@
+{
+  "name": "@kou-ui/vue",
+  "version": "0.0.1",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hikariming/kou_UI.git",
+    "directory": "packages/vue"
+  },
+  "homepage": "https://hikariming.github.io/kou_UI/",
+  "description": "Vue 3 components for industrial and enterprise software",
+  "keywords": ["vue", "vue3", "ui", "components", "design-system", "enterprise", "dashboard"],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "sideEffects": ["**/*.css"],
+  "files": ["dist"],
+  "publishConfig": { "access": "public" },
+  "peerDependencies": {
+    "vue": ">=3.5.0"
+  },
+  "dependencies": {
+    "@kou-ui/tokens": "workspace:^"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "tailwindcss": "^4.3.5",
+    "vite": "^6.3.5",
+    "vue": "^3.5.48",
+    "vue-tsc": "^3.4.5"
+  },
+  "scripts": {
+    "build": "vite build && vue-tsc -p tsconfig.json --declaration --emitDeclarationOnly && tailwindcss -i src/styles.css -o dist/styles.css --minify",
+    "typecheck": "vue-tsc --noEmit"
+  }
+}

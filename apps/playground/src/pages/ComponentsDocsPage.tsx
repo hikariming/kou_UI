@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, Check, Copy } from "lucide-react";
 import {
   KouButton,
   KouDataTable,
+  KouSegmented,
   useKouTheme,
   type KouTableColumn
 } from "@kou-ui/react";
@@ -11,8 +12,14 @@ import {
   DocPageLayout,
   type DocTocAnchor
 } from "../components/DocLayout.js";
+import { VueDemo } from "../components/VueDemo.js";
 import type { ComponentPropRow } from "../data/component-doc-types.js";
 import { ALL_COMPONENT_DOCS, CATEGORIES } from "../data/component-docs.js";
+import { vueProps } from "../data/vue-props.js";
+
+type Framework = "react" | "vue";
+const FRAMEWORK_KEY = "kou_ui_docs_framework";
+const savedFramework = (): Framework => (window.localStorage.getItem(FRAMEWORK_KEY) === "vue" ? "vue" : "react");
 
 const PROP_COLUMNS: readonly KouTableColumn<ComponentPropRow>[] = [
   {
@@ -94,6 +101,11 @@ export function ComponentsDocsPage({
 }: ComponentsDocsPageProps) {
   const { tokens } = useKouTheme();
   const [copiedImport, setCopiedImport] = useState(false);
+  const [framework, setFramework] = useState<Framework>(savedFramework);
+  const chooseFramework = (next: Framework) => {
+    window.localStorage.setItem(FRAMEWORK_KEY, next);
+    setFramework(next);
+  };
 
   const currentIdx = ALL_COMPONENT_DOCS.findIndex((c) => c.id === activeComponentId);
   const currentDoc = currentIdx >= 0 ? ALL_COMPONENT_DOCS[currentIdx] : null;
@@ -103,9 +115,11 @@ export function ComponentsDocsPage({
       ? ALL_COMPONENT_DOCS[currentIdx + 1]
       : null;
 
+  const importStatement = currentDoc?.importStatement.replace("@kou-ui/react", `@kou-ui/${framework}`) ?? "";
+
   const tocAnchors: readonly DocTocAnchor[] = currentDoc
     ? [
-        ...currentDoc.demos.map((d) => ({ id: d.id, label: "示例" })),
+        ...(framework === "vue" ? ["vue-demo"] : currentDoc.demos.map((d) => d.id)).map((id) => ({ id, label: "示例" })),
         { id: "doc-when", label: "什么时候用" },
         { id: "doc-api", label: "参数" },
         { id: "doc-tokens", label: "主题变量" }
@@ -144,7 +158,17 @@ export function ComponentsDocsPage({
       ) : (
         <article className="space-y-12">
           <header className="space-y-3">
-            <h1 className="text-2xl font-semibold tracking-tight">{currentDoc.name}</h1>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h1 className="text-2xl font-semibold tracking-tight">{currentDoc.name}</h1>
+              <KouSegmented
+                value={framework}
+                onChange={chooseFramework}
+                options={[
+                  { value: "react", label: "React" },
+                  { value: "vue", label: "Vue" }
+                ]}
+              />
+            </div>
             <p className="text-base" style={{ color: "var(--ink-2)" }}>
               {currentDoc.summary}
             </p>
@@ -152,14 +176,14 @@ export function ComponentsDocsPage({
               type="button"
               title="复制引入语句"
               onClick={() => {
-                navigator.clipboard?.writeText(currentDoc.importStatement);
+                navigator.clipboard?.writeText(importStatement);
                 setCopiedImport(true);
                 window.setTimeout(() => setCopiedImport(false), 1400);
               }}
               className="max-w-full inline-flex items-center gap-2 font-mono text-xs text-left cursor-pointer"
               style={{ color: "var(--ink-2)" }}
             >
-              <span className="break-all">{currentDoc.importStatement}</span>
+              <span className="break-all">{importStatement}</span>
               {copiedImport ? (
                 <Check size={12} className="shrink-0" />
               ) : (
@@ -168,13 +192,13 @@ export function ComponentsDocsPage({
             </button>
           </header>
 
-          {currentDoc.demos.map((demo) => (
+          {framework === "vue" ? <VueDemo key={currentDoc.id} id={currentDoc.id} /> : currentDoc.demos.map((demo) => (
             <DemoCard
               key={demo.id}
               id={demo.id}
               title={demo.title}
               description={demo.description}
-              tsxCode={demo.tsxCode}
+              code={demo.tsxCode}
               cssCode={demo.cssCode}
             >
               {demo.render()}
@@ -197,7 +221,7 @@ export function ComponentsDocsPage({
             <h2 className="text-base font-semibold">参数</h2>
             <KouDataTable
               columns={PROP_COLUMNS}
-              rows={currentDoc.props}
+              rows={framework === "vue" ? vueProps(currentDoc.id, currentDoc.props) : currentDoc.props}
               getRowKey={(r) => r.prop}
             />
           </section>

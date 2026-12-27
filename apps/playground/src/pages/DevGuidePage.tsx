@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Check, Copy } from "lucide-react";
-import { KouButton } from "@kou-ui/react";
+import { KouButton, KouDataTable } from "@kou-ui/react";
 import skillText from "../../../../skills/kou-ui/SKILL.md?raw";
 import {
   DocPageLayout,
@@ -9,7 +9,10 @@ import {
 
 export type GuideChapter = "quickstart" | "react-guide" | "vue-guide" | "ai-skill";
 
-const INSTALL_CODE = `git clone https://github.com/hikariming/kou_UI.git
+const INSTALL_CODE = `npm install @kou-ui/react   # React 18、19
+npm install @kou-ui/vue     # Vue 3.5 及以上`;
+
+const SOURCE_CODE = `git clone https://github.com/hikariming/kou_UI.git
 cd kou_UI
 pnpm install
 pnpm build
@@ -33,8 +36,8 @@ export default function GovernanceApp() {
         sidebar={{
           brandName: "我的后台",
           items: [
-            { id: "posture", label: "总览", icon: <GaugeIcon /> },
-            { id: "queue", label: "告警", icon: <ListIcon />, badge: 3 }
+            { id: "posture", label: "总览" },
+            { id: "queue", label: "告警", badge: 3 }
           ],
           activeId: "posture",
           onSelect: (id) => console.log("navigate:", id)
@@ -64,40 +67,48 @@ export default function GovernanceApp() {
   );
 }`;
 
-const VUE_FULL_CODE = `<!-- Vue 3 Composition API (App.vue) -->
-<script setup lang="ts">
-import { onMounted, ref } from "vue";
-import "@kou-ui/tokens/styles.css";
-import { applyThemeVariables, getOfficialTheme } from "@kou-ui/tokens";
+const VUE_FULL_CODE = `<script setup lang="ts">
+import { ref } from "vue";
+import "@kou-ui/vue/styles.css";
+import { KouAppShell, KouDataTable, KouInput, KouThemeProvider, KouViewportHeader } from "@kou-ui/vue";
 
-const shellRef = ref<HTMLElement | null>(null);
-
-function switchTheme(id: "kou-light" | "kou-dark") {
-  if (!shellRef.value) return;
-  applyThemeVariables(shellRef.value, getOfficialTheme(id).seeds);
-}
-
-onMounted(() => switchTheme("kou-light"));
+const page = ref("orders");
+const keyword = ref("");
+const items = [{ id: "orders", label: "订单" }];
+const columns = [
+  { key: "code", header: "单号" },
+  { key: "amount", header: "金额", align: "right" as const }
+];
+const rows = [{ code: "SO-1001", amount: "12,480" }];
 </script>
 
 <template>
-  <div ref="shellRef" class="kou-root kou-shell h-dvh flex">
-    <aside class="w-[232px] p-3">
-      <button class="kou-nav-item is-active w-full px-2.5 py-1.5 text-left text-xs">
-        总览
-      </button>
-    </aside>
-    <main class="flex-1 kou-viewport overflow-y-auto p-8">
-      <div class="flex items-center justify-between pb-4" style="border-bottom: 1px solid var(--rule)">
-        <h1 class="text-sm font-semibold">总览</h1>
-        <!-- 每页只放一个主按钮 -->
-        <button class="kou-btn-primary px-3.5 py-1.5 text-xs" @click="switchTheme('kou-dark')">
-          切换到暗色
-        </button>
+  <KouThemeProvider>
+    <KouAppShell :sidebar="{ brandName: '我的后台', items, activeId: page }" @select="page = $event">
+      <KouViewportHeader title="订单" :primary-action="{ label: '新建订单', onClick: () => {} }" />
+      <div style="display: grid; gap: 16px; padding: 32px">
+        <KouInput v-model="keyword" placeholder="搜索单号" />
+        <KouDataTable :columns="columns" :rows="rows" :get-row-key="(row) => row.code">
+          <template #cell-code="{ row }"><b>{{ row.code }}</b></template>
+        </KouDataTable>
       </div>
-    </main>
-  </div>
+    </KouAppShell>
+  </KouThemeProvider>
 </template>`;
+
+const VUE_DIFFERENCES = [
+  { react: "value + onChange", vue: "v-model" },
+  { react: "open + onClose", vue: "v-model:open" },
+  { react: "onSelect 等回调", vue: "@select 等事件" },
+  { react: "footer、extra 等传入的内容", vue: "同名插槽，如 #footer" },
+  { react: "icon={<Send />}", vue: ':icon="Send"' },
+  { react: "表格列的 render", vue: "#cell-列名 插槽，或 render" }
+] as const;
+
+const HTML_CODE = `import "@kou-ui/tokens/styles.css";
+import { applyThemeVariables, getOfficialTheme } from "@kou-ui/tokens";
+
+applyThemeVariables(document.documentElement, getOfficialTheme("kou-light").seeds);`;
 
 function CopyCodeBlock({ code }: { code: string }) {
   const [copied, setCopied] = useState(false);
@@ -127,11 +138,16 @@ function CopyCodeBlock({ code }: { code: string }) {
 export function DevGuidePage({ chapter }: { chapter: GuideChapter }) {
   const tocMap: Record<GuideChapter, readonly DocTocAnchor[]> = {
     quickstart: [
-      { id: "qs-arch", label: "两个包" },
-      { id: "qs-install", label: "从源码运行" }
+      { id: "qs-install", label: "安装" },
+      { id: "qs-arch", label: "三个包" },
+      { id: "qs-source", label: "从源码运行" }
     ],
     "react-guide": [{ id: "rg-usage", label: "完整示例" }],
-    "vue-guide": [{ id: "vg-usage", label: "完整示例" }],
+    "vue-guide": [
+      { id: "vg-usage", label: "完整示例" },
+      { id: "vg-diff", label: "和 React 的区别" },
+      { id: "vg-html", label: "不用框架" }
+    ],
     "ai-skill": [{ id: "ai-prompt", label: "规则内容" }]
   };
 
@@ -144,11 +160,15 @@ export function DevGuidePage({ chapter }: { chapter: GuideChapter }) {
               快速开始
             </h1>
             <p className="text-sm leading-relaxed" style={{ color: "var(--ink-2)" }}>
-              kou_UI 分两个包：主题包任何框架都能用，组件包用于 React。npm 包还没发布，目前请克隆仓库使用源码。
+              选你用的框架安装就行，主题包会一起装好。现在是 0.0.1，接口还可能调整。
             </p>
           </header>
 
-          <section id="qs-arch" className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm scroll-mt-20">
+          <section id="qs-install" className="scroll-mt-20">
+            <CopyCodeBlock code={INSTALL_CODE} />
+          </section>
+
+          <section id="qs-arch" className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm scroll-mt-20">
             <div className="kou-well p-5 space-y-2">
               <div className="font-mono font-semibold">@kou-ui/tokens</div>
               <p className="leading-relaxed" style={{ color: "var(--ink-2)" }}>
@@ -161,11 +181,17 @@ export function DevGuidePage({ chapter }: { chapter: GuideChapter }) {
                 布局、表单、表格和图表等 React 组件，支持 React 18 和 19。
               </p>
             </div>
+            <div className="kou-well p-5 space-y-2">
+              <div className="font-mono font-semibold">@kou-ui/vue</div>
+              <p className="leading-relaxed" style={{ color: "var(--ink-2)" }}>
+                同一套组件的 Vue 版，支持 v-model 和插槽，需要 Vue 3.5 以上。
+              </p>
+            </div>
           </section>
 
-          <section id="qs-install" className="space-y-2 scroll-mt-20">
+          <section id="qs-source" className="space-y-2 scroll-mt-20">
             <h2 className="text-base font-semibold">从源码运行</h2>
-            <CopyCodeBlock code={INSTALL_CODE} />
+            <CopyCodeBlock code={SOURCE_CODE} />
           </section>
         </article>
       ) : null}
@@ -190,14 +216,32 @@ export function DevGuidePage({ chapter }: { chapter: GuideChapter }) {
         <article className="space-y-6">
           <header className="space-y-2">
             <h1 className="text-2xl font-semibold tracking-tight">
-              Vue 与 HTML
+              Vue
             </h1>
             <p className="text-sm" style={{ color: "var(--ink-2)" }}>
-              引入 <code>@kou-ui/tokens/styles.css</code>，再调用 <code>applyThemeVariables()</code>，就能使用同一套主题和 <code>.kou-*</code> 样式。示例里的布局 class 来自 Tailwind。
+              没用 Tailwind 的项目直接引入 @kou-ui/vue/styles.css。用 Tailwind 4 的项目改为引入 @kou-ui/tokens/styles.css，并在自己的 CSS 里用 @source 指向 @kou-ui/vue 的 dist 目录。每个组件的文档页右上角都能切换到 Vue。
             </p>
           </header>
           <section id="vg-usage" className="scroll-mt-20">
             <CopyCodeBlock code={VUE_FULL_CODE} />
+          </section>
+          <section id="vg-diff" className="space-y-3 scroll-mt-20">
+            <h2 className="text-base font-semibold">和 React 的区别</h2>
+            <KouDataTable
+              rows={VUE_DIFFERENCES}
+              getRowKey={(row) => row.react}
+              columns={[
+                { key: "react", header: "React", render: (row) => row.react },
+                { key: "vue", header: "Vue", mono: true, render: (row) => row.vue }
+              ]}
+            />
+          </section>
+          <section id="vg-html" className="space-y-2 scroll-mt-20">
+            <h2 className="text-base font-semibold">不用框架</h2>
+            <p className="text-sm" style={{ color: "var(--ink-2)" }}>
+              只装 @kou-ui/tokens，就能使用同一套主题变量和 .kou-* 样式。
+            </p>
+            <CopyCodeBlock code={HTML_CODE} />
           </section>
         </article>
       ) : null}

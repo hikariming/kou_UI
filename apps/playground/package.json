@@ -1,20 +1,23 @@
 {
   "name": "@kou-ui/playground",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.0.1",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
-    "typecheck": "tsc --noEmit",
+    "build": "vue-tsc --noEmit && vite build",
+    "typecheck": "vue-tsc --noEmit",
     "preview": "vite preview"
   },
   "dependencies": {
     "@kou-ui/react": "workspace:*",
     "@kou-ui/tokens": "workspace:*",
+    "@kou-ui/vue": "workspace:*",
+    "@lucide/vue": "^1.0.0",
     "lucide-react": "^0.511.0",
     "react": "^19.1.0",
-    "react-dom": "^19.1.0"
+    "react-dom": "^19.1.0",
+    "vue": "^3.5.48"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.1.7",
@@ -23,6 +26,8 @@
     "@types/react-dom": "^19.1.4",
     "@vitejs/plugin-react": "^4.5.0",
     "tailwindcss": "^4.1.7",
-    "vite": "^6.3.5"
+    "vite": "^6.3.5",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "vue-tsc": "^3.4.5"
   }
 }

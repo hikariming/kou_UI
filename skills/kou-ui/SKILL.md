@@ -1,6 +1,6 @@
 ---
 name: kou-ui
-description: Apply the kou_UI look (dark tray, one rounded sheet, compact sidebar, thin rules, monospaced numbers, steel accent) with @kou-ui/react or @kou-ui/tokens. Use when building, restyling or reviewing enterprise dashboards, admin panels, data tables, docs sites or internal tools.
+description: Apply the kou_UI look (dark tray, one rounded sheet, compact sidebar, thin rules, monospaced numbers, orange accent) with @kou-ui/react, @kou-ui/vue or @kou-ui/tokens. Use when building, restyling or reviewing enterprise dashboards, admin panels, data tables, docs sites or internal tools.
 ---
 
 # kou_UI
@@ -40,6 +40,16 @@ Use `<KouAppShell>`. It gives you all of this:
 </KouAppShell>
 ```
 
+In Vue the components have the same names. Values use `v-model` (`v-model:open` for modals and drawers, `v-model:page`, `v-model:checked-keys`), callbacks are events, passed-in content is a slot, and icons are passed as components (`:icon="Gauge"`). `sidebar` holds only data:
+
+```vue
+<KouAppShell :page-key="page" :sidebar="{ brandName: 'Plant A', items, activeId: page }" @select="page = $event" @open-command="searchOpen = true">
+  <template #sidebarFooter><KouAccentPicker class="kou-menu-item w-7 h-7" /></template>
+  <KouViewportHeader category="Work" title="Orders" :primary-action="{ label: 'New order', onClick: create }" />
+  <div class="kou-on-canvas px-8 pt-6 pb-10 space-y-8"><!-- sections --></div>
+</KouAppShell>
+```
+
 Add `kou-on-canvas` to the content wrapper. Without it, menu items placed on the sheet keep the light text meant for the tray.
 
 ## 2. Rules for the sheet
@@ -57,18 +67,18 @@ Add `kou-on-canvas` to the content wrapper. Without it, menu items placed on the
 
 ## 3. Themes
 
-Import `@kou-ui/react/styles.css` (Tailwind 4 projects: import `@kou-ui/tokens/styles.css` and add `@source` for `@kou-ui/react/dist` instead) and wrap React apps in `<KouThemeProvider defaultTheme="kou-light">`:
+Import `@kou-ui/react/styles.css` or `@kou-ui/vue/styles.css` (Tailwind 4 projects: import `@kou-ui/tokens/styles.css` and add `@source` for that package's `dist` instead) and wrap the app in `<KouThemeProvider defaultTheme="kou-light">`:
 
 | Theme | Tray | Sheet | Accent |
 | :--- | :--- | :--- | :--- |
-| `kou-light` (default) | `#111317` | `#ffffff` | `#1f5573` steel |
-| `kou-dark` | `#08090b` | `#17181c` | `#5a9cc2` steel |
+| `kou-light` (default) | `#111317` | `#ffffff` | `#b04c06` orange |
+| `kou-dark` | `#08090b` | `#17181c` | `#ee9550` orange |
 
-Keep steel unless the user asks for another colour. `KOU_ACCENTS` in `@kou-ui/tokens` lists the tested choices, `<KouAccentPicker>` lets people switch, and `setAccent(hex)` applies one in both modes.
+Keep orange unless the user asks for another colour. `KOU_ACCENTS` in `@kou-ui/tokens` lists the tested choices, `<KouAccentPicker>` lets people switch, and `setAccent(hex)` applies one in both modes.
 
 Switch modes with `const { mode, setMode } = useKouTheme()`. Use `--accent-ink` for accent-coloured text and `--accent-soft` for tinted backgrounds. Do not mix your own tints: blending the accent with white turns it grey.
 
-For custom brand colours in React, Vue 3 or plain HTML, call `createThemeTokens({ sidebar, canvas, accent })` or `applyThemeVariables(el, seeds)` from `@kou-ui/tokens`.
+For custom brand colours without a provider, or in plain HTML, call `createThemeTokens({ sidebar, canvas, accent })` or `applyThemeVariables(el, seeds)` from `@kou-ui/tokens`.
 
 ## 4. Before you finish
 

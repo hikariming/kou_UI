@@ -86,7 +86,7 @@ function matchOfficialPreset(seeds: Required<KouThemeSeeds>): KouOfficialThemeId
 export function KouThemeProvider({
   defaultTheme = KOU_DEFAULT_THEME_ID,
   defaultSeeds,
-  storageKey = "kou_ui_theme_seeds_v5",
+  storageKey = "kou_ui_theme_seeds_v6",
   className = "",
   children
 }: KouThemeProviderProps) {

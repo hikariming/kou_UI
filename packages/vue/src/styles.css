@@ -1,0 +1,43 @@
+/*
+ * @kou-ui/vue/styles.css — for projects that do NOT use Tailwind.
+ * Tailwind v4 projects should import @kou-ui/tokens/styles.css and add
+ * @source "../node_modules/@kou-ui/vue/dist"; to their own stylesheet instead.
+ */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@import "@kou-ui/tokens/styles.css";
+@source "./*.vue";
+
+/* Minimal reset the components rely on, scoped to .kou-root */
+@layer base {
+  .kou-root {
+    font-family: var(--font-sans);
+    line-height: 1.5;
+  }
+  .kou-root :where(*, ::before, ::after) {
+    box-sizing: border-box;
+    border: 0 solid;
+    margin: 0;
+    padding: 0;
+  }
+  .kou-root :where(button, input, select, textarea) {
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    border-radius: 0;
+  }
+  .kou-root :where(svg) {
+    display: block;
+  }
+  .kou-root :where(table) {
+    border-collapse: collapse;
+  }
+}
+
+/* The tray has to reach the window edge. Layered, so any page style still wins. */
+@layer base {
+  body {
+    margin: 0;
+  }
+}

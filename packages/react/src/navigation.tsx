@@ -225,6 +225,8 @@ export function KouDrawer({ open, onClose, title, footer, children }: KouDrawerP
       ref={dialogRef}
       aria-labelledby={titleId}
       onCancel={(e) => {
+        // A file picker inside also sends "cancel"
+        if (e.target !== e.currentTarget) return;
         e.preventDefault();
         onClose();
       }}

@@ -23,7 +23,7 @@ export function LandingPage({ onOpenShowcase }: LandingPageProps) {
           </h1>
           <div className="lg:pb-2">
             <p className="text-base sm:text-lg" style={{ color: "var(--ink-2)" }}>
-              面向工业、项目管理和企业后台的 React 组件库。
+              面向工业、项目管理和企业后台的 React 与 Vue 组件库。
             </p>
             <div className="mt-5 flex items-center gap-2">
               <KouButton variant="primary" className="!h-10 !px-5 !text-sm" onClick={onOpenShowcase}>
