@@ -1,10 +1,12 @@
 export type {
+  KouAccentPreset,
   KouColorSwatch,
   KouDerivedTokens,
   KouIndicatorMode,
   KouOfficialThemeId,
   KouRadiusScale,
   KouShellMode,
+  KouThemeMode,
   KouThemePreset,
   KouThemeSeeds
 } from "./types.js";
@@ -12,23 +14,29 @@ export type {
 export {
   getContrastRatio,
   getRelativeLuminance,
+  hexToOklch,
   hexToRgb,
   mixHex,
   normalizeHex,
+  oklchToHex,
   rgbToHex
 } from "./color-math.js";
 
 export {
+  KOU_ACCENTS,
   KOU_ACCENT_SWATCHES,
   KOU_CANVAS_SWATCHES,
   KOU_DEFAULT_THEME_ID,
   KOU_OFFICIAL_THEMES,
   KOU_SIDEBAR_SWATCHES,
+  accentForMode,
+  findAccent,
   getOfficialTheme
 } from "./presets.js";
 
 export {
   applyThemeVariables,
   createThemeTokens,
+  getThemeMode,
   serializeThemeCss
 } from "./engine.js";

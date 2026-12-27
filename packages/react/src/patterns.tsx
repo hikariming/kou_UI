@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useState } from "react";
 import { KouButton, KouChip, KouProgressRing } from "./primitives.js";
 
 export interface KouCodeLine {
@@ -181,81 +181,5 @@ export function KouForensicsSplit({
         </div>
       ) : null}
     </section>
-  );
-}
-
-export interface KouTableColumn<Row> {
-  key: string;
-  header: string;
-  align?: "left" | "right";
-  mono?: boolean;
-  render: (row: Row) => ReactNode;
-}
-
-export interface KouDataTableProps<Row> {
-  columns: readonly KouTableColumn<Row>[];
-  rows: readonly Row[];
-  getRowKey: (row: Row) => string;
-  selectedKey?: string;
-  onSelectRow?: (row: Row) => void;
-}
-
-/**
- * Hairline borderless data ledger — zero heavy vertical cell cages,
- * automatic tabular-nums alignment on right/mono columns.
- */
-export function KouDataTable<Row>({
-  columns,
-  rows,
-  getRowKey,
-  selectedKey,
-  onSelectRow
-}: KouDataTableProps<Row>) {
-  return (
-    <div className="w-full overflow-x-auto">
-      <table className="w-full text-xs border-collapse">
-        <thead>
-          <tr style={{ borderBottom: "1px solid var(--rule-strong)" }}>
-            {columns.map((col) => (
-              <th
-                key={col.key}
-                className={`py-2.5 px-3 font-semibold ${
-                  col.align === "right" ? "text-right" : "text-left"
-                }`}
-                style={{ color: "var(--ink-2)" }}
-              >
-                {col.header}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row) => {
-            const key = getRowKey(row);
-            const selected = selectedKey === key;
-            return (
-              <tr
-                key={key}
-                onClick={onSelectRow ? () => onSelectRow(row) : undefined}
-                className={`kou-row ${selected ? "is-selected" : ""} ${
-                  onSelectRow ? "cursor-pointer" : ""
-                }`}
-              >
-                {columns.map((col) => (
-                  <td
-                    key={col.key}
-                    className={`py-2.5 px-3 ${
-                      col.align === "right" ? "text-right" : "text-left"
-                    } ${col.mono || col.align === "right" ? "font-mono kou-tabular" : ""}`}
-                  >
-                    {col.render(row)}
-                  </td>
-                ))}
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
-    </div>
   );
 }

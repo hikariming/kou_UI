@@ -27,13 +27,15 @@ export type KouButtonVariant = "primary" | "secondary" | "ghost" | "link";
 
 export interface KouButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   /**
-   * Taste-Skill discipline: Only ONE primary button should appear per view header.
+   * Use at most one primary button per page.
    * Secondary actions use hairline ink borders ("secondary") or subtle hover ("ghost").
    */
   variant?: KouButtonVariant;
   size?: "sm" | "md";
   icon?: ReactNode;
   shortcut?: string;
+  /** Shows a spinner and ignores clicks. The width stays the same. */
+  loading?: boolean;
 }
 
 export function KouButton({
@@ -41,18 +43,21 @@ export function KouButton({
   size = "md",
   icon,
   shortcut,
+  loading = false,
+  disabled,
   className = "",
   children,
   ...rest
 }: KouButtonProps) {
-  const sizeClass = size === "sm" ? "px-2.5 py-1 text-xs" : "px-3.5 py-1.5 text-xs";
+  const sizeClass = size === "sm" ? "px-2.5 py-1 text-xs" : "px-4 py-1.5 text-[13px] leading-5";
 
   if (variant === "link") {
     return (
       <button
         type="button"
-        className={`inline-flex items-center gap-1.5 font-mono text-xs font-semibold underline underline-offset-4 cursor-pointer disabled:opacity-45 ${className}`.trim()}
+        className={`inline-flex items-center gap-1.5 text-[13px] font-medium underline underline-offset-4 cursor-pointer disabled:opacity-45 ${className}`.trim()}
         style={{ color: "var(--ink-1)" }}
+        disabled={disabled || loading}
         {...rest}
       >
         {icon}
@@ -71,21 +76,22 @@ export function KouButton({
   return (
     <button
       type="button"
-      className={`${variantClass} ${sizeClass} font-medium inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed ${className}`.trim()}
+      aria-busy={loading || undefined}
+      disabled={disabled || loading}
+      className={`${variantClass} ${sizeClass} relative font-medium whitespace-nowrap inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:cursor-not-allowed ${loading ? "is-loading" : "disabled:opacity-45"} ${className}`.trim()}
       {...rest}
     >
+      {loading ? <span aria-hidden="true" className="kou-spinner" /> : null}
       {icon}
       <span>{children}</span>
-      {shortcut ? (
-        <span className="font-mono opacity-70 ml-0.5">{shortcut}</span>
-      ) : null}
+      {shortcut ? <span className="opacity-60 ml-0.5 text-xs">{shortcut}</span> : null}
     </button>
   );
 }
 
 export interface KouChipProps {
   children: ReactNode;
-  /** Optional 5px vermilion seal dot for high-risk markers without colorful pill soup */
+  /** Optional red dot, for exceptions only */
   alertDot?: boolean;
   mono?: boolean;
   className?: string;
@@ -205,7 +211,7 @@ export function KouSegmented<T extends string>({
             key={opt.value}
             type="button"
             onClick={() => onChange(opt.value)}
-            className={`px-2.5 py-1 text-xs cursor-pointer transition-colors ${active ? "font-semibold" : "font-normal"}`}
+            className={`px-3 py-1 text-[13px] cursor-pointer transition-colors ${active ? "font-semibold" : "font-normal"}`}
             style={{
               borderRadius: "var(--chip-radius)",
               backgroundColor: active ? "var(--vp-bg)" : "transparent",
@@ -234,7 +240,7 @@ export function KouInput({
 }: KouInputProps) {
   return (
     <div
-      className={`kou-input px-2.5 py-1.5 flex items-center gap-2 text-xs ${className}`.trim()}
+      className={`kou-input kou-control px-3 flex items-center gap-2 text-[13px] leading-5 ${className}`.trim()}
     >
       {leadingIcon ? (
         <span className="shrink-0" style={{ color: "var(--ink-3)" }}>
@@ -242,7 +248,7 @@ export function KouInput({
         </span>
       ) : null}
       <input
-        className="flex-1 min-w-0 bg-transparent outline-none text-xs"
+        className="flex-1 min-w-0 bg-transparent outline-none text-[13px]"
         style={{ color: "var(--ink-1)" }}
         {...rest}
       />

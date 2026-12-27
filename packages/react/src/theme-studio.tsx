@@ -32,73 +32,49 @@ function SwatchPickerGrid({
   onChange
 }: SwatchPickerGridProps) {
   return (
-    <div
-      className="p-3.5 space-y-2.5 flex flex-col justify-between"
-      style={{
-        backgroundColor: "var(--vp-well)",
-        borderRadius: "var(--panel-radius)",
-        border: "1px solid var(--rule)"
-      }}
-    >
-      <div className="space-y-2">
-        <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-xs">
-          <span className="font-semibold whitespace-nowrap">
-            {title}{" "}
-            <code className="font-mono opacity-65">{tokenName}</code>
-          </span>
-          <span className="font-mono whitespace-nowrap" style={{ color: "var(--ink-2)" }}>
-            {findSwatchLabel(swatches, value)}
-          </span>
+    <div className="space-y-3 text-xs">
+      <div className="space-y-0.5">
+        <div className="font-semibold">
+          {title} <code className="font-mono font-normal opacity-65">{tokenName}</code>
         </div>
-        <div className="flex flex-wrap gap-1.5">
-          {swatches.map((item) => {
-            const picked = item.hex.toLowerCase() === value.toLowerCase();
-            return (
-              <button
-                key={item.hex}
-                type="button"
-                title={`${item.name} (${item.hex})`}
-                onClick={() => onChange(item.hex)}
-                className={`inline-flex items-center gap-1.5 px-2 py-1 text-xs cursor-pointer transition-colors ${
-                  picked ? "font-semibold" : "font-normal"
-                }`}
-                style={{
-                  borderRadius: "var(--chip-radius)",
-                  backgroundColor: picked ? "var(--vp-bg)" : "transparent",
-                  color: picked ? "var(--ink-1)" : "var(--ink-2)",
-                  border: picked
-                    ? "1px solid var(--ink-1)"
-                    : "1px solid var(--rule-strong)"
-                }}
-              >
-                <span
-                  className="w-3.5 h-3.5 shrink-0"
-                  style={{
-                    backgroundColor: item.hex,
-                    borderRadius: "2px",
-                    border: "1px solid rgba(128,128,128,0.28)"
-                  }}
-                />
-                <span>{item.name}</span>
-              </button>
-            );
-          })}
-        </div>
+        <div style={{ color: "var(--ink-2)" }}>{findSwatchLabel(swatches, value)}</div>
       </div>
-
-      <div
-        className="pt-2 flex items-center justify-between text-xs"
-        style={{ borderTop: "1px solid var(--rule)", color: "var(--ink-2)" }}
+      <div className="flex flex-wrap gap-2">
+        {swatches.map((item) => {
+          const picked = item.hex.toLowerCase() === value.toLowerCase();
+          return (
+            <button
+              key={item.hex}
+              type="button"
+              title={`${item.name} (${item.hex})`}
+              aria-label={item.name}
+              aria-pressed={picked}
+              onClick={() => onChange(item.hex)}
+              className="w-6 h-6 cursor-pointer"
+              style={{
+                backgroundColor: item.hex,
+                borderRadius: "var(--chip-radius)",
+                border: "1px solid rgba(128,128,128,0.28)",
+                boxShadow: picked
+                  ? "0 0 0 2px var(--vp-bg), 0 0 0 3.5px var(--ink-1)"
+                  : "none"
+              }}
+            />
+          );
+        })}
+      </div>
+      <label
+        className="inline-flex items-center gap-2 cursor-pointer"
+        style={{ color: "var(--ink-2)" }}
       >
-        <span>自由拾色（自动计算反白与热力墨阶）</span>
         <input
           type="color"
           value={value}
           onChange={(e) => onChange(e.target.value)}
           className="w-7 h-6 cursor-pointer border-0 bg-transparent p-0"
-          aria-label={title}
         />
-      </div>
+        自选颜色
+      </label>
     </div>
   );
 }
@@ -130,7 +106,7 @@ export function KouThemeStudio({ defaultExpanded = true }: KouThemeStudioProps) 
 
   return (
     <section
-      className="p-4 sm:p-5 space-y-4"
+      className="p-5 sm:p-6 space-y-6"
       style={{
         border: "1px solid var(--rule-strong)",
         borderRadius: "var(--panel-radius)",
@@ -138,26 +114,7 @@ export function KouThemeStudio({ defaultExpanded = true }: KouThemeStudioProps) 
       }}
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="space-y-0.5">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-sm font-semibold">
-              kou_UI 三原色主题引擎（3-Seed Live Theme Studio）
-            </span>
-            <span
-              className="font-mono text-xs px-2 py-0.5"
-              style={{
-                backgroundColor: "var(--vp-well)",
-                borderRadius: "var(--chip-radius)",
-                color: "var(--ink-2)"
-              }}
-            >
-              {seeds.sidebar} × {seeds.canvas} × {seeds.accent}
-            </span>
-          </div>
-          <p className="text-xs" style={{ color: "var(--ink-2)" }}>
-            仅需给定 3 个种子色（侧栏托盘、主画布、唯一主色），自动推导 35 项 WCAG 高对比度语义变量与 5 阶单色热力图。
-          </p>
-        </div>
+        <span className="text-sm font-semibold">主题</span>
 
         <div className="flex items-center gap-2">
           <KouButton
@@ -165,20 +122,19 @@ export function KouThemeStudio({ defaultExpanded = true }: KouThemeStudioProps) 
             size="sm"
             onClick={() => setShowCss((v) => !v)}
           >
-            {showCss ? "隐藏 CSS" : "导出 CSS Tokens"}
+            {showCss ? "隐藏 CSS" : "导出 CSS"}
           </KouButton>
           <KouButton
             variant="ghost"
             size="sm"
             onClick={() => setExpanded((v) => !v)}
           >
-            {expanded ? "收起配盘" : "展开配盘"}
+            {expanded ? "收起" : "展开"}
           </KouButton>
         </div>
       </div>
 
-      {/* 3 Official Themes Bar */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+      <div className="grid grid-cols-2 gap-2.5">
         {officialThemes.map((preset) => {
           const isCurrent = activePresetId === preset.id;
           return (
@@ -197,10 +153,7 @@ export function KouThemeStudio({ defaultExpanded = true }: KouThemeStudioProps) 
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-semibold">
-                  {preset.name}{" "}
-                  <span className="font-mono font-normal" style={{ color: "var(--ink-3)" }}>
-                    {preset.nameEn}
-                  </span>
+                  {preset.name}
                 </span>
                 <span className="inline-flex items-center gap-1">
                   <span
@@ -217,85 +170,78 @@ export function KouThemeStudio({ defaultExpanded = true }: KouThemeStudioProps) 
                   />
                 </span>
               </div>
-              <p className="text-xs leading-relaxed" style={{ color: "var(--ink-2)" }}>
-                {preset.tagline}
-              </p>
             </button>
           );
         })}
       </div>
 
       {expanded ? (
-        <div className="grid grid-cols-1 xl:grid-cols-12 gap-3 pt-1">
-          <div className="xl:col-span-5">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div>
             <SwatchPickerGrid
-              title="1. 侧边栏漆底"
+              title="侧边栏"
               tokenName="--sh-bg"
               swatches={KOU_SIDEBAR_SWATCHES}
               value={seeds.sidebar}
               onChange={(hex) => updateSeeds({ sidebar: hex })}
             />
           </div>
-          <div className="xl:col-span-4">
+          <div>
             <SwatchPickerGrid
-              title="2. 主视口纸面"
+              title="内容区"
               tokenName="--vp-bg"
               swatches={KOU_CANVAS_SWATCHES}
               value={seeds.canvas}
               onChange={(hex) => updateSeeds({ canvas: hex })}
             />
           </div>
-          <div className="xl:col-span-3 space-y-3">
+          <div>
             <SwatchPickerGrid
-              title="3. 唯一主印记色"
+              title="主题色"
               tokenName="--accent"
               swatches={KOU_ACCENT_SWATCHES}
               value={seeds.accent}
               onChange={(hex) => updateSeeds({ accent: hex })}
             />
-            <div
-              className="p-3.5 space-y-2.5 text-xs"
-              style={{
-                backgroundColor: "var(--vp-well)",
-                borderRadius: "var(--panel-radius)",
-                border: "1px solid var(--rule)"
-              }}
-            >
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span style={{ color: "var(--ink-2)" }}>视口壳层接合</span>
+          </div>
+          <div
+            className="md:col-span-3 pt-6 flex flex-wrap gap-x-10 gap-y-3 text-xs"
+            style={{ borderTop: "1px solid var(--rule)" }}
+          >
+              <div className="flex flex-wrap items-center gap-3">
+                <span style={{ color: "var(--ink-2)" }}>内容区</span>
                 <KouSegmented<KouShellMode>
                   value={seeds.shellMode}
                   onChange={(mode) => updateSeeds({ shellMode: mode })}
                   options={[
-                    { value: "inset", label: "悬浮内嵌" },
-                    { value: "flush", label: "齐平直通" }
+                    { value: "inset", label: "悬浮" },
+                    { value: "flush", label: "贴边" }
                   ]}
                 />
               </div>
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span style={{ color: "var(--ink-2)" }}>侧栏激活竖标</span>
+              <div className="flex flex-wrap items-center gap-3">
+                <span style={{ color: "var(--ink-2)" }}>选中标记</span>
                 <KouSegmented<KouIndicatorMode>
                   value={seeds.indicatorMode}
                   onChange={(ind) => updateSeeds({ indicatorMode: ind })}
                   options={[
-                    { value: "accent", label: "朱印主色" },
-                    { value: "ink", label: "纯白/纯墨" }
+                    { value: "accent", label: "主题色" },
+                    { value: "ink", label: "黑白" }
                   ]}
                 />
               </div>
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span style={{ color: "var(--ink-2)" }}>几何圆角尺度</span>
+              <div className="flex flex-wrap items-center gap-3">
+                <span style={{ color: "var(--ink-2)" }}>圆角</span>
                 <KouSegmented<KouRadiusScale>
                   value={seeds.radius}
                   onChange={(rad) => updateSeeds({ radius: rad })}
                   options={[
-                    { value: "sharp", label: "0px 直角" },
-                    { value: "crisp", label: "6px 精密" },
-                    { value: "soft", label: "12px 柔和" }
+                    { value: "sharp", label: "直角" },
+                    { value: "crisp", label: "小" },
+                    { value: "soft", label: "大" }
                   ]}
                 />
               </div>
-            </div>
           </div>
         </div>
       ) : null}
@@ -304,7 +250,7 @@ export function KouThemeStudio({ defaultExpanded = true }: KouThemeStudioProps) 
         <div className="space-y-2 pt-1">
           <div className="flex items-center justify-between text-xs">
             <span style={{ color: "var(--ink-2)" }}>
-              可直接粘贴到任意 React / Vue 3 / HTML 项目的 CSS 变量定义：
+              粘贴到你的项目里即可使用：
             </span>
             <KouButton variant="primary" size="sm" onClick={handleCopyCss}>
               {copied ? "已复制 ✓" : "复制 CSS 变量"}

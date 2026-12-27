@@ -4,3 +4,4 @@ packages:
 verifyDepsBeforeRun: false
 allowBuilds:
   esbuild: true
+  "@parcel/watcher": false

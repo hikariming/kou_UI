@@ -1,8 +1,83 @@
 @import "tailwindcss";
 @import "@kou-ui/tokens/styles.css";
 
+/* Tailwind skips node_modules, so point it at the component source */
+@source "../../../packages/react/src";
+
 html, body {
   margin: 0;
   padding: 0;
   -webkit-font-smoothing: antialiased;
+}
+
+.hero-title {
+  font-size: clamp(40px, 4.8vw, 64px);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+
+.section-title {
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+/* The dark screen on the home page. It stays dark in both modes. */
+.stage {
+  background-color: var(--vp-bg);
+  color: var(--ink-1);
+  color-scheme: dark;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08) inset, 0 2px 4px rgba(15, 23, 42, 0.12), 0 32px 64px -24px rgba(15, 23, 42, 0.45);
+}
+
+.toc-link {
+  display: block;
+  width: 100%;
+  padding: 5px 0 5px 12px;
+  text-align: left;
+  color: var(--ink-2);
+  border-left: 1px solid var(--rule);
+  cursor: pointer;
+}
+
+.toc-link:hover {
+  color: var(--ink-1);
+  border-left-color: var(--ink-1);
+}
+
+.stage-number {
+  font-size: 76px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.stage-plan {
+  width: 100%;
+  padding: 10px 12px;
+  display: grid;
+  gap: 2px;
+  text-align: left;
+  border: 1px solid var(--rule);
+  border-radius: var(--ctrl-radius);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.stage-plan:hover {
+  background-color: var(--vp-hover);
+}
+
+.stage-plan[aria-pressed="true"] {
+  background-color: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+/* Leaves room for the bar that stays at the top of the sheet */
+.gallery-section .kou-section {
+  scroll-margin-top: 72px;
 }

@@ -1,27 +1,79 @@
 ---
 name: kou-ui
-description: Enforce kou_UI (扣 · 皇 · 工 — Kyoto Imperial Elegance × Industrial Precision) design rules, 3-seed theming, and @kou-ui/react or @kou-ui/tokens components whenever building or refactoring enterprise dashboards, admin panels, data tables, or internal tools.
+description: Apply the kou_UI look (dark tray, one rounded sheet, compact sidebar, thin rules, monospaced numbers, steel accent) with @kou-ui/react or @kou-ui/tokens. Use when building, restyling or reviewing enterprise dashboards, admin panels, data tables, docs sites or internal tools.
 ---
 
-# kou_UI Frontend Guardrail Skill (扣 · 皇 · 工)
+# kou_UI
 
-Use `kou_UI` (`@kou-ui/tokens` and `@kou-ui/react`) to eliminate generic "AI slop" UIs. Every screen must embody **Kyoto Imperial restraint (皇)**, **industrial instrument precision (工)**, and **interlocking structural clarity (扣)**.
+kou_UI is for industrial and serious enterprise software, where misreading a number has consequences. It takes restraint and softness from Kyoto, and composition from the seal carving of the Xiling Seal Society (西泠印社): arrange the content first, then place one seal.
 
-## 1. Six Iron Rules (Mandatory)
+A page is mounted like a scroll: a dark tray frames one sheet of paper, and everything on the sheet is divided by thin lines. If a screen could pass for a stock admin template (white top bar, grey page, grid of bordered cards), it is wrong.
 
-1. **Sole Filled Primary CTA**: At most **one** button per screen header (`<KouButton variant="primary">`) carries a solid `--accent` fill. Secondary actions MUST use `variant="secondary"` (1px hairline ink outline) or `variant="ghost"`.
-2. **Zero Confetti Badge Soup**: Never scatter pastel red/yellow/green/blue background pills across tables or lists. Use `<KouChip>` (monochrome hairline outline, with `alertDot` 5px vermilion seal dot only for blocking risks) and `<KouProgressRing>` gauges.
-3. **Asymmetric Focal Anchor Over 4-Box KPI Grids**: Never place 3–4 identical equal-width KPI boxes across the top of a dashboard. Use `<KouFocalMetric>` (left `56px` monospace primary reading + plain-language conclusion; right hairline calibration spec ledger).
-4. **Monochrome Data-Ink Visualization**: Charts (`<KouTrendChart>`) and heatmaps (`<KouMonochromeHeatmap>`) derive their entire 5-step density ramp (`--h1`..`--h5`) from `--accent` mixed against `--vp-bg`. Never mix rainbow series.
-5. **No Small Gray Subtitle Spam & No Box-in-Box Nesting**: Minimum font size is `12px` (`text-xs`), including SVG `<text>` axes. Separate regions with `1px solid var(--rule)` hairlines or a single `--vp-well` surface—never nest bordered cards inside bordered cards.
-6. **Code Hygiene**: Keep every UI file under `400` lines, use `font-variant-numeric: tabular-nums` (`.kou-tabular`) on all numbers, and never use `any`.
+## 1. The frame
 
-## 2. Three Official Themes & 3-Seed Customization
+Use `<KouAppShell>`. It gives you all of this:
 
-Import `@kou-ui/tokens/styles.css` and wrap React apps in `<KouThemeProvider defaultTheme="kyoto-vermilion">`:
+- **Tray**: `--sh-bg` fills the window and shows 8px above, right of and below the sheet.
+- **Sheet**: one container, `--vp-bg`, 10px radius. The sheet scrolls; the tray never does.
+- **Sidebar**: 232px wide, 60px collapsed. 12px text, 14px line icons, 29px rows, counts at the right in monospace, and a 2px light bar on the current item.
+- **Sidebar order**: brand, search (⌘K), grouped navigation, then account and theme controls at the bottom. Children hang off a thin vertical line; only the current group stays open.
+- **Sheet header**: `<KouViewportHeader>` with a 12px breadcrumb at the left and the page's buttons at the right. No second title bar and no global top navigation.
+- **Small screens**: the sidebar becomes a drawer. Put essential controls in `mobileActions`.
 
-- `kyoto-vermilion` (**京漆朱印**, Default): `#111317` lacquer sidebar × `#ffffff` paper viewport × `#b83b2a` imperial vermilion seal.
-- `imperial-prussian` (**重工蓝印**): `#0c1726` forged iron sidebar × `#f6f8fb` porcelain viewport × `#1f5573` blueprint steel blue.
-- `graphite-amber` (**玄铁金继**): `#08090b` pure ink sidebar × `#17191e` dark kurogane viewport × `#c88723` kintsugi brass amber.
+```tsx
+<KouAppShell
+  pageKey={page}
+  sidebar={{
+    brandName: "Plant A",
+    items: [
+      { id: "overview", label: "Overview", icon: <Gauge size={14} /> },
+      { id: "orders", group: "Work", label: "Orders", icon: <List size={14} />, badge: 23 }
+    ],
+    activeId: page,
+    onSelect: setPage,
+    onOpenCommand: openSearch,
+    footer: <KouAccentPicker className="kou-menu-item w-7 h-7" />
+  }}
+>
+  <KouViewportHeader category="Work" title="Orders" primaryAction={{ label: "New order", onClick: create }} />
+  <div className="kou-on-canvas px-8 pt-6 pb-10 space-y-8">{/* sections */}</div>
+</KouAppShell>
+```
 
-For custom brand colors in React, Vue 3, or Vanilla HTML, call `createThemeTokens({ sidebar, canvas, accent })` or `applyThemeVariables(el, seeds)` from `@kou-ui/tokens`.
+Add `kou-on-canvas` to the content wrapper. Without it, menu items placed on the sheet keep the light text meant for the tray.
+
+## 2. Rules for the sheet
+
+1. **One seal per page**: at most one `<KouButton variant="primary">`. Other buttons use `secondary` or `ghost`.
+2. **Lines, not boxes**: `<KouCard>` is a plain section under a single rule. Use `variant="boxed"` only for separate objects, such as board cards, gallery items or a wall display. Never nest cards. Leave 32px between sections and 40px between columns.
+3. **Lead with one number in reports**: use `<KouFocalMetric>`, with its supporting figures as a ruled list beside it. Daily dashboards may use one row of up to four metrics.
+4. **Monospaced numbers**: put `.kou-tabular` on numbers, IDs, dates and times. It sets a monospaced font as well as aligned digits. Do not put it on running text.
+5. **Small, clear type**: 12px navigation and labels, 13px section titles and table text, 24px page titles in documents, 56px focal numbers. Nothing below 12px, chart axes included.
+6. **Mark only exceptions**: use `<KouChip>` for status and `<KouProgressRing>` for progress. Add `alertDot` only when something is wrong. Red means a problem, nothing else. No coloured pills.
+7. **One colour in charts**: charts default to shades of `--accent`. Use `palette="series"` only for unrelated groups, five at most. Never use two y-axes.
+8. **Use the library controls**: `<KouSelect>`, `<KouDatePicker>` and `<KouDateRangePicker>` instead of native ones. Pass `loading` to `<KouButton>` and `<KouDataTable>` while waiting.
+9. **Shadows only for floating layers**: use `--vp-raised` with `--shadow-pop`. No gradients, glows or glass effects.
+10. **Motion explains a change**: about 0.2s, for rows that move or values that update. No decorative animation.
+
+## 3. Themes
+
+Import `@kou-ui/react/styles.css` (Tailwind 4 projects: import `@kou-ui/tokens/styles.css` and add `@source` for `@kou-ui/react/dist` instead) and wrap React apps in `<KouThemeProvider defaultTheme="kou-light">`:
+
+| Theme | Tray | Sheet | Accent |
+| :--- | :--- | :--- | :--- |
+| `kou-light` (default) | `#111317` | `#ffffff` | `#1f5573` steel |
+| `kou-dark` | `#08090b` | `#17181c` | `#5a9cc2` steel |
+
+Keep steel unless the user asks for another colour. `KOU_ACCENTS` in `@kou-ui/tokens` lists the tested choices, `<KouAccentPicker>` lets people switch, and `setAccent(hex)` applies one in both modes.
+
+Switch modes with `const { mode, setMode } = useKouTheme()`. Use `--accent-ink` for accent-coloured text and `--accent-soft` for tinted backgrounds. Do not mix your own tints: blending the accent with white turns it grey.
+
+For custom brand colours in React, Vue 3 or plain HTML, call `createThemeTokens({ sidebar, canvas, accent })` or `applyThemeVariables(el, seeds)` from `@kou-ui/tokens`.
+
+## 4. Before you finish
+
+- The tray is visible on three sides and only the sheet scrolls.
+- There is one primary button, and no card inside another card.
+- Numbers are monospaced and line up in columns.
+- All text is readable in both light and dark mode.
+- At 375px wide nothing scrolls sideways, except wide tables inside their own container.
