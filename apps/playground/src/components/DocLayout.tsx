@@ -35,12 +35,17 @@ export function DocPageLayout({ tocAnchors, children }: DocPageLayoutProps) {
   );
 }
 
+export interface DemoCode {
+  label: string;
+  code: string | undefined;
+}
+
 export interface DemoCardProps {
   id: string;
   title: string;
   description: string;
-  code: string;
-  cssCode?: string;
+  /** Versions of the code; the first one is shown first. Empty ones are left out. */
+  codes: readonly DemoCode[];
   children: ReactNode;
 }
 
@@ -49,15 +54,15 @@ export function DemoCard({
   id,
   title,
   description,
-  code,
-  cssCode,
+  codes,
   children
 }: DemoCardProps) {
   const [open, setOpen] = useState(false);
-  const [codeTab, setCodeTab] = useState<"tsx" | "css">("tsx");
+  const [codeTab, setCodeTab] = useState(codes[0].label);
   const [copied, setCopied] = useState(false);
 
-  const activeCode = codeTab === "css" && cssCode ? cssCode : code;
+  const available = codes.filter((item) => item.code);
+  const activeCode = (available.find((item) => item.label === codeTab) ?? available[0])?.code ?? "";
 
   const handleCopy = () => {
     navigator.clipboard?.writeText(activeCode);
@@ -96,18 +101,11 @@ export function DemoCard({
       {open ? (
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            {cssCode ? (
-              <KouSegmented
-                value={codeTab}
-                onChange={setCodeTab}
-                options={[
-                  { value: "tsx", label: "React" },
-                  { value: "css", label: "HTML" }
-                ]}
-              />
-            ) : (
-              <span />
-            )}
+            <KouSegmented
+              value={codeTab}
+              onChange={setCodeTab}
+              options={available.map((item) => ({ value: item.label, label: item.label }))}
+            />
             <KouButton
               variant="ghost"
               size="sm"

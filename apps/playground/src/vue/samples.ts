@@ -10,11 +10,13 @@ export interface VueSample {
   start: (el: HTMLElement) => () => void;
 }
 
+export const loadVueCode = async (id: string): Promise<string> => (await code[pathOf(id)]()).trim();
+
 /** One sample per documented component. Vue itself is only downloaded when a sample is opened. */
 export async function loadVueSample(id: string): Promise<VueSample> {
-  const [source, component, { createApp }] = await Promise.all([code[pathOf(id)](), live[pathOf(id)](), import("vue")]);
+  const [source, component, { createApp }] = await Promise.all([loadVueCode(id), live[pathOf(id)](), import("vue")]);
   return {
-    code: source.trim(),
+    code: source,
     start(el) {
       const app = createApp(component);
       app.mount(el);

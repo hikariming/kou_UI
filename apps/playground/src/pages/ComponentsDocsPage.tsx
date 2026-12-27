@@ -12,7 +12,7 @@ import {
   type DocTocAnchor
 } from "../components/DocLayout.js";
 import { FrameworkSwitch, useFramework } from "../framework.js";
-import { VueDemo } from "../components/VueDemo.js";
+import { useVueCode, VueDemo } from "../components/VueDemo.js";
 import type { ComponentPropRow } from "../data/component-doc-types.js";
 import { ALL_COMPONENT_DOCS, CATEGORIES } from "../data/component-docs.js";
 import { vueProps } from "../data/vue-props.js";
@@ -108,6 +108,8 @@ export function ComponentsDocsPage({
       ? ALL_COMPONENT_DOCS[currentIdx + 1]
       : null;
 
+  const vueCode = useVueCode(currentDoc?.id);
+
   const importStatement = currentDoc?.importStatement.replace("@kou-ui/react", `@kou-ui/${framework}`) ?? "";
 
   const tocAnchors: readonly DocTocAnchor[] = currentDoc
@@ -181,14 +183,26 @@ export function ComponentsDocsPage({
             </button>
           </header>
 
-          {framework === "vue" ? <VueDemo key={currentDoc.id} id={currentDoc.id} /> : currentDoc.demos.map((demo) => (
+          {framework === "vue" ? (
+            <VueDemo
+              key={currentDoc.id}
+              id={currentDoc.id}
+              otherCodes={[
+                { label: "React", code: currentDoc.demos.map((d) => d.tsxCode).join("\n\n") },
+                { label: "HTML", code: currentDoc.demos.find((d) => d.cssCode)?.cssCode }
+              ]}
+            />
+          ) : currentDoc.demos.map((demo) => (
             <DemoCard
               key={demo.id}
               id={demo.id}
               title={demo.title}
               description={demo.description}
-              code={demo.tsxCode}
-              cssCode={demo.cssCode}
+              codes={[
+                { label: "React", code: demo.tsxCode },
+                { label: "Vue", code: vueCode },
+                { label: "HTML", code: demo.cssCode }
+              ]}
             >
               {demo.render()}
             </DemoCard>
