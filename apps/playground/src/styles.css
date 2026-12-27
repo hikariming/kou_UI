@@ -34,6 +34,90 @@ html, body {
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08) inset, 0 2px 4px rgba(15, 23, 42, 0.12), 0 32px 64px -24px rgba(15, 23, 42, 0.45);
 }
 
+/* Both scenes share one cell, so switching never changes the height */
+.stage-scene {
+  grid-area: 1 / 1;
+  min-width: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease, visibility 0s 0.35s;
+}
+
+.stage-scene.is-current {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.35s ease 0.1s, visibility 0s;
+}
+
+.stage-tab {
+  position: relative;
+  padding: 0 10px;
+  white-space: nowrap;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.stage-tab:hover,
+.stage-tab[aria-pressed="true"] {
+  color: var(--ink-1);
+}
+
+.stage-tab[aria-pressed="true"] {
+  font-weight: 600;
+}
+
+.stage-tab-line {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: -1px;
+  height: 2px;
+  background-color: var(--rule-strong);
+}
+
+.stage-tab-line > span {
+  display: block;
+  height: 100%;
+  background-color: var(--accent);
+  transform-origin: left;
+  animation: stage-progress linear both;
+}
+
+@keyframes stage-progress {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* The plan is drawn from left to right when its scene starts */
+.stage-scene.is-current .plan-draw {
+  animation: plan-draw 1.3s cubic-bezier(0.3, 0, 0.2, 1) 0.15s backwards;
+}
+
+@keyframes plan-draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 -40px 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-scene.is-current .plan-draw {
+    animation: none;
+  }
+}
+
+.plan-task {
+  border-width: 1px;
+  border-style: solid;
+  border-radius: var(--chip-radius);
+  touch-action: pan-y;
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, opacity 0.15s ease;
+}
+
 .toc-link {
   display: block;
   width: 100%;

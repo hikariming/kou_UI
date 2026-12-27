@@ -1,7 +1,5 @@
-import { useEffect, useMemo, useReducer, useRef, useState, type CSSProperties, type KeyboardEvent, type RefObject } from "react";
-import { ArrowUpRight, Pause, Play } from "lucide-react";
-import { KouButton, useKouTheme } from "@kou-ui/react";
-import { accentForMode, createThemeTokens } from "@kou-ui/tokens";
+import { useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState, type KeyboardEvent } from "react";
+import { KouButton } from "@kou-ui/react";
 import { DraftBar } from "../dispatch/Bars.js";
 import { MACHINES, ORDERS } from "../dispatch/data.ts";
 import { draftForOp, type Draft } from "../dispatch/draft.ts";
@@ -21,50 +19,31 @@ import { Plant } from "../dispatch/Plant.js";
 import { createDispatchState, dispatchReducer, machineToFail } from "../dispatch/state.ts";
 import { Timeline, type TimelineHandle } from "../dispatch/Timeline.js";
 import { useDrag } from "../dispatch/useDrag.ts";
+import type { SceneProps } from "./scene.ts";
 import { useCount } from "./useCount.ts";
 
 type Phase = "run" | "down" | "plan" | "after";
 
-/** The story, about 12 seconds long: [what happens, how long it stays] */
-const STORY: Readonly<Record<Phase, { next: Phase; ms: number }>> = {
-  run: { next: "down", ms: 2600 },
-  down: { next: "plan", ms: 2800 },
-  plan: { next: "after", ms: 3000 },
-  after: { next: "run", ms: 3800 }
+/** [what happens next, how long this stays] */
+const STORY: Readonly<Record<Phase, { next: Phase | null; ms: number }>> = {
+  run: { next: "down", ms: 1300 },
+  down: { next: "plan", ms: 1700 },
+  plan: { next: "after", ms: 1700 },
+  after: { next: null, ms: 1800 }
 };
-const TICK_MS = 100;
+export const DISPATCH_MS = Object.values(STORY).reduce((sum, step) => sum + step.ms, 0);
+const TICK_MS = 50;
 const MINUTES_PER_TICK = 0.5;
 
-function useVisible(ref: RefObject<HTMLElement | null>) {
-  const [visible, setVisible] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: 0.2 });
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [ref]);
-  return visible;
-}
-
 /** The dispatch board playing its own story. Touch anything and it is yours. */
-export function LiveStage() {
+export function DispatchScene({ active, playing, auto, run, onTakeOver, onDone }: SceneProps) {
   const [state, dispatch] = useReducer(dispatchReducer, undefined, createDispatchState);
-  const [auto, setAuto] = useState(() => !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const [phase, setPhase] = useState<Phase>("run");
   const [draft, setDraft] = useState<Draft | null>(null);
   const [planId, setPlanId] = useState<string | null>(null);
   const [order, setOrder] = useState<string | null>(null);
-  const rootRef = useRef<HTMLDivElement>(null);
   const timeline = useRef<TimelineHandle>(null);
   const grab = useRef(0);
-  const visible = useVisible(rootRef);
-  const { accent } = useKouTheme();
-  // Always dark, but with the accent the visitor picked
-  const skin = useMemo(
-    () => createThemeTokens({ sidebar: "#0e0f12", canvas: "#111317", accent: accentForMode(accent, "dark"), shellMode: "flush" }) as unknown as CSSProperties,
-    [accent]
-  );
 
   const now = Math.ceil(state.now);
   const shownOps = draft?.ops ?? state.ops;
@@ -101,9 +80,16 @@ export function LiveStage() {
     dispatch({ type: "reset" });
     setPhase("run");
   };
+  const seenRun = useRef(run);
+  // Before the browser paints, so the end of the last round never flashes
+  useLayoutEffect(() => {
+    if (seenRun.current === run) return;
+    seenRun.current = run;
+    if (active) restart();
+  });
   const takeOver = () => {
     if (!auto) return;
-    setAuto(false);
+    onTakeOver();
     if (planId === null) setDraft(null);
   };
 
@@ -116,11 +102,11 @@ export function LiveStage() {
       const best = bestPlan(plans);
       if (best) preview(best);
     } else if (phase === "plan") commit();
-    else return restart();
-    setPhase(STORY[phase].next);
+    const { next } = STORY[phase];
+    if (next === null) onDone();
+    else setPhase(next);
   };
 
-  const playing = auto && visible;
   useEffect(() => {
     if (!playing) return;
     const timer = window.setTimeout(() => advance.current(), STORY[phase].ms);
@@ -185,7 +171,7 @@ export function LiveStage() {
   const best = bestPlan(plans);
 
   return (
-    <div ref={rootRef} style={skin} className="stage kou-on-canvas" aria-label="产线调度台演示" role="region">
+    <section aria-label="产线调度台演示">
       <header className="min-h-14 px-5 py-2 flex items-center gap-3 sm:gap-4 text-[13px]" style={{ borderBottom: "1px solid var(--rule)" }}>
         <time className="w-12 text-base font-semibold kou-tabular">{clock(state.now)}</time>
         {draft && nextMetrics && !auto ? (
@@ -210,25 +196,6 @@ export function LiveStage() {
             <span className="flex-1 min-w-0 truncate" style={{ color: story.alert ? "var(--mark-alert)" : "var(--ink-1)" }}>{story.title}</span>
           </>
         )}
-        <button
-          type="button"
-          onClick={() => {
-            if (auto) setAuto(false);
-            else {
-              restart();
-              setAuto(true);
-            }
-          }}
-          aria-label={auto ? "暂停演示" : "播放演示"}
-          className="kou-btn-ghost h-8 px-2.5 inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
-        >
-          {auto ? <Pause size={14} /> : <Play size={14} />}
-          <span className="hidden sm:inline">{auto ? "暂停演示" : "播放演示"}</span>
-        </button>
-        <a href="./dispatch/" className="kou-btn-ghost h-8 px-2.5 hidden sm:inline-flex items-center gap-1.5 whitespace-nowrap">
-          打开调度台
-          <ArrowUpRight size={14} />
-        </a>
       </header>
 
       <div className="flex flex-col lg:flex-row">
@@ -250,7 +217,7 @@ export function LiveStage() {
                     disabled={!plan.valid}
                     aria-pressed={planId === plan.id}
                     onClick={() => {
-                      setAuto(false);
+                      onTakeOver();
                       preview(plan);
                     }}
                     className="stage-plan"
@@ -319,6 +286,6 @@ export function LiveStage() {
           {plans.filter((plan) => plan.valid).map((plan) => <KouButton key={plan.id} size="sm" onClick={() => preview(plan)}>{`${plan.name} ${plan.metrics.rate}%`}</KouButton>)}
         </div>
       ) : null}
-    </div>
+    </section>
   );
 }

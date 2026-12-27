@@ -8,7 +8,7 @@
   "scripts": {
     "build": "pnpm --filter @kou-ui/tokens build && pnpm --filter @kou-ui/react build && pnpm --filter @kou-ui/playground build",
     "typecheck": "pnpm -r typecheck",
-    "test": "pnpm --filter @kou-ui/tokens build && node --test packages/tokens/test/theme-engine.test.ts apps/playground/test/dispatch.test.ts",
+    "test": "pnpm --filter @kou-ui/tokens build && node --test packages/tokens/test/theme-engine.test.ts apps/playground/test/dispatch.test.ts apps/playground/test/project.test.ts",
     "dev": "pnpm --filter @kou-ui/playground dev",
     "preview": "pnpm --filter @kou-ui/playground preview"
   },

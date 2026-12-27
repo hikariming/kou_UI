@@ -1,9 +1,9 @@
 import { KouButton } from "@kou-ui/react";
-import { LiveStage } from "../components/LiveStage.js";
 import { NotifyProvider } from "../components/Notify.js";
 import { Principles } from "../components/Principles.js";
 import { WorkSample } from "../components/WorkSample.js";
 import { openPage } from "../site.js";
+import { HeroStage } from "../stage/HeroStage.js";
 
 const GITHUB_URL = "https://github.com/hikariming/kou_UI";
 
@@ -23,7 +23,7 @@ export function LandingPage({ onOpenShowcase }: LandingPageProps) {
           </h1>
           <div className="lg:pb-2">
             <p className="text-base sm:text-lg" style={{ color: "var(--ink-2)" }}>
-              面向工业与企业后台的 React 组件库。
+              面向工业、项目管理和企业后台的 React 组件库。
             </p>
             <div className="mt-5 flex items-center gap-2">
               <KouButton variant="primary" className="!h-10 !px-5 !text-sm" onClick={onOpenShowcase}>
@@ -39,7 +39,7 @@ export function LandingPage({ onOpenShowcase }: LandingPageProps) {
           </div>
         </section>
 
-        <LiveStage />
+        <HeroStage />
 
         <section className="pt-24 sm:pt-32">
           <h2 className="section-title">近看，每个控件都能用</h2>
