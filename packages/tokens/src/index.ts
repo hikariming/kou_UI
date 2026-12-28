@@ -44,3 +44,14 @@ export {
   getThemeMode,
   serializeThemeCss
 } from "./engine.js";
+
+export {
+  createTranslator,
+  formatMessage,
+  type KouLocale,
+  type KouMessageKey,
+  type KouMessages,
+  type KouTranslator
+} from "./locale.js";
+
+export { zhCN } from "./locales/zh-CN.js";

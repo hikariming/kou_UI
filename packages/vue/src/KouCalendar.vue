@@ -1,7 +1,10 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref, useTemplateRef, watch } from "vue";
-import { WEEKDAYS, addDays, addMonths, fromIso, pad, todayIso } from "./dates.js";
+import { addDays, addMonths, fromIso, pad, todayIso } from "./dates.js";
+import { useKouLocale } from "./locale.js";
 
+const i18n = useKouLocale();
+const { t } = i18n;
 const { end = undefined, min, max, autofocus = false } = defineProps<{
   /** Last day of a range. Leave out to pick a single day. */
   end?: string;
@@ -79,8 +82,8 @@ function pick(iso: string) {
   emit("pick", iso);
 }
 const ARROWS = [
-  { delta: -1, month: "上个月", year: "上一年", path: "M8.5 3.5L5 7l3.5 3.5" },
-  { delta: 1, month: "下个月", year: "下一年", path: "M5.5 3.5L9 7l-3.5 3.5" }
+  { delta: -1, month: "previousMonth", year: "previousYear", path: "M8.5 3.5L5 7l3.5 3.5" },
+  { delta: 1, month: "nextMonth", year: "nextYear", path: "M5.5 3.5L9 7l-3.5 3.5" }
 ] as const;
 </script>
 
@@ -88,13 +91,13 @@ const ARROWS = [
   <div class="kou-calendar w-[252px] select-none text-[13px]">
     <div class="pb-2 flex items-center">
       <button type="button" :aria-expanded="months" class="kou-btn-ghost kou-touch mr-auto px-2 h-7 font-semibold kou-tabular cursor-pointer" style="color: var(--ink-1)" @click="months = !months">
-        {{ months ? `${year} 年` : `${year} 年 ${month + 1} 月` }}
+        {{ months ? i18n.formatYear(year) : i18n.formatMonth(year, month) }}
       </button>
       <button
         v-for="arrow in ARROWS"
         :key="arrow.delta"
         type="button"
-        :aria-label="months ? arrow.year : arrow.month"
+        :aria-label="t(months ? arrow.year : arrow.month)"
         class="kou-btn-ghost kou-touch w-7 h-7 inline-flex items-center justify-center cursor-pointer"
         @click="cursor = addMonths(cursor, months ? arrow.delta * 12 : arrow.delta)"
       >
@@ -105,26 +108,26 @@ const ARROWS = [
     </div>
     <div v-if="months" class="h-[244px] grid grid-cols-3 gap-1">
       <button
-        v-for="n in 12"
+        v-for="(name, n) in i18n.months"
         :key="n"
         type="button"
-        :aria-pressed="n - 1 === month"
+        :aria-pressed="n === month"
         class="kou-day"
-        @click="cursor = addMonths(cursor, n - 1 - month); months = false"
+        @click="cursor = addMonths(cursor, n - month); months = false"
       >
-        <span>{{ n }} 月</span>
+        <span>{{ name }}</span>
       </button>
     </div>
     <template v-else>
       <div aria-hidden="true" class="h-7 grid grid-cols-7 items-center text-center text-xs" style="color: var(--ink-3)">
-        <span v-for="day in WEEKDAYS" :key="day">{{ day }}</span>
+        <span v-for="(day, idx) in i18n.weekdays" :key="idx">{{ day }}</span>
       </div>
-      <div ref="grid" role="group" :aria-label="`${year} 年 ${month + 1} 月`" class="grid grid-cols-7" @keydown="onKeydown" @pointerleave="hover = null">
+      <div ref="grid" role="group" :aria-label="i18n.formatMonth(year, month)" class="grid grid-cols-7" @keydown="onKeydown" @pointerleave="hover = null">
         <button
           v-for="iso in days"
           :key="iso"
           type="button"
-          :aria-label="`${Number(iso.slice(5, 7))} 月 ${Number(iso.slice(8))} 日`"
+          :aria-label="i18n.formatDay(iso)"
           :aria-pressed="picked(iso)"
           :aria-current="iso === today ? 'date' : undefined"
           :tabindex="iso === cursor ? 0 : -1"

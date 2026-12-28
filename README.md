@@ -7,7 +7,7 @@ React and Vue components for industrial and enterprise software
 
 <a href="https://www.npmjs.com/package/@kou-ui/react"><img src="https://img.shields.io/npm/v/%40kou-ui%2Freact?label=react&style=flat-square&labelColor=1a1c21&color=b04c06" alt="React 包版本"></a> <a href="https://www.npmjs.com/package/@kou-ui/vue"><img src="https://img.shields.io/npm/v/%40kou-ui%2Fvue?label=vue&style=flat-square&labelColor=1a1c21&color=b04c06" alt="Vue 包版本"></a> <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-b04c06?style=flat-square&labelColor=1a1c21&color=b04c06" alt="MIT 许可"></a>
 
-[在线文档](https://hikariming.github.io/kou_UI/) · [全部组件](https://hikariming.github.io/kou_UI/#components/overview) · [设计理念](https://hikariming.github.io/kou_UI/#design/values) · [更新日志](./CHANGELOG.md)
+[在线文档](https://hikariming.github.io/kou_UI/) · [全部组件](https://hikariming.github.io/kou_UI/#components/overview) · [设计理念](https://hikariming.github.io/kou_UI/#design/values) · [更新日志](./CHANGELOG.md) · [English](./README.en.md)
 
 </div>
 
@@ -55,6 +55,18 @@ npm install @kou-ui/vue     # Vue 3.5 及以上
 <KouAccentPicker />          // 让用户自己换主色
 <KouAccentPicker sidebar />  // 再加上侧边栏底色
 ```
+
+## 20 种语言
+
+组件自带的文字（翻页、日历、空状态等）支持 20 种语言，默认是简体中文。网站也能切换，点左下角的语言图标。
+
+```tsx
+import { ja } from "@kou-ui/react/locales";   // Vue 用 @kou-ui/vue/locales
+
+<KouThemeProvider locale={ja}>…</KouThemeProvider>
+```
+
+简体中文、繁體中文、English、日本語、한국어、Deutsch、Français、Español、Português、Italiano、Nederlands、Polski、Čeština、Русский、Українська、Türkçe、Tiếng Việt、ไทย、Bahasa Indonesia、हिन्दी
 
 ## 设计从哪里来
 
@@ -200,7 +212,7 @@ pnpm dev         # http://127.0.0.1:4180
 pnpm test
 ```
 
-现在是 0.0.3，接口还可能调整。想参与的话，先看[贡献指南](./CONTRIBUTING.md)。
+现在是 0.0.4，接口还可能调整。想参与的话，先看[贡献指南](./CONTRIBUTING.md)。
 
 ## License
 

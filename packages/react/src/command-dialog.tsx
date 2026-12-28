@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { KouKbd } from "./primitives.js";
+import { useKouLocale } from "./locale-context.js";
 
 export interface KouCommandItem {
   id: string;
@@ -21,8 +22,9 @@ export function KouCommandDialog({
   open,
   onOpenChange,
   items,
-  placeholder = "输入命令、切换主题或跳转模块..."
+  placeholder
 }: KouCommandDialogProps) {
+  const { t } = useKouLocale();
   const [query, setQuery] = useState("");
   const [activeIdx, setActiveIdx] = useState(0);
 
@@ -114,7 +116,7 @@ export function KouCommandDialog({
                 onOpenChange(false);
               }
             }}
-            placeholder={placeholder}
+            placeholder={placeholder ?? t("commandPlaceholder")}
             className="flex-1 bg-transparent outline-none text-xs"
             style={{ color: "var(--ink-1)" }}
           />
@@ -124,7 +126,7 @@ export function KouCommandDialog({
         <div className="max-h-[320px] overflow-y-auto p-2 space-y-0.5 text-xs">
           {filtered.length === 0 ? (
             <div className="py-8 text-center" style={{ color: "var(--ink-3)" }}>
-              未匹配到相关指令
+              {t("noCommands")}
             </div>
           ) : (
             filtered.map((item, idx) => {

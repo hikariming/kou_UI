@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { KouButton, KouChip, KouProgressRing } from "./primitives.js";
+import { useKouLocale } from "./locale-context.js";
 
 export interface KouCodeLine {
   lineNumber: number;
@@ -29,12 +30,13 @@ export interface KouForensicsSplitProps {
 }
 
 export function KouForensicsSplit({
-  queueTitle = "优先治理任务队列",
-  columnHint = "得分 · 规模 · 归属",
+  queueTitle,
+  columnHint,
   items,
-  copyActionLabel = "复制修复指令",
+  copyActionLabel,
   onCopyPrompt
 }: KouForensicsSplitProps) {
+  const { t } = useKouLocale();
   const [selectedIdx, setSelectedIdx] = useState(0);
   const [copied, setCopied] = useState(false);
 
@@ -46,7 +48,7 @@ export function KouForensicsSplit({
       onCopyPrompt(activeItem);
     } else {
       navigator.clipboard?.writeText(
-        `请修复 ${activeItem.fileLocation}：${activeItem.advice}`
+        t("fixPrompt", { location: activeItem.fileLocation, advice: activeItem.advice })
       );
     }
     setCopied(true);
@@ -60,9 +62,9 @@ export function KouForensicsSplit({
           className="flex items-center justify-between pb-2.5 text-xs"
           style={{ borderBottom: "1px solid var(--rule-strong)" }}
         >
-          <span className="font-semibold">{queueTitle}</span>
+          <span className="font-semibold">{queueTitle ?? t("queueTitle")}</span>
           <span className="font-mono" style={{ color: "var(--ink-3)" }}>
-            {columnHint}
+            {columnHint ?? t("queueHint")}
           </span>
         </div>
 
@@ -104,7 +106,7 @@ export function KouForensicsSplit({
 
                 <div className="flex items-center gap-2.5 shrink-0 text-xs font-mono">
                   <KouChip mono alertDot={item.score < 35}>
-                    {item.score}分
+                    {t("score", { score: item.score })}
                   </KouChip>
                   <span className="kou-tabular" style={{ color: "var(--ink-3)" }}>
                     {item.scaleMeta}
@@ -175,7 +177,7 @@ export function KouForensicsSplit({
               className="shrink-0"
               onClick={handleCopy}
             >
-              {copied ? "已复制 ✓" : copyActionLabel}
+              {copied ? t("copied") : (copyActionLabel ?? t("copyPrompt"))}
             </KouButton>
           </div>
         </div>

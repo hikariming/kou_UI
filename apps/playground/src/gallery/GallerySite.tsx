@@ -111,7 +111,7 @@ export function GallerySite() {
           onSelect: (id) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" }),
           footer: (
             <div className="flex flex-wrap items-center justify-center gap-0.5">
-              <a href="../#components/overview" className="kou-menu-item mr-auto px-2.5 h-7 flex items-center">
+              <a href="../#components/overview" className="kou-menu-item mr-auto max-w-[116px] px-2.5 leading-7 truncate">
                 组件文档
               </a>
               <SiteControls />

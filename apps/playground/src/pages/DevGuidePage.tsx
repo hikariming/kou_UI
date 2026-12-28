@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Check, Copy } from "lucide-react";
 import { KouButton, KouDataTable } from "@kou-ui/react";
 import { PACKAGE_VERSION } from "../framework.js";
+import { LANGUAGES } from "../i18n/languages.js";
 import skillText from "../../../../skills/kou-ui/SKILL.md?raw";
 import {
   DocPageLayout,
@@ -18,6 +19,24 @@ cd kou_UI
 pnpm install
 pnpm build
 pnpm dev`;
+
+const REACT_LOCALE_CODE = `import { KouThemeProvider } from "@kou-ui/react";
+import { ja } from "@kou-ui/react/locales";
+
+<KouThemeProvider locale={ja}>
+  <App />
+</KouThemeProvider>`;
+
+const VUE_LOCALE_CODE = `<script setup lang="ts">
+import { KouThemeProvider } from "@kou-ui/vue";
+import { ja } from "@kou-ui/vue/locales";
+</script>
+
+<template>
+  <KouThemeProvider :locale="ja">
+    <App />
+  </KouThemeProvider>
+</template>`;
 
 const REACT_FULL_CODE = `import "@kou-ui/react/styles.css";
 import {
@@ -141,6 +160,7 @@ export function DevGuidePage({ chapter }: { chapter: GuideChapter }) {
     quickstart: [
       { id: "qs-install", label: "安装" },
       { id: "qs-arch", label: "三个包" },
+      { id: "qs-language", label: "多语言" },
       { id: "qs-source", label: "从源码运行" }
     ],
     "react-guide": [{ id: "rg-usage", label: "完整示例" }],
@@ -188,6 +208,26 @@ export function DevGuidePage({ chapter }: { chapter: GuideChapter }) {
                 同一套组件的 Vue 版，支持 v-model 和插槽，需要 Vue 3.5 以上。
               </p>
             </div>
+          </section>
+
+          <section id="qs-language" className="space-y-3 scroll-mt-20">
+            <h2 className="text-base font-semibold">多语言</h2>
+            <p className="text-sm leading-relaxed" style={{ color: "var(--ink-2)" }}>
+              组件自带的文字支持 {LANGUAGES.length} 种语言，比如翻页、日历和空状态。默认是简体中文，传入 <code>locale</code> 就能换。你自己写的文字不受影响。
+            </p>
+            <CopyCodeBlock code={REACT_LOCALE_CODE} />
+            <CopyCodeBlock code={VUE_LOCALE_CODE} />
+            <p className="text-sm leading-relaxed" style={{ color: "var(--ink-2)" }}>
+              想改其中几个词，可以这样写：<code>{"{ ...ja, messages: { ...ja.messages, noData: \"…\" } }"}</code>。
+            </p>
+            <KouDataTable
+              rows={LANGUAGES}
+              getRowKey={(row) => row.code}
+              columns={[
+                { key: "name", header: "语言", render: (row) => <span lang={row.code}>{row.name}</span> },
+                { key: "code", header: "导入名", mono: true, render: (row) => row.code.replace("-", "") }
+              ]}
+            />
           </section>
 
           <section id="qs-source" className="space-y-2 scroll-mt-20">

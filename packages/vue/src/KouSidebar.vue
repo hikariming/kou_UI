@@ -4,7 +4,9 @@ import KouMenu from "./KouMenu.vue";
 import KouProgressRing from "./KouProgressRing.vue";
 import SidebarBrand from "./SidebarBrand.vue";
 import type { KouSidebarOptions } from "./types.js";
+import { useKouLocale } from "./locale.js";
 
+const { t } = useKouLocale();
 interface Props extends KouSidebarOptions {
   collapsed?: boolean;
   /** Listen to @open-command to show the search button */
@@ -14,10 +16,10 @@ interface Props extends KouSidebarOptions {
 }
 const {
   brandName = "kou_UI",
-  navLabel = "导航",
-  workspacesLabel = "工作区",
+  navLabel,
+  workspacesLabel,
   workspaces = [],
-  searchPlaceholder = "搜索",
+  searchPlaceholder,
   collapsed = false
 } = defineProps<Props>();
 const emit = defineEmits<{ select: [id: string]; selectWorkspace: [id: string] }>();
@@ -43,8 +45,8 @@ defineSlots<{
           <button
             v-if="onToggleCollapsed"
             type="button"
-            :aria-label="collapsed ? '展开侧边栏' : '收起侧边栏'"
-            :title="collapsed ? '展开侧边栏' : '收起侧边栏'"
+            :aria-label="collapsed ? t('expandSidebar') : t('collapseSidebar')"
+            :title="collapsed ? t('expandSidebar') : t('collapseSidebar')"
             class="kou-menu-item w-6 h-6 shrink-0 flex items-center justify-center cursor-pointer"
             @click="onToggleCollapsed()"
           >
@@ -58,8 +60,8 @@ defineSlots<{
       <button
         v-if="onOpenCommand"
         type="button"
-        :aria-label="searchPlaceholder"
-        :title="`${searchPlaceholder} ⌘K`"
+        :aria-label="searchPlaceholder ?? t('search')"
+        :title="`${searchPlaceholder ?? t('search')} ⌘K`"
         class="kou-side-search h-8 flex items-center gap-2 cursor-pointer"
         :class="collapsed ? 'w-8 justify-center' : 'w-full px-2.5'"
         @click="onOpenCommand()"
@@ -69,17 +71,17 @@ defineSlots<{
           <path d="M10.5 10.5l3 3" />
         </svg>
         <template v-if="!collapsed">
-          <span class="flex-1 text-left truncate">{{ searchPlaceholder }}</span>
+          <span class="flex-1 text-left truncate">{{ searchPlaceholder ?? t("search") }}</span>
           <KouKbd tone="sidebar">⌘K</KouKbd>
         </template>
       </button>
     </div>
 
     <div class="kou-side-scroll flex-1 min-h-0 overflow-y-auto px-3 py-3.5">
-      <KouMenu :label="navLabel" :items="items" :active-id="activeId" :collapsed="collapsed" @select="emit('select', $event)" />
+      <KouMenu :label="navLabel ?? t('navigation')" :items="items" :active-id="activeId" :collapsed="collapsed" @select="emit('select', $event)" />
       <div v-if="workspaces.length > 0" class="mt-3.5 pt-3.5" style="border-top: 1px solid var(--sh-line)">
         <div v-if="!collapsed" class="px-2.5 pb-1.5 flex justify-between" style="color: var(--sh-subtle)">
-          {{ workspacesLabel }}
+          {{ workspacesLabel ?? t("workspaces") }}
           <span class="kou-tabular">{{ workspaces.length }}</span>
         </div>
         <button

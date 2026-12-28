@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ChevronUp, Moon, Pause, Play, Redo2, RotateCcw, Search, Sun, Undo2 } from "lucide-react";
 import { KouAccentPicker, KouButton, KouSegmented, useKouTheme } from "@kou-ui/react";
+import { LanguagePicker } from "../components/LanguagePicker.js";
 import { describeConflict, type Draft } from "./draft.ts";
 import { clock, type Metrics } from "./engine.ts";
 import type { LogEvent } from "./state.ts";
@@ -93,6 +94,7 @@ export function TopBar(props: TopBarProps) {
         <button type="button" className={ICON} aria-label="重做" title="重做 ⇧⌘Z" disabled={!props.canRedo} onClick={props.onRedo}><Redo2 size={16} /></button>
         <button type="button" className={ICON} aria-label="重新开始" title="重新开始" onClick={props.onReset}><RotateCcw size={15} /></button>
         <button type="button" className={ICON} aria-label="搜索" title="搜索 ⌘K" onClick={props.onSearch}><Search size={16} /></button>
+        <LanguagePicker className="kou-btn-ghost w-8 h-8" />
         <KouAccentPicker sidebar className="kou-btn-ghost w-8 h-8" />
         <button type="button" className={ICON} aria-label={mode === "dark" ? "切换到亮色" : "切换到暗色"} onClick={() => setMode(mode === "dark" ? "light" : "dark")}>
           {mode === "dark" ? <Sun size={16} /> : <Moon size={16} />}

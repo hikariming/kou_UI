@@ -1,4 +1,3 @@
-export const WEEKDAYS = ["一", "二", "三", "四", "五", "六", "日"] as const;
 
 export const pad = (value: number) => String(value).padStart(2, "0");
 const toIso = (date: Date) => `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;

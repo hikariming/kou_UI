@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { KouPopup } from "./popup.js";
+import { useKouLocale } from "./locale-context.js";
 
 export interface KouModalProps {
   open: boolean;
@@ -11,6 +12,7 @@ export interface KouModalProps {
 
 /** Centred dialog. Closes on Escape or a click outside. */
 export function KouModal({ open, onClose, title, footer, children }: KouModalProps) {
+  const { t } = useKouLocale();
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
 
@@ -44,7 +46,7 @@ export function KouModal({ open, onClose, title, footer, children }: KouModalPro
             </h2>
             <button
               type="button"
-              aria-label="关闭"
+              aria-label={t("close")}
               onClick={onClose}
               className="kou-touch w-7 h-7 text-lg leading-none cursor-pointer"
               style={{ color: "var(--ink-2)" }}

@@ -3,6 +3,7 @@ import { KouMenu, type KouMenuItem } from "./menu.js";
 import { KouDrawer } from "./navigation.js";
 import { KouKbd, KouProgressRing } from "./primitives.js";
 import { KouBrandMark } from "./shell.js";
+import { useKouLocale } from "./locale-context.js";
 
 /** Same as a menu item, so entries can have headings, counts and children */
 export type KouNavItem = KouMenuItem;
@@ -67,25 +68,27 @@ export function KouSidebar({
   brandMark,
   brandHref,
   brandAction,
-  navLabel = "导航",
+  navLabel,
   items,
   activeId,
   onSelect,
-  workspacesLabel = "工作区",
+  workspacesLabel,
   workspaces = [],
   onSelectWorkspace,
-  searchPlaceholder = "搜索",
+  searchPlaceholder: givenSearch,
   onOpenCommand,
   footer,
   collapsed = false,
   onToggleCollapsed
 }: KouSidebarProps) {
+  const { t } = useKouLocale();
+  const searchPlaceholder = givenSearch ?? t("search");
   const toggle = onToggleCollapsed ? (
     <button
       type="button"
       onClick={onToggleCollapsed}
-      aria-label={collapsed ? "展开侧边栏" : "收起侧边栏"}
-      title={collapsed ? "展开侧边栏" : "收起侧边栏"}
+      aria-label={collapsed ? t("expandSidebar") : t("collapseSidebar")}
+      title={collapsed ? t("expandSidebar") : t("collapseSidebar")}
       className="kou-menu-item w-6 h-6 shrink-0 flex items-center justify-center cursor-pointer"
     >
       <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
@@ -131,12 +134,12 @@ export function KouSidebar({
       </div>
 
       <div className="kou-side-scroll flex-1 min-h-0 overflow-y-auto px-3 py-3.5">
-        <KouMenu label={navLabel} items={items} activeId={activeId} onSelect={onSelect} collapsed={collapsed} />
+        <KouMenu label={navLabel ?? t("navigation")} items={items} activeId={activeId} onSelect={onSelect} collapsed={collapsed} />
         {workspaces.length > 0 ? (
           <div className="mt-3.5 pt-3.5" style={{ borderTop: "1px solid var(--sh-line)" }}>
             {collapsed ? null : (
               <div className="px-2.5 pb-1.5 flex justify-between" style={{ color: "var(--sh-subtle)" }}>
-                {workspacesLabel}
+                {workspacesLabel ?? t("workspaces")}
                 <span className="kou-tabular">{workspaces.length}</span>
               </div>
             )}
@@ -199,6 +202,7 @@ export function KouAppShell({
   pageKey,
   children
 }: KouAppShellProps) {
+  const { t } = useKouLocale();
   const [inner, setInner] = useState(defaultCollapsed);
   const [menuOpen, setMenuOpen] = useState(false);
   const sheetRef = useRef<HTMLElement>(null);
@@ -217,7 +221,7 @@ export function KouAppShell({
           {mobileActions}
           <button
             type="button"
-            aria-label="打开菜单"
+            aria-label={t("openMenu")}
             onClick={() => setMenuOpen(true)}
             className="kou-menu-item kou-touch w-9 h-9 flex items-center justify-center cursor-pointer"
           >
@@ -247,7 +251,7 @@ export function KouAppShell({
       >
         {children}
       </main>
-      <KouDrawer open={menuOpen} onClose={() => setMenuOpen(false)} title="菜单" tone="tray">
+      <KouDrawer open={menuOpen} onClose={() => setMenuOpen(false)} title={t("menu")} tone="tray">
         {sidebar.onOpenCommand ? (
           <button
             type="button"
@@ -261,11 +265,11 @@ export function KouAppShell({
               <circle cx="7" cy="7" r="4.5" />
               <path d="M10.5 10.5l3 3" />
             </svg>
-            {sidebar.searchPlaceholder ?? "搜索"}
+            {sidebar.searchPlaceholder ?? t("search")}
           </button>
         ) : null}
         <KouMenu
-          label={sidebar.navLabel ?? "导航"}
+          label={sidebar.navLabel ?? t("navigation")}
           items={sidebar.items}
           activeId={sidebar.activeId}
           onSelect={(id) => {

@@ -1,4 +1,6 @@
-import { GallerySite } from "./GallerySite.js";
 import { mount } from "../mount.js";
 
-mount(<GallerySite />);
+void mount(async () => {
+  const { GallerySite } = await import("./GallerySite.js");
+  return <GallerySite />;
+});

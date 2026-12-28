@@ -1,0 +1,21 @@
+/** One export per language, so an app only ships the ones it imports. */
+export { zhCN } from "./zh-CN.js";
+export { zhTW } from "./zh-TW.js";
+export { en } from "./en.js";
+export { ja } from "./ja.js";
+export { ko } from "./ko.js";
+export { de } from "./de.js";
+export { fr } from "./fr.js";
+export { es } from "./es.js";
+export { ptBR } from "./pt-BR.js";
+export { it } from "./it.js";
+export { nl } from "./nl.js";
+export { pl } from "./pl.js";
+export { cs } from "./cs.js";
+export { ru } from "./ru.js";
+export { uk } from "./uk.js";
+export { tr } from "./tr.js";
+export { vi } from "./vi.js";
+export { th } from "./th.js";
+export { id } from "./id.js";
+export { hi } from "./hi.js";

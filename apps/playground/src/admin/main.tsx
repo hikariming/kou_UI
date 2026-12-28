@@ -1,4 +1,6 @@
-import { AdminSite } from "./AdminSite.js";
 import { mount } from "../mount.js";
 
-mount(<AdminSite />);
+void mount(async () => {
+  const { AdminSite } = await import("./AdminSite.js");
+  return <AdminSite />;
+});

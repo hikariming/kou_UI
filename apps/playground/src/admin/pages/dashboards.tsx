@@ -19,6 +19,7 @@ import {
   type KouHeatmapRow
 } from "@kou-ui/react";
 import { DemoPage, formatNumber, Line, openDemo } from "../shared.js";
+import { weekdayNames } from "../../i18n/dates.js";
 
 const SERVICES = [
   { name: "网关", latency: 24, errors: 0.02, load: 46, ok: true },
@@ -28,7 +29,7 @@ const SERVICES = [
   { name: "文件存储", latency: 64, errors: 0.08, load: 58, ok: true }
 ];
 
-const WEEK: readonly KouHeatmapRow[] = ["周一", "周二", "周三", "周四", "周五", "周六", "周日"].map(
+const WEEK: readonly KouHeatmapRow[] = weekdayNames().map(
   (label, row) => ({
     label,
     levels: Array.from({ length: 12 }, (_, col) => {

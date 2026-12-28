@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { KouCheckbox } from "./forms.js";
 import { KouPagination } from "./navigation.js";
+import { useKouLocale } from "./locale-context.js";
 
 export interface KouTableColumn<Row> {
   key: string;
@@ -103,10 +104,11 @@ export function KouDataTable<Row>({
   checkedKeys,
   onCheckedChange,
   pageSize,
-  emptyText = "没有数据",
+  emptyText,
   loading = false,
   maxHeight
 }: KouDataTableProps<Row>) {
+  const { t, locale } = useKouLocale();
   const [sort, setSort] = useState<SortState | null>(null);
   const [page, setPage] = useState(1);
 
@@ -120,10 +122,10 @@ export function KouDataTable<Row>({
       const order =
         typeof x === "number" && typeof y === "number"
           ? x - y
-          : String(x).localeCompare(String(y), "zh-CN");
+          : String(x).localeCompare(String(y), locale.code);
       return order * direction;
     });
-  }, [rows, columns, sort]);
+  }, [rows, columns, sort, locale]);
 
   // Filtering can leave fewer pages than before
   const pageCount = pageSize ? Math.max(1, Math.ceil(rows.length / pageSize)) : 1;
@@ -159,7 +161,7 @@ export function KouDataTable<Row>({
               {checkable ? (
                 <th className="w-10 pl-4">
                   <KouCheckbox
-                    aria-label="选择本页全部"
+                    aria-label={t("selectPage")}
                     checked={visible.length > 0 && checkedCount === visible.length}
                     indeterminate={checkedCount > 0 && checkedCount < visible.length}
                     onChange={(on) => setChecked(visibleKeys, on)}
@@ -226,7 +228,7 @@ export function KouDataTable<Row>({
                       {checkable ? (
                         <td className="w-10 pl-4" onClick={(e) => e.stopPropagation()}>
                           <KouCheckbox
-                            aria-label={`选择 ${key}`}
+                            aria-label={t("selectRow", { key })}
                             checked={isChecked}
                             onChange={(on) => setChecked([key], on)}
                           />
@@ -253,7 +255,7 @@ export function KouDataTable<Row>({
               <rect x="6.75" y="6.75" width="26.5" height="26.5" rx="4" />
               <path d="M12.5 15h15M12.5 20h15M12.5 25h8" strokeLinecap="round" />
             </svg>
-            {emptyText}
+            {emptyText ?? t("noData")}
           </div>
         ) : null}
       </div>

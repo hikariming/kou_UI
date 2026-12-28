@@ -78,6 +78,8 @@ Import `@kou-ui/react/styles.css` or `@kou-ui/vue/styles.css` (Tailwind 4 projec
 
 Keep orange unless the user asks for another colour. `KOU_ACCENTS` in `@kou-ui/tokens` lists the tested choices, `<KouAccentPicker>` lets people switch, and `setAccent(hex)` applies one in both modes. The tray works the same way: `KOU_SIDEBARS` lists tested colours, `setSidebar(hex)` applies one, and `<KouAccentPicker sidebar>` offers both (0.0.3 and later).
 
+Built-in texts are Simplified Chinese by default. For another language pass a locale: `import { en } from "@kou-ui/react/locales"` (or `@kou-ui/vue/locales`), then `<KouThemeProvider locale={en}>`. 20 languages are included (0.0.4 and later).
+
 Switch modes with `const { mode, setMode } = useKouTheme()`. Use `--accent-ink` for accent-coloured text and `--accent-soft` for tinted backgrounds. Do not mix your own tints: blending the accent with white turns it grey.
 
 For custom brand colours without a provider, or in plain HTML, call `createThemeTokens({ sidebar, canvas, accent })` or `applyThemeVariables(el, seeds)` from `@kou-ui/tokens`.

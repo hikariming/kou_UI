@@ -4,6 +4,7 @@ import {
   KouAppShell,
   KouCommandDialog,
   KouViewportHeader,
+  useKouLocale,
   useKouTheme,
   type KouCommandItem
 } from "@kou-ui/react";
@@ -24,6 +25,7 @@ export function App() {
   const [cmdOpen, setCmdOpen] = useState(false);
   const [showcaseOpen, setShowcaseOpen] = useState(false);
   const { officialThemes, setMode } = useKouTheme();
+  const { nameOf } = useKouLocale();
 
   useEffect(() => {
     const onHash = () => setPage(currentPage());
@@ -52,7 +54,7 @@ export function App() {
       ...officialThemes.map((preset) => ({
         id: preset.id,
         group: "外观",
-        label: preset.name,
+        label: nameOf(preset.name),
         onSelect: () => setMode(preset.mode)
       })),
       ...ALL_COMPONENT_DOCS.map((doc) => ({
@@ -62,7 +64,7 @@ export function App() {
         onSelect: () => openPage(`components/${doc.id}`)
       }))
     ],
-    [officialThemes, setMode]
+    [officialThemes, setMode, nameOf]
   );
 
   const [section, chapter = ""] = page.split("/");

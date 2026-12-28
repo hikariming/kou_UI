@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
-
-const WEEKDAYS = ["一", "二", "三", "四", "五", "六", "日"];
+import { useKouLocale } from "./locale-context.js";
 
 const pad = (value: number) => String(value).padStart(2, "0");
 const toIso = (date: Date) => `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
@@ -36,6 +35,7 @@ export interface KouCalendarProps {
 
 /** One month of days. Arrow keys move by day and week, Page Up and Page Down by month. */
 export function KouCalendar({ value, end, onChange, min, max, autoFocus = false }: KouCalendarProps) {
+  const { t, months: monthNames, weekdays, formatDay, formatMonth, formatYear } = useKouLocale();
   const today = todayIso();
   const [cursor, setCursor] = useState(end || value || today);
   const [months, setMonths] = useState(false);
@@ -98,14 +98,14 @@ export function KouCalendar({ value, end, onChange, min, max, autoFocus = false 
     <div className="kou-calendar w-[252px] select-none text-[13px]">
       <div className="pb-2 flex items-center">
         <button type="button" aria-expanded={months} onClick={() => setMonths(!months)} className="kou-btn-ghost kou-touch mr-auto px-2 h-7 font-semibold kou-tabular cursor-pointer" style={{ color: "var(--ink-1)" }}>
-          {months ? `${year} 年` : `${year} 年 ${month + 1} 月`}
+          {months ? formatYear(year) : formatMonth(year, month)}
         </button>
-        {arrow(months ? "上一年" : "上个月", -1, "M8.5 3.5L5 7l3.5 3.5")}
-        {arrow(months ? "下一年" : "下个月", 1, "M5.5 3.5L9 7l-3.5 3.5")}
+        {arrow(months ? t("previousYear") : t("previousMonth"), -1, "M8.5 3.5L5 7l3.5 3.5")}
+        {arrow(months ? t("nextYear") : t("nextMonth"), 1, "M5.5 3.5L9 7l-3.5 3.5")}
       </div>
       {months ? (
         <div className="h-[244px] grid grid-cols-3 gap-1">
-          {Array.from({ length: 12 }, (_, i) => (
+          {monthNames.map((name, i) => (
             <button
               key={i}
               type="button"
@@ -116,16 +116,16 @@ export function KouCalendar({ value, end, onChange, min, max, autoFocus = false 
               }}
               className="kou-day"
             >
-              <span>{i + 1} 月</span>
+              <span>{name}</span>
             </button>
           ))}
         </div>
       ) : (
         <>
           <div aria-hidden="true" className="h-7 grid grid-cols-7 items-center text-center text-xs" style={{ color: "var(--ink-3)" }}>
-            {WEEKDAYS.map((day) => <span key={day}>{day}</span>)}
+            {weekdays.map((day, i) => <span key={i}>{day}</span>)}
           </div>
-          <div ref={gridRef} role="group" aria-label={`${year} 年 ${month + 1} 月`} className="grid grid-cols-7" onKeyDown={onKeyDown} onPointerLeave={() => setHover(null)}>
+          <div ref={gridRef} role="group" aria-label={formatMonth(year, month)} className="grid grid-cols-7" onKeyDown={onKeyDown} onPointerLeave={() => setHover(null)}>
             {days.map((iso) => {
               const picked = value !== "" && (iso === from || iso === to);
               const inside = ranged && value !== "" && from !== to && iso >= from && iso <= to;
@@ -133,7 +133,7 @@ export function KouCalendar({ value, end, onChange, min, max, autoFocus = false 
                 <button
                   key={iso}
                   type="button"
-                  aria-label={`${Number(iso.slice(5, 7))} 月 ${Number(iso.slice(8))} 日`}
+                  aria-label={formatDay(iso)}
                   aria-pressed={picked}
                   aria-current={iso === today ? "date" : undefined}
                   tabIndex={iso === cursor ? 0 : -1}

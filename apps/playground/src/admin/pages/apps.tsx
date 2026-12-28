@@ -12,6 +12,7 @@ import {
 } from "@kou-ui/react";
 import { CalendarMobile, type CalendarEvent } from "./calendar-mobile.js";
 import { DemoPage, matches, PEOPLE, SearchBox, TODAY, useNotify } from "../shared.js";
+import { monthTitle, weekdayNames } from "../../i18n/dates.js";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const INITIAL_EVENTS: readonly CalendarEvent[] = [
@@ -50,7 +51,7 @@ export function CalendarPage() {
   return (
     <DemoPage title="日历" description="点一天查看或添加日程。">
       <KouCard
-        title={<span className="kou-tabular">{month.year} 年 {month.index + 1} 月</span>}
+        title={<span className="kou-tabular">{monthTitle(month.year, month.index)}</span>}
         extra={
           <div className="flex gap-1">
             <KouButton size="sm" aria-label="上个月" icon={<ChevronLeft size={14} />} onClick={() => shift(-1)} />
@@ -69,7 +70,7 @@ export function CalendarPage() {
         />
         <div className="hidden sm:block overflow-x-auto">
           <div className="min-w-[640px] grid grid-cols-7 text-[13px]">
-            {["一", "二", "三", "四", "五", "六", "日"].map((day) => <div key={day} className="py-2.5 text-center" style={{ color: "var(--ink-2)" }}>{day}</div>)}
+            {weekdayNames().map((day, i) => <div key={i} className="py-2.5 text-center" style={{ color: "var(--ink-2)" }}>{day}</div>)}
             {cells.map((day, i) => {
               if (day === null) return <div key={i} style={{ borderTop: "1px solid var(--rule)", backgroundColor: "var(--vp-well)" }} />;
               const date = dateOf(month.year, month.index, day);

@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useKouLocale } from "./locale-context.js";
 
 /** Series colours in a fixed order; a sixth series should be merged into "其他". */
 const SERIES = ["var(--s1)", "var(--s2)", "var(--s3)", "var(--s4)", "var(--s5)"] as const;
@@ -16,7 +17,6 @@ function colorsFor(palette: KouPlotPalette, count: number): readonly string[] {
   return count <= FEW_SHADES.length ? FEW_SHADES : SHADES;
 }
 
-const plain = (value: number) => value.toLocaleString("zh-CN");
 
 function useWidth(initial: number) {
   const ref = useRef<HTMLDivElement>(null);
@@ -163,12 +163,14 @@ function PlotFrame({
   labels,
   series,
   height = 280,
-  format = plain,
+  format: customFormat,
   palette = "shades",
   max,
   banded,
   draw
 }: PlotFrameProps) {
+  const { formatNumber } = useKouLocale();
+  const format = customFormat ?? formatNumber;
   const { ref, width } = useWidth(600);
   const [hover, setHover] = useState<number | null>(null);
   const colors = colorsFor(palette, series.length);
@@ -367,7 +369,9 @@ export interface KouDonutChartProps {
   format?: (value: number) => string;
 }
 
-export function KouDonutChart({ title, data, centerLabel = "合计", palette = "shades", format = plain }: KouDonutChartProps) {
+export function KouDonutChart({ title, data, centerLabel, palette = "shades", format: customFormat }: KouDonutChartProps) {
+  const { t, formatNumber } = useKouLocale();
+  const format = customFormat ?? formatNumber;
   const [active, setActive] = useState<number | null>(null);
   const colors = colorsFor(palette, data.length);
   const total = data.reduce((sum, item) => sum + item.value, 0) || 1;
@@ -402,7 +406,7 @@ export function KouDonutChart({ title, data, centerLabel = "合计", palette = "
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
           <span className="text-xs" style={{ color: "var(--ink-2)" }}>
-            {active === null ? centerLabel : data[active].label}
+            {active === null ? (centerLabel ?? t("total")) : data[active].label}
           </span>
           <span className="text-xl font-semibold kou-tabular">
             {format(active === null ? total : data[active].value)}

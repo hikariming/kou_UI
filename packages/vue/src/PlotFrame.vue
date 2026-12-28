@@ -2,16 +2,19 @@
 import { computed, nextTick, ref, useTemplateRef, watch } from "vue";
 import PlotLegend from "./PlotLegend.vue";
 import PlotMark from "./PlotMark.vue";
-import { PLOT_BOTTOM, PLOT_TOP, colorsFor, niceTicks, plain, useWidth, type PlotGeometry } from "./plot.js";
+import { PLOT_BOTTOM, PLOT_TOP, colorsFor, niceTicks, useWidth, type PlotGeometry } from "./plot.js";
 import type { KouPlotProps } from "./types.js";
+import { useKouLocale } from "./locale.js";
 
+const i18n = useKouLocale();
 interface Props extends KouPlotProps {
   max: number;
   /** Bars need half a slot of room at both ends */
   banded?: boolean;
 }
-const { labels, series, height = 280, format = plain, palette = "shades", max, banded = false } = defineProps<Props>();
+const { labels, series, height = 280, format: customFormat, palette = "shades", max, banded = false } = defineProps<Props>();
 defineSlots<{ default: (geometry: PlotGeometry) => unknown }>();
+const format = (value: number) => (customFormat ?? i18n.formatNumber)(value);
 
 const width = useWidth(useTemplateRef<HTMLElement>("frame"), 600);
 const hover = ref<number | null>(null);

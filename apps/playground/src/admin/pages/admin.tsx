@@ -13,7 +13,7 @@ import {
 } from "@kou-ui/react";
 import { DemoPage, downloadCsv, Line, matches, PEOPLE, SearchBox, Toolbar, useNotify } from "../shared.js";
 
-const ROLES = ["管理员", "编辑", "审核", "访客"] as const;
+const ROLES = ["管理员", "内容编辑", "审核员", "访客"] as const;
 const ROLE_OPTIONS = ROLES.map((value) => ({ value: value as string, label: value }));
 
 const INITIAL_MEMBERS = PEOPLE.map((name, i) => ({
@@ -30,7 +30,7 @@ export function MembersPage() {
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
   const [email, setEmail] = useState("");
-  const [role, setRole] = useState("编辑");
+  const [role, setRole] = useState<string>(ROLES[1]);
   const [tried, setTried] = useState(false);
   const emailError = /^\S+@\S+\.\S+$/.test(email) ? undefined : "请输入正确的邮箱";
   const rows = members.filter((m) => matches(query, m.name, m.email));
@@ -85,7 +85,7 @@ const PERMISSIONS = ["查看内容", "编辑内容", "发布内容", "删除内�
 
 export function RolesPage() {
   const notify = useNotify();
-  const [grants, setGrants] = useState<readonly string[]>(["编辑/查看内容", "编辑/编辑内容", "审核/查看内容", "审核/发布内容", "审核/查看日志", "访客/查看内容"]);
+  const [grants, setGrants] = useState<readonly string[]>(["1/0", "1/1", "2/0", "2/2", "2/5", "3/0"]);
   const [dirty, setDirty] = useState(false);
   return (
     <DemoPage title="角色权限" description="管理员始终拥有全部权限。" actions={<KouButton variant="primary" disabled={!dirty} onClick={() => { setDirty(false); notify("权限已保存"); }}>保存</KouButton>}>
@@ -95,11 +95,11 @@ export function RolesPage() {
           getRowKey={(p) => p}
           columns={[
             { key: "permission", header: "权限", render: (p) => <Line strong>{p}</Line> },
-            ...ROLES.map((role) => ({
+            ...ROLES.map((role, roleIdx) => ({
               key: role,
               header: role,
               render: (p: string) => {
-                const key = `${role}/${p}`;
+                const key = `${roleIdx}/${(PERMISSIONS as readonly string[]).indexOf(p)}`;
                 const admin = role === "管理员";
                 return (
                   <KouCheckbox

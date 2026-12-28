@@ -1,4 +1,5 @@
 import { useId, useState, type ReactNode } from "react";
+import { useKouLocale } from "./locale-context.js";
 
 export interface KouRadioOption<T extends string> {
   value: T;
@@ -83,13 +84,14 @@ export interface KouRateProps {
 
 /** Star rating. Read-only when onChange is missing. */
 export function KouRate({ label, value, onChange, max = 5 }: KouRateProps) {
+  const { t } = useKouLocale();
   return (
-    <div role="group" aria-label={`${label}：${value} / ${max}`} className="inline-flex gap-1">
+    <div role="group" aria-label={`${label}: ${value} / ${max}`} className="inline-flex gap-1">
       {Array.from({ length: max }, (_, idx) => (
         <button
           key={idx}
           type="button"
-          aria-label={`${idx + 1} 星`}
+          aria-label={t("stars", { count: idx + 1 })}
           aria-pressed={idx < value}
           disabled={!onChange}
           onClick={() => onChange?.(idx + 1)}
@@ -113,12 +115,13 @@ export interface KouUploadProps {
 
 /** Click or drop files. Uploading them is up to you. */
 export function KouUpload({
-  title = "点击或拖动文件到这里",
+  title,
   hint,
   accept,
   multiple = false,
   onFiles
 }: KouUploadProps) {
+  const { t } = useKouLocale();
   const [over, setOver] = useState(false);
   const send = (list: FileList | null) => {
     if (list && list.length > 0) onFiles(multiple ? [...list] : [list[0]]);
@@ -153,7 +156,7 @@ export function KouUpload({
           e.target.value = "";
         }}
       />
-      <span className="block font-medium">{title}</span>
+      <span className="block font-medium">{title ?? t("uploadTitle")}</span>
       {hint ? <span style={{ color: "var(--ink-3)" }}>{hint}</span> : null}
     </label>
   );

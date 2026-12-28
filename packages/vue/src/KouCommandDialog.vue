@@ -3,8 +3,10 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, useTemplateRef, wa
 import { KouContent } from "./content.js";
 import KouKbd from "./KouKbd.vue";
 import type { KouCommandItem } from "./types.js";
+import { useKouLocale } from "./locale.js";
 
-const { items, placeholder = "输入命令、切换主题或跳转模块..." } = defineProps<{ items: readonly KouCommandItem[]; placeholder?: string }>();
+const { t } = useKouLocale();
+const { items, placeholder } = defineProps<{ items: readonly KouCommandItem[]; placeholder?: string }>();
 const open = defineModel<boolean>("open", { required: true });
 const emit = defineEmits<{ select: [item: KouCommandItem] }>();
 
@@ -61,7 +63,7 @@ function onKeydown(e: KeyboardEvent) {
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="搜索"
+      :aria-label="t('search')"
       class="kou-on-canvas w-full max-w-lg overflow-hidden"
       style="background-color: var(--vp-bg); color: var(--ink-1); border-radius: var(--panel-radius); border: 1px solid var(--rule-strong); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35)"
     >
@@ -70,11 +72,11 @@ function onKeydown(e: KeyboardEvent) {
           <circle cx="7" cy="7" r="4.5" />
           <path d="M10.5 10.5L13.5 13.5" />
         </svg>
-        <input ref="input" v-model="query" :placeholder="placeholder" :aria-label="placeholder" class="flex-1 bg-transparent outline-none text-xs" style="color: var(--ink-1)" @keydown="onKeydown" />
+        <input ref="input" v-model="query" :placeholder="placeholder ?? t('commandPlaceholder')" :aria-label="placeholder" class="flex-1 bg-transparent outline-none text-xs" style="color: var(--ink-1)" @keydown="onKeydown" />
         <KouKbd>ESC</KouKbd>
       </div>
       <div class="max-h-[320px] overflow-y-auto p-2 space-y-0.5 text-xs">
-        <div v-if="filtered.length === 0" class="py-8 text-center" style="color: var(--ink-3)">未匹配到相关指令</div>
+        <div v-if="filtered.length === 0" class="py-8 text-center" style="color: var(--ink-3)">{{ t("noCommands") }}</div>
         <button
           v-for="(item, idx) in filtered"
           :key="item.id"

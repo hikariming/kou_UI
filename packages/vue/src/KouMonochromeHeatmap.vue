@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import type { KouHeatmapRow } from "./types.js";
+import { useKouLocale } from "./locale.js";
 
-const { rows, columnPrefix = "W", caption = "颜色越深，数值越高" } = defineProps<{
+const { t } = useKouLocale();
+const { rows, columnPrefix = "W", caption } = defineProps<{
   title: string;
   rows: readonly KouHeatmapRow[];
   columnPrefix?: string;
@@ -36,11 +38,11 @@ const readout = computed(() => hovered.value ?? (rows[0] ? describe(rows[0], row
       </div>
     </div>
     <div class="flex flex-wrap items-center justify-between gap-2 text-xs" style="color: var(--ink-3)">
-      <span>{{ caption }}</span>
+      <span>{{ caption ?? t("heatmapCaption") }}</span>
       <div class="flex items-center gap-1">
-        <span>浅</span>
+        <span>{{ t("heatmapLow") }}</span>
         <span v-for="level in 5" :key="level" class="w-3 h-3 inline-block" :style="{ backgroundColor: `var(--h${level})`, borderRadius: 'var(--heat-radius)' }" />
-        <span>深</span>
+        <span>{{ t("heatmapHigh") }}</span>
       </div>
     </div>
   </div>

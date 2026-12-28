@@ -2,6 +2,7 @@ import { useRef, useState, type KeyboardEvent, type ReactNode, type RefObject } 
 import { KouCalendar, todayIso } from "./calendar.js";
 import { KouPopup } from "./popup.js";
 import { KouButton } from "./primitives.js";
+import { useKouLocale } from "./locale-context.js";
 
 interface PickerShellProps {
   open: boolean;
@@ -77,7 +78,8 @@ export interface KouDatePickerProps extends PickerBase {
   onChange: (next: string) => void;
 }
 
-export function KouDatePicker({ value, onChange, placeholder = "选择日期", min, max, ...rest }: KouDatePickerProps) {
+export function KouDatePicker({ value, onChange, placeholder, min, max, ...rest }: KouDatePickerProps) {
+  const { t } = useKouLocale();
   const [open, setOpen] = useState(false);
   const today = todayIso();
   const pick = (next: string) => {
@@ -89,15 +91,15 @@ export function KouDatePicker({ value, onChange, placeholder = "选择日期", m
       open={open}
       setOpen={setOpen}
       filled={value !== ""}
-      text={value || placeholder}
+      text={value || (placeholder ?? t("pickDate"))}
       label={rest["aria-label"]}
       invalid={rest["aria-invalid"]}
       disabled={rest.disabled}
       className={rest.className}
       footer={
         <>
-          <KouButton size="sm" variant="ghost" disabled={(min ? today < min : false) || (max ? today > max : false)} onClick={() => pick(today)}>今天</KouButton>
-          <KouButton size="sm" variant="ghost" disabled={value === ""} onClick={() => pick("")}>清除</KouButton>
+          <KouButton size="sm" variant="ghost" disabled={(min ? today < min : false) || (max ? today > max : false)} onClick={() => pick(today)}>{t("today")}</KouButton>
+          <KouButton size="sm" variant="ghost" disabled={value === ""} onClick={() => pick("")}>{t("clear")}</KouButton>
         </>
       }
     >
@@ -117,7 +119,8 @@ export interface KouDateRangePickerProps extends PickerBase {
 }
 
 /** Click the first and last day. onChange runs once both are chosen. */
-export function KouDateRangePicker({ value, onChange, placeholder = "选择日期范围", min, max, ...rest }: KouDateRangePickerProps) {
+export function KouDateRangePicker({ value, onChange, placeholder, min, max, ...rest }: KouDateRangePickerProps) {
+  const { t } = useKouLocale();
   const [open, setOpen] = useState(false);
   const [first, setFirst] = useState<string | null>(null);
   const toggle = (next: boolean) => {
@@ -135,14 +138,14 @@ export function KouDateRangePicker({ value, onChange, placeholder = "选择日�
       open={open}
       setOpen={toggle}
       filled={filled}
-      text={filled ? `${value.start} 至 ${value.end}` : placeholder}
+      text={filled ? t("dateRange", { start: value.start, end: value.end }) : (placeholder ?? t("pickDateRange"))}
       label={rest["aria-label"]}
       invalid={rest["aria-invalid"]}
       disabled={rest.disabled}
       className={rest.className}
       footer={
         <>
-          <span className="pl-2 text-xs" style={{ color: "var(--ink-2)" }}>{first ? "再选结束日期" : "先选开始日期"}</span>
+          <span className="pl-2 text-xs" style={{ color: "var(--ink-2)" }}>{first ? t("pickEnd") : t("pickStart")}</span>
           <KouButton
             size="sm"
             variant="ghost"
@@ -152,7 +155,7 @@ export function KouDateRangePicker({ value, onChange, placeholder = "选择日�
               toggle(false);
             }}
           >
-            清除
+            {t("clear")}
           </KouButton>
         </>
       }

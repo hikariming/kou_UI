@@ -20,11 +20,13 @@ import {
   serializeThemeCss,
   sidebarForMode,
   type KouDerivedTokens,
+  type KouLocale,
   type KouOfficialThemeId,
   type KouThemeMode,
   type KouThemePreset,
   type KouThemeSeeds
 } from "@kou-ui/tokens";
+import { KouLocaleProvider, useKouLocale } from "./locale-context.js";
 
 export interface KouThemeContextValue {
   activePresetId: KouOfficialThemeId | "custom";
@@ -53,6 +55,8 @@ export interface KouThemeProviderProps {
   defaultTheme?: KouOfficialThemeId;
   defaultSeeds?: Partial<KouThemeSeeds>;
   storageKey?: string;
+  /** Language of the built-in texts, from @kou-ui/react/locales. Simplified Chinese by default. */
+  locale?: KouLocale;
   className?: string;
   children: ReactNode;
 }
@@ -93,9 +97,11 @@ export function KouThemeProvider({
   defaultTheme = KOU_DEFAULT_THEME_ID,
   defaultSeeds,
   storageKey = "kou_ui_theme_seeds_v6",
+  locale,
   className = "",
   children
 }: KouThemeProviderProps) {
+  const inherited = useKouLocale().locale;
   const [seeds, setSeeds] = useState<Required<KouThemeSeeds>>(() => {
     if (typeof window !== "undefined" && storageKey) {
       try {
@@ -238,7 +244,7 @@ export function KouThemeProvider({
         style={inlineVars}
         className={`kou-root ${className}`.trim()}
       >
-        {children}
+        <KouLocaleProvider locale={locale ?? inherited}>{children}</KouLocaleProvider>
       </div>
     </KouThemeContext.Provider>
   );

@@ -1,9 +1,12 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import { colorsFor, plain } from "./plot.js";
+import { colorsFor } from "./plot.js";
 import type { KouPlotPalette, KouShare } from "./types.js";
+import { useKouLocale } from "./locale.js";
 
-const { data, centerLabel = "合计", palette = "shades", format = plain } = defineProps<{
+const i18n = useKouLocale();
+const { t } = i18n;
+const { data, centerLabel, palette = "shades", format: customFormat } = defineProps<{
   title: string;
   /** At most five parts */
   data: readonly KouShare[];
@@ -11,6 +14,7 @@ const { data, centerLabel = "合计", palette = "shades", format = plain } = def
   palette?: KouPlotPalette;
   format?: (value: number) => string;
 }>();
+const format = (value: number) => (customFormat ?? i18n.formatNumber)(value);
 
 const RADIUS = 68;
 const LENGTH = 2 * Math.PI * RADIUS;
@@ -26,7 +30,7 @@ const arcs = computed(() => {
     return arc;
   });
 });
-const shown = computed(() => (active.value === null ? { label: centerLabel, value: total.value } : data[active.value]));
+const shown = computed(() => (active.value === null ? { label: centerLabel ?? t("total"), value: total.value } : data[active.value]));
 </script>
 
 <template>

@@ -91,7 +91,7 @@ function savedSeeds(key: string): Partial<KouThemeSeeds> | null {
   }
 }
 
-export function createKouTheme(options: Required<Omit<KouThemeProviderProps, "defaultSeeds">> & Pick<KouThemeProviderProps, "defaultSeeds">): KouTheme {
+export function createKouTheme(options: Required<Omit<KouThemeProviderProps, "defaultSeeds" | "locale">> & Pick<KouThemeProviderProps, "defaultSeeds">): KouTheme {
   const { defaultTheme, defaultSeeds, storageKey } = options;
   const accentKey = storageKey === "" ? "" : `${storageKey}_accent`;
   const sidebarKey = storageKey === "" ? "" : `${storageKey}_sidebar`;

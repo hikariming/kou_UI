@@ -36,10 +36,11 @@ import {
   KouTimeline
 } from "@kou-ui/react";
 import { useNotify } from "../components/Notify.js";
+import { monthNames } from "../i18n/dates.js";
 
 const PEOPLE = ["陈宇", "林岚", "周越", "许知远"];
 
-const MONTHS = Array.from({ length: 12 }, (_, i) => `${i + 1}月`);
+const MONTHS = monthNames();
 const A = [120, 132, 101, 134, 190, 230, 210, 242, 256, 238, 271, 290];
 const B = [90, 82, 91, 114, 130, 160, 172, 168, 190, 201, 195, 220];
 const C = [40, 52, 61, 58, 72, 80, 95, 102, 99, 118, 126, 140];
@@ -119,7 +120,7 @@ export function ElementSamples() {
         <KouCard title="切换与分页">
           <div className="space-y-6">
             <KouTabs value={tab} onChange={setTab} items={[{ value: "one", label: "标签一", count: 8 }, { value: "two", label: "标签二" }, { value: "three", label: "标签三" }]} />
-            <KouSegmented value={seg} onChange={setSeg} options={[{ value: "day", label: "日" }, { value: "week", label: "周" }, { value: "month", label: "月" }]} />
+            <KouSegmented value={seg} onChange={setSeg} options={[{ value: "day", label: "按日" }, { value: "week", label: "按周" }, { value: "month", label: "按月" }]} />
             <KouPagination page={page} pageSize={10} total={86} onChange={setPage} />
           </div>
         </KouCard>

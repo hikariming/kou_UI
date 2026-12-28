@@ -11,8 +11,6 @@ export function colorsFor(palette: KouPlotPalette, count: number): readonly stri
   return count <= FEW_SHADES.length ? FEW_SHADES : SHADES;
 }
 
-export const plain = (value: number) => value.toLocaleString("zh-CN");
-
 export const PLOT_TOP = 10;
 export const PLOT_BOTTOM = 28;
 

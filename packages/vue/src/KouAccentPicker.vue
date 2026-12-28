@@ -3,7 +3,10 @@ import { computed, ref, useTemplateRef } from "vue";
 import { KOU_ACCENTS, KOU_SIDEBARS, findAccent, findSidebar } from "@kou-ui/tokens";
 import KouPopup from "./KouPopup.vue";
 import { useKouTheme } from "./theme.js";
+import { useKouLocale } from "./locale.js";
 
+const i18n = useKouLocale();
+const { t } = i18n;
 defineOptions({ inheritAttrs: false });
 const { sidebar: withSidebar = false } = defineProps<{
   /** Also offer sidebar background colours */
@@ -12,15 +15,15 @@ const { sidebar: withSidebar = false } = defineProps<{
 const { accent, sidebar, mode, seeds, setAccent, setSidebar } = useKouTheme();
 const open = ref(false);
 const trigger = useTemplateRef("trigger");
-const label = computed(() => (withSidebar ? "选择主色和侧边栏颜色" : "选择主色"));
+const label = computed(() => (withSidebar ? t("pickColors") : t("pickAccent")));
 
 const sections = computed(() => {
   const dark = mode.value === "dark";
   const list = [
     {
-      title: "主色",
-      customLabel: "自定义主色",
-      options: KOU_ACCENTS.map((item) => ({ id: item.id, name: item.name, value: item.light, color: item[mode.value] })),
+      title: t("accent"),
+      customLabel: t("customAccent"),
+      options: KOU_ACCENTS.map((item) => ({ id: item.id, name: i18n.nameOf(item.name), value: item.light, color: item[mode.value] })),
       currentId: findAccent(accent.value)?.id,
       color: seeds.value.accent,
       value: accent.value,
@@ -29,9 +32,9 @@ const sections = computed(() => {
   ];
   if (withSidebar) {
     list.push({
-      title: "侧边栏底色",
-      customLabel: "自定义侧边栏颜色",
-      options: KOU_SIDEBARS.map((item) => ({ id: item.id, name: (dark && item.nameDark) || item.name, value: item.light, color: item[mode.value] })),
+      title: t("sidebarColor"),
+      customLabel: t("customSidebar"),
+      options: KOU_SIDEBARS.map((item) => ({ id: item.id, name: i18n.nameOf((dark && item.nameDark) || item.name), value: item.light, color: item[mode.value] })),
       currentId: findSidebar(sidebar.value)?.id,
       color: seeds.value.sidebar,
       value: sidebar.value,
@@ -77,7 +80,7 @@ function onKeydown(e: KeyboardEvent) {
         <div class="px-1 pb-2 flex items-baseline justify-between gap-3">
           <span class="font-semibold">{{ section.title }}</span>
           <span class="text-xs kou-tabular" style="color: var(--ink-2)">
-            {{ section.options.find((item) => item.id === section.currentId)?.name ?? "自定义" }} {{ section.color }}
+            {{ section.options.find((item) => item.id === section.currentId)?.name ?? t("custom") }} {{ section.color }}
           </span>
         </div>
         <div class="grid grid-cols-4 gap-1">

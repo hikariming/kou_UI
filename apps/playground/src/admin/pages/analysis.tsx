@@ -12,6 +12,7 @@ import {
   KouTabs
 } from "@kou-ui/react";
 import { downloadCsv, formatNumber, Line, Muted } from "../shared.js";
+import { monthNames, weekdayNames } from "../../i18n/dates.js";
 
 const VISITS = [42, 38, 35, 28, 36, 49, 44, 46, 43, 58, 48, 36, 26, 41, 38, 47];
 const EVENTS = [32, 24, 18, 8, 18, 31, 22, 27, 24, 40, 28, 12, 5, 24, 12, 28];
@@ -21,7 +22,7 @@ type Metric = "visits" | "signups";
 
 const RANGES: Readonly<Record<Range, { labels: readonly string[]; now: readonly number[]; before: readonly number[] }>> = {
   week: {
-    labels: ["周一", "周二", "周三", "周四", "周五", "周六", "周日"],
+    labels: weekdayNames(),
     now: [820, 932, 901, 1034, 1290, 730, 620],
     before: [760, 810, 870, 940, 1105, 790, 640]
   },
@@ -31,7 +32,7 @@ const RANGES: Readonly<Record<Range, { labels: readonly string[]; now: readonly 
     before: [4980, 5420, 6010, 6120]
   },
   year: {
-    labels: Array.from({ length: 12 }, (_, i) => `${i + 1}月`),
+    labels: monthNames(),
     now: [6200, 7100, 6800, 7600, 8100, 7900, 8800, 9300, 9100, 9900, 10400, 11200],
     before: [5100, 5600, 5900, 6100, 6900, 7200, 7000, 7700, 8200, 8100, 8900, 9400]
   }

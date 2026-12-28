@@ -54,6 +54,14 @@ export default function App() {
 @source "../node_modules/@kou-ui/react/dist";
 ```
 
+组件自带的文字支持 20 种语言，默认是简体中文 / *built-in texts come in 20 languages, Simplified Chinese by default*：
+
+```tsx
+import { en } from "@kou-ui/react/locales";
+
+<KouThemeProvider locale={en}>…</KouThemeProvider>
+```
+
 文档和示例：https://hikariming.github.io/kou_UI/
 
 ## License

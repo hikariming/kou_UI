@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
 import { BASE, HORIZON_DAYS, TASKS, TEAMS, TODAY, WEEKS, chainOf, dateOf, teamLoad, type Plan } from "./project.ts";
 import { useTween, type Spans } from "./useTween.ts";
+import { monthNames } from "../i18n/dates.js";
 
 const AXIS = 26;
 const BAND_GAP = 7;
@@ -20,7 +21,7 @@ const DELAYS = Object.fromEntries(TASKS.map((task) => [task.id, DEPTH[task.id] *
 /** First day of each month inside the plan */
 const MONTHS = Array.from({ length: HORIZON_DAYS }, (_, day) => ({ day, date: dateOf(day) }))
   .filter(({ date }) => date.endsWith("-01"))
-  .map(({ day, date }) => ({ day, label: `${Number(date.slice(0, 2))}月` }));
+  .map(({ day, date }) => ({ day, label: monthNames()[Number(date.slice(0, 2)) - 1] }));
 
 /** Rough width of a 12px label: Chinese characters are square, the rest about half as wide */
 const textWidth = (text: string) => [...text].reduce((sum, char) => sum + (char > "\u2E7F" ? 12 : char === " " ? 3.5 : 7), 0);

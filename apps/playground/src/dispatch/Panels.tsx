@@ -99,7 +99,7 @@ export function OrderPanel({
                 {clock(op.start)}–{clock(endOf(op))}，{op.duration} 分钟
               </div>
               {canMove ? (
-                <div className="pt-2 flex gap-1.5">
+                <div className="pt-2 flex flex-wrap gap-1.5">
                   <KouButton size="sm" disabled={op.start - 15 < time} onClick={() => onNudge(op, -15)}>提前 15 分</KouButton>
                   <KouButton size="sm" onClick={() => onNudge(op, 15)}>推后 15 分</KouButton>
                   <KouButton size="sm" onClick={() => onSwitch(op)}>换设备</KouButton>

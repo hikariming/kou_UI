@@ -4,8 +4,10 @@ import KouButton from "./KouButton.vue";
 import KouCalendar from "./KouCalendar.vue";
 import PickerShell from "./PickerShell.vue";
 import type { KouDateRange } from "./types.js";
+import { useKouLocale } from "./locale.js";
 
-const { placeholder = "选择日期范围" } = defineProps<{ placeholder?: string; min?: string; max?: string }>();
+const { t } = useKouLocale();
+const { placeholder } = defineProps<{ placeholder?: string; min?: string; max?: string }>();
 /** Changes once both days are chosen */
 const model = defineModel<KouDateRange>({ required: true });
 const open = ref(false);
@@ -31,11 +33,11 @@ function clear() {
 </script>
 
 <template>
-  <PickerShell v-model:open="open" :text="filled ? `${model.start} 至 ${model.end}` : placeholder" :filled="filled">
+  <PickerShell v-model:open="open" :text="filled ? t('dateRange', { start: model.start, end: model.end }) : (placeholder ?? t('pickDateRange'))" :filled="filled">
     <KouCalendar :model-value="first ?? model.start" :end="first ? '' : model.end" :min="min" :max="max" autofocus @pick="pick" />
     <template #footer>
-      <span class="pl-2 text-xs" style="color: var(--ink-2)">{{ first ? "再选结束日期" : "先选开始日期" }}</span>
-      <KouButton size="sm" variant="ghost" :disabled="!filled && first === null" @click="clear">清除</KouButton>
+      <span class="pl-2 text-xs" style="color: var(--ink-2)">{{ first ? t("pickEnd") : t("pickStart") }}</span>
+      <KouButton size="sm" variant="ghost" :disabled="!filled && first === null" @click="clear">{{ t("clear") }}</KouButton>
     </template>
   </PickerShell>
 </template>

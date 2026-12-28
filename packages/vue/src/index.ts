@@ -51,5 +51,8 @@ export { default as KouTrendChart } from "./KouTrendChart.vue";
 export { default as KouUpload } from "./KouUpload.vue";
 export { default as KouViewportHeader } from "./KouViewportHeader.vue";
 
+export { default as KouPopup } from "./KouPopup.vue";
+export { KOU_LOCALE_KEY, provideKouLocale, useKouLocale } from "./locale.js";
 export { useKouTheme, type KouTheme } from "./theme.js";
 export type * from "./types.js";
+export type { KouLocale, KouMessageKey, KouMessages } from "@kou-ui/tokens";

@@ -9,13 +9,14 @@ import {
   type KouHeatmapRow,
   type KouTrendPoint
 } from "@kou-ui/react";
+import { compactNumber, monthNames } from "../i18n/dates.js";
 
 const OUTPUT = [42, 48, 45, 53, 58, 55, 63, 68, 66, 74, 79, 86];
 
 const TREND: readonly KouTrendPoint[] = OUTPUT.map((value, idx) => ({
-  label: `${idx + 1}月`,
+  label: monthNames()[idx],
   primary: value,
-  readout: `${idx + 1}月 · ${value} 万次`
+  readout: `${monthNames()[idx]} · ${compactNumber(value * 10000)}`
 }));
 
 const ACTIVITY: readonly KouHeatmapRow[] = [

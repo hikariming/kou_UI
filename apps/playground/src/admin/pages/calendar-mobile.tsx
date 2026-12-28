@@ -1,6 +1,7 @@
 import { Plus } from "lucide-react";
 import { KouButton } from "@kou-ui/react";
 import { TODAY } from "../shared.js";
+import { dayTitle, weekdayLetters } from "../../i18n/dates.js";
 
 export interface CalendarEvent {
   date: string;
@@ -26,8 +27,8 @@ export function CalendarMobile({
   return (
     <div className="sm:hidden">
       <div className="grid grid-cols-7 text-center text-sm">
-        {["一", "二", "三", "四", "五", "六", "日"].map((day) => (
-          <div key={day} className="pb-1 text-xs" style={{ color: "var(--ink-2)" }}>{day}</div>
+        {weekdayLetters().map((day, i) => (
+          <div key={i} className="pb-1 text-xs" style={{ color: "var(--ink-2)" }}>{day}</div>
         ))}
         {dates.map((date, i) => {
           if (date === null) return <span key={i} />;
@@ -62,7 +63,7 @@ export function CalendarMobile({
       <div className="mt-4 pt-4" style={{ borderTop: "1px solid var(--rule)" }}>
         <div className="pb-1 flex items-center justify-between gap-3">
           <h2 className="text-sm font-semibold kou-tabular">
-            {Number(selected.slice(5, 7))} 月 {Number(selected.slice(8))} 日
+            {dayTitle(selected)}
           </h2>
           <KouButton size="sm" icon={<Plus size={14} />} onClick={onAdd}>添加日程</KouButton>
         </div>

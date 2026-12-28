@@ -73,7 +73,7 @@ export function DemoCard({
   return (
     <div id={id} className="scroll-mt-20 space-y-3">
       <div className="flex items-end justify-between gap-4">
-        <div className="text-sm">
+        <div className="min-w-0 wrap-anywhere text-sm">
           <h3 className="font-semibold">{title}</h3>
           <p style={{ color: "var(--ink-2)" }}>{description}</p>
         </div>

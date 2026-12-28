@@ -242,7 +242,7 @@ export function ComponentsDocsPage({
             />
           </section>
 
-          <footer className="flex items-center justify-between gap-4">
+          <footer className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
             {prevDoc ? (
               <KouButton
                 variant="ghost"

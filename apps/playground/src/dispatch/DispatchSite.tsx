@@ -117,7 +117,7 @@ export function DispatchSite() {
     dispatch({
       type: "commit",
       ops: draft.ops,
-      text: planId ? `采用方案：${draft.title}` : draft.title.startsWith("排入") ? draft.title : `调整 ${draft.title}`,
+      text: planId ? `采用方案：${draft.title}` : draft.orderId && !state.ops.some((op) => op.orderId === draft.orderId) ? draft.title : `调整 ${draft.title}`,
       orderId: draft.orderId
     });
     clearDraft();

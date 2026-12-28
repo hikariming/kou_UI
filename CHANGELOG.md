@@ -2,6 +2,22 @@
 
 三个包 `@kou-ui/tokens`、`@kou-ui/react` 和 `@kou-ui/vue` 使用同一个版本号。1.0 之前接口还可能调整。
 
+## [0.0.4] - 2026-12-28
+
+组件自带的文字支持 20 种语言，默认仍是简体中文。React 版和 Vue 版改动相同。
+
+### 新增
+
+- `KouThemeProvider` 新增 `locale` 属性，语言从 `@kou-ui/react/locales` 或 `@kou-ui/vue/locales` 导入，只会打包你用到的语言。
+- `useKouLocale()` 可以取到当前语言，以及文字、日期和数字的格式化方法。React 另有 `KouLocaleProvider`，Vue 另有 `provideKouLocale`，用来只换一部分页面的语言。
+- `@kou-ui/tokens` 新增 `KouLocale` 类型和 `createTranslator`，单个语言可以按需加载，如 `@kou-ui/tokens/locales/ja`。
+- 导出浮层组件 `KouPopup`。
+
+### 改进
+
+- 日历的月份、星期，图表的数字，表格的文字排序，都按当前语言显示。
+- `KouThemeStudio` 里的“主题色”改称“主色”，和主色选择器一致。
+
 ## [0.0.3] - 2026-12-28
 
 这一版可以换侧边栏颜色了。React 版和 Vue 版改动相同，没有不兼容的改动。
@@ -48,6 +64,7 @@
 - 亮色和暗色两种模式，默认主色为橙色。
 - 选好侧边栏、内容区和主色三个颜色，其余颜色自动算出。
 
+[0.0.4]: https://github.com/hikariming/kou_UI/compare/v0.0.3...v0.0.4
 [0.0.3]: https://github.com/hikariming/kou_UI/compare/v0.0.2...v0.0.3
 [0.0.2]: https://github.com/hikariming/kou_UI/compare/v0.0.1...v0.0.2
 [0.0.1]: https://github.com/hikariming/kou_UI/releases/tag/v0.0.1

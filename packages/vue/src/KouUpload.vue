@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { ref } from "vue";
+import { useKouLocale } from "./locale.js";
 
-const { title = "点击或拖动文件到这里", multiple = false } = defineProps<{ title?: string; hint?: string; accept?: string; multiple?: boolean }>();
+const { t } = useKouLocale();
+const { title, multiple = false } = defineProps<{ title?: string; hint?: string; accept?: string; multiple?: boolean }>();
 /** Uploading the files is up to you */
 const emit = defineEmits<{ files: [files: readonly File[]] }>();
 const over = ref(false);
@@ -34,7 +36,7 @@ function onChange(e: Event) {
     @drop.prevent="onDrop"
   >
     <input type="file" class="sr-only" :accept="accept" :multiple="multiple" @change="onChange" />
-    <span class="block font-medium">{{ title }}</span>
+    <span class="block font-medium">{{ title ?? t("uploadTitle") }}</span>
     <span v-if="hint" style="color: var(--ink-3)">{{ hint }}</span>
   </label>
 </template>

@@ -1,5 +1,5 @@
 import type { Component, VNodeChild } from "vue";
-import type { KouOfficialThemeId, KouThemeSeeds } from "@kou-ui/tokens";
+import type { KouLocale, KouOfficialThemeId, KouThemeSeeds } from "@kou-ui/tokens";
 
 /** Text, a vnode from h(), or a component such as an icon */
 export type KouContentValue = VNodeChild | Component;
@@ -213,4 +213,6 @@ export interface KouThemeProviderProps {
   defaultSeeds?: Partial<KouThemeSeeds>;
   /** Pass an empty string to stop saving the choice in localStorage */
   storageKey?: string;
+  /** Language of the built-in texts, from @kou-ui/vue/locales. Simplified Chinese by default. */
+  locale?: KouLocale;
 }

@@ -4,8 +4,11 @@ import { KouContent } from "./content.js";
 import KouCheckbox from "./KouCheckbox.vue";
 import KouPagination from "./KouPagination.vue";
 import type { KouContentValue, KouTableColumn } from "./types.js";
+import { useKouLocale } from "./locale.js";
 
-const { columns, rows, getRowKey, pageSize, emptyText = "没有数据", loading = false, onSelectRow } = defineProps<{
+const i18n = useKouLocale();
+const { t } = i18n;
+const { columns, rows, getRowKey, pageSize, emptyText, loading = false, onSelectRow } = defineProps<{
   columns: readonly KouTableColumn<Row>[];
   rows: readonly Row[];
   getRowKey: (row: Row) => string;
@@ -35,7 +38,7 @@ const sorted = computed(() => {
   return [...rows].sort((a, b) => {
     const x = sortValue(a);
     const y = sortValue(b);
-    return (typeof x === "number" && typeof y === "number" ? x - y : String(x).localeCompare(String(y), "zh-CN")) * direction;
+    return (typeof x === "number" && typeof y === "number" ? x - y : String(x).localeCompare(String(y), i18n.locale.code)) * direction;
   });
 });
 // Filtering can leave fewer pages than before
@@ -119,7 +122,7 @@ watch([() => visibleKeys.value.join("|"), sortId], (now, before) => measure(now[
           <tr>
             <th v-if="checkable" class="w-10 pl-4">
               <KouCheckbox
-                aria-label="选择本页全部"
+                :aria-label="t('selectPage')"
                 :model-value="visible.length > 0 && checkedCount === visible.length"
                 :indeterminate="checkedCount > 0 && checkedCount < visible.length"
                 @update:model-value="setChecked(visibleKeys, $event)"
@@ -161,7 +164,7 @@ watch([() => visibleKeys.value.join("|"), sortId], (now, before) => measure(now[
               @keydown.enter.self="onSelectRow?.(row)"
             >
               <td v-if="checkable" class="w-10 pl-4" @click.stop>
-                <KouCheckbox :aria-label="`选择 ${getRowKey(row)}`" :model-value="checked.has(getRowKey(row))" @update:model-value="setChecked([getRowKey(row)], $event)" />
+                <KouCheckbox :aria-label="t('selectRow', { key: getRowKey(row) })" :model-value="checked.has(getRowKey(row))" @update:model-value="setChecked([getRowKey(row)], $event)" />
               </td>
               <td v-for="(col, idx) in columns" :key="col.key" :class="[col.align === 'right' ? 'text-right' : 'text-left', { 'kou-tabular': col.mono || col.align === 'right', 'kou-pin': idx === 0 }]">
                 <slot :name="`cell-${col.key}`" :row="row"><KouContent :value="cell(row, col)" /></slot>
@@ -175,7 +178,7 @@ watch([() => visibleKeys.value.join("|"), sortId], (now, before) => measure(now[
           <rect x="6.75" y="6.75" width="26.5" height="26.5" rx="4" />
           <path d="M12.5 15h15M12.5 20h15M12.5 25h8" stroke-linecap="round" />
         </svg>
-        {{ emptyText }}
+        {{ emptyText ?? t("noData") }}
       </div>
     </div>
     <KouPagination v-if="pageSize && rows.length > pageSize" :page="currentPage" :page-size="pageSize" :total="rows.length" @update:page="page = $event" />

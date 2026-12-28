@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, type ReactNode } from "react";
 import { KouButton } from "./primitives.js";
+import { useKouLocale } from "./locale-context.js";
 
 export interface KouTabItem<T extends string> {
   value: T;
@@ -68,6 +69,7 @@ function pageList(page: number, pageCount: number): readonly (number | null)[] {
 }
 
 export function KouPagination({ page, pageSize, total, onChange }: KouPaginationProps) {
+  const { t } = useKouLocale();
   const pageCount = Math.max(1, Math.ceil(total / pageSize));
   const first = total === 0 ? 0 : (page - 1) * pageSize + 1;
   const last = Math.min(total, page * pageSize);
@@ -79,22 +81,22 @@ export function KouPagination({ page, pageSize, total, onChange }: KouPagination
     </button>
   );
   return (
-    <nav aria-label="分页" className="flex flex-wrap items-center justify-between gap-3 text-[13px]" style={{ color: "var(--ink-2)" }}>
+    <nav aria-label={t("pagination")} className="flex flex-wrap items-center justify-between gap-3 text-[13px]" style={{ color: "var(--ink-2)" }}>
       <span className="kou-tabular">
-        第 {first}–{last} 条，共 {total} 条
+        {t("pageRange", { first, last, total })}
       </span>
       <span className="flex items-center gap-0.5">
-        {step("上一页", page - 1, "M8.5 3.5L5 7l3.5 3.5")}
+        {step(t("previousPage"), page - 1, "M8.5 3.5L5 7l3.5 3.5")}
         {pageList(page, pageCount).map((item, idx) =>
           item === null ? (
             <span key={`gap-${idx}`} aria-hidden="true" className="w-7 text-center">…</span>
           ) : (
-            <button key={item} type="button" aria-label={`第 ${item} 页`} aria-current={item === page ? "page" : undefined} onClick={() => onChange(item)} className="kou-page kou-tabular">
+            <button key={item} type="button" aria-label={t("page", { page: item })} aria-current={item === page ? "page" : undefined} onClick={() => onChange(item)} className="kou-page kou-tabular">
               {item}
             </button>
           )
         )}
-        {step("下一页", page + 1, "M5.5 3.5L9 7l-3.5 3.5")}
+        {step(t("nextPage"), page + 1, "M5.5 3.5L9 7l-3.5 3.5")}
       </span>
     </nav>
   );
@@ -211,6 +213,7 @@ export interface KouDrawerProps {
 
 /** Side panel for details and short forms. Closes on Escape or a click outside. */
 export function KouDrawer({ open, onClose, title, footer, tone = "sheet", children }: KouDrawerProps) {
+  const { t } = useKouLocale();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
 
@@ -247,7 +250,7 @@ export function KouDrawer({ open, onClose, title, footer, tone = "sheet", childr
               {title}
             </h2>
             <KouButton size="sm" variant="ghost" onClick={onClose}>
-              关闭
+              {t("close")}
             </KouButton>
           </header>
           <div className={`flex-1 overflow-y-auto ${tone === "tray" ? "px-3 py-4" : "px-6 py-5"} space-y-6`}>{children}</div>

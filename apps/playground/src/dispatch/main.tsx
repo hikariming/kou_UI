@@ -1,4 +1,6 @@
-import { DispatchSite } from "./DispatchSite.js";
 import { mount } from "../mount.js";
 
-mount(<DispatchSite />);
+void mount(async () => {
+  const { DispatchSite } = await import("./DispatchSite.js");
+  return <DispatchSite />;
+});

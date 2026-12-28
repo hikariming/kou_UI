@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useKouLocale } from "./locale-context.js";
 
 export interface KouTrendPoint {
   label: string;
@@ -6,7 +7,7 @@ export interface KouTrendPoint {
   primary: number;
   /** Optional secondary comparison series in [0, maxValue] */
   secondary?: number;
-  /** Formatted hover summary (e.g. "W12 · 23分 · 5.9x") */
+  /** Formatted hover summary (e.g. "W12 · 23 · 5.9x") */
   readout?: string;
 }
 
@@ -269,8 +270,9 @@ export function KouMonochromeHeatmap({
   title,
   rows,
   columnPrefix = "W",
-  caption = "颜色越深，数值越高"
+  caption
 }: KouMonochromeHeatmapProps) {
+  const { t } = useKouLocale();
   const initialReadout =
     rows.length > 0
       ? `${rows[0].label} · ${columnPrefix}${rows[0].levels.length} · L${
@@ -323,9 +325,9 @@ export function KouMonochromeHeatmap({
         className="flex flex-wrap items-center justify-between gap-2 text-xs"
         style={{ color: "var(--ink-3)" }}
       >
-        <span>{caption}</span>
+        <span>{caption ?? t("heatmapCaption")}</span>
         <div className="flex items-center gap-1">
-          <span>浅</span>
+          <span>{t("heatmapLow")}</span>
           {([1, 2, 3, 4, 5] as const).map((lvl) => (
             <span
               key={lvl}
@@ -336,7 +338,7 @@ export function KouMonochromeHeatmap({
               }}
             />
           ))}
-          <span>深</span>
+          <span>{t("heatmapHigh")}</span>
         </div>
       </div>
     </div>
