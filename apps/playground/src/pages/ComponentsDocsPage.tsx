@@ -11,6 +11,7 @@ import {
   DocPageLayout,
   type DocTocAnchor
 } from "../components/DocLayout.js";
+import { ComponentArt } from "../components/ComponentArt.js";
 import { FrameworkSwitch, useFramework } from "../framework.js";
 import { useVueCode, VueDemo } from "../components/VueDemo.js";
 import type { ComponentPropRow } from "../data/component-doc-types.js";
@@ -119,7 +120,7 @@ export function ComponentsDocsPage({
         { id: "doc-api", label: "参数" },
         { id: "doc-tokens", label: "主题变量" }
       ]
-    : [];
+    : CATEGORIES.map((cat) => ({ id: `cat-${cat}`, label: cat }));
 
   return (
     <DocPageLayout tocAnchors={tocAnchors}>
@@ -130,21 +131,21 @@ export function ComponentsDocsPage({
             <FrameworkSwitch value={framework} onChange={chooseFramework} />
           </div>
           {CATEGORIES.map((cat) => (
-            <section key={cat}>
-              <h2 className="pb-2 text-sm" style={{ color: "var(--ink-3)" }}>
-                {cat}
-              </h2>
-              <div style={{ borderTop: "1px solid var(--rule)" }}>
+            <section key={cat} id={`cat-${cat}`} className="scroll-mt-20">
+              <h2 className="pb-4 text-base font-semibold">{cat}</h2>
+              <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-4 sm:gap-x-6 gap-y-8">
                 {ALL_COMPONENT_DOCS.filter((c) => c.category === cat).map((comp) => (
                   <button
                     key={comp.id}
                     type="button"
                     onClick={() => onSelectComponent(comp.id)}
-                    className="kou-row w-full py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-x-4 gap-y-1 text-left text-sm cursor-pointer"
-                    style={{ borderRadius: 0 }}
+                    className="doc-tile flex flex-col text-left text-[13px] leading-relaxed cursor-pointer"
                   >
-                    <span className="sm:col-span-3 font-semibold">{comp.name}</span>
-                    <span className="sm:col-span-9" style={{ color: "var(--ink-2)" }}>
+                    <span className="doc-tile-art block w-full overflow-hidden">
+                      <ComponentArt id={comp.id} />
+                    </span>
+                    <span className="mt-3 text-sm font-semibold">{comp.name}</span>
+                    <span className="mt-0.5" style={{ color: "var(--ink-2)" }}>
                       {comp.summary}
                     </span>
                   </button>

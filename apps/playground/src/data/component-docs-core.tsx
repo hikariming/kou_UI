@@ -185,7 +185,7 @@ export const CORE_COMPONENT_DOCS: readonly ComponentDocSpec[] = [
     category: "布局",
     name: "应用框架",
     enName: "KouAppShell / KouSidebar",
-    summary: "深色底框托住一张圆角内容页，侧边栏可以折叠。",
+    summary: "底框托住一张圆角内容页，深浅可选，侧边栏可以折叠。",
     importStatement: 'import { KouAppShell, KouSidebar } from "@kou-ui/react";',
     whenToUse: [
       "作为后台系统最外层的框架。",

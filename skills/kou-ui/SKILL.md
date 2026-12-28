@@ -7,7 +7,7 @@ description: Apply the kou_UI look (dark tray, one rounded sheet, compact sideba
 
 kou_UI is for industrial and serious enterprise software, where misreading a number has consequences. It takes restraint and softness from Kyoto, and composition from the seal carving of the Xiling Seal Society (西泠印社): arrange the content first, then place one seal.
 
-A page is mounted like a scroll: a dark tray frames one sheet of paper, and everything on the sheet is divided by thin lines. If a screen could pass for a stock admin template (white top bar, grey page, grid of bordered cards), it is wrong.
+A page is mounted like a scroll: a tray (dark by default; a light one works too) frames one sheet of paper, and everything on the sheet is divided by thin lines. If a screen could pass for a stock admin template (white top bar, grey page, grid of bordered cards), it is wrong.
 
 ## 1. The frame
 

@@ -166,3 +166,14 @@ html, body {
 .gallery-section .kou-section {
   scroll-margin-top: 72px;
 }
+
+/* Component overview tiles */
+.doc-tile-art {
+  background: var(--vp-well);
+  border-radius: var(--panel-radius);
+  box-shadow: inset 0 0 0 1px transparent;
+  transition: box-shadow 0.15s ease;
+}
+.doc-tile:hover .doc-tile-art {
+  box-shadow: inset 0 0 0 1px var(--ink-3);
+}

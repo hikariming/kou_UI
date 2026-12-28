@@ -356,7 +356,7 @@ accentFg   = CR(accent, "#1a1c21") > CR(accent, "#ffffff") ? "#1a1c21" : "#fffff
           <section id="geo-shell" className="space-y-3 scroll-mt-20">
             <h2 className="text-base font-semibold">页面布局</h2>
             <p className="text-sm leading-relaxed" style={{ color: "var(--ink-2)" }}>
-              <code>KouAppShell</code> 像装裱一幅字：深色底框四面留边，中间托住一张圆角的白纸。纸上的内容用 <code>KouCard</code> 分区，默认只有一条细线，不加边框和阴影。
+              <code>KouAppShell</code> 像装裱一幅字：底框四面留边，中间托住一张圆角的纸。底框默认深色，换成浅色也好看。纸上的内容用 <code>KouCard</code> 分区，默认只有一条细线，不加边框和阴影。
             </p>
             <dl className="text-[13px]" style={{ borderTop: "1px solid var(--rule)" }}>
               {FRAME_SIZES.map(([label, size]) => (

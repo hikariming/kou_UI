@@ -1,15 +1,5 @@
 import type { ReactNode } from "react";
-
-/* Every drawing uses theme variables, so it follows the accent and dark mode. */
-
-const WELL = "var(--vp-well)";
-const PAPER = "var(--vp-bg)";
-const INK = "var(--ink-1)";
-const SOFT = "var(--ink-3)";
-const RULE = "var(--rule-strong)";
-const SEAL = "var(--accent)";
-const ALERT = "var(--mark-alert)";
-const TRAY = "var(--sh-bg)";
+import { ALERT, INK, PAPER, RULE, SEAL, SOFT, TRAY, WELL } from "./artColors.js";
 
 /* ---------- Overview: the four layers of a page ---------- */
 
@@ -28,7 +18,7 @@ const LAYERS = [
   { name: "一方印", text: "主题色只落一处" },
   { name: "字与留白", text: "细线分区，疏密有致" },
   { name: "一张纸", text: "圆角白纸，单独滚动" },
-  { name: "深色底框", text: "四面留边，托住这张纸" }
+  { name: "底框", text: "深浅皆可，托住这张纸" }
 ] as const;
 
 function layerY(index: number): number {
@@ -402,7 +392,7 @@ const RULES: readonly { text: string; art: ReactNode }[] = [
     )
   },
   {
-    text: "深色底框四面留边，内容都放在一张圆角的纸上，只有纸会滚动。",
+    text: "底框四面留边，深色浅色都可以。内容都放在一张圆角的纸上，只有纸会滚动。",
     art: (
       <>
         <rect x="10" y="4" width="100" height="56" rx="6" fill={TRAY} stroke={RULE} strokeWidth="0.75" />
