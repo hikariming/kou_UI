@@ -53,7 +53,7 @@ npm install @kou-ui/vue     # Vue 3.5 及以上
 
 ```tsx
 <KouAccentPicker />          // 让用户自己换主色
-<KouAccentPicker sidebar />  // 再加上侧边栏底色，从 0.0.3 开始支持
+<KouAccentPicker sidebar />  // 再加上侧边栏底色
 ```
 
 ## 设计从哪里来
@@ -200,7 +200,7 @@ pnpm dev         # http://127.0.0.1:4180
 pnpm test
 ```
 
-现在是 0.0.2，接口还可能调整。想参与的话，先看[贡献指南](./CONTRIBUTING.md)。
+现在是 0.0.3，接口还可能调整。想参与的话，先看[贡献指南](./CONTRIBUTING.md)。
 
 ## License
 
