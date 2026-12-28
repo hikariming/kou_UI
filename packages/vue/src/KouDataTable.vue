@@ -1,5 +1,5 @@
 <script setup lang="ts" generic="Row">
-import { computed, onMounted, ref, useTemplateRef, watch } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref, useTemplateRef, watch } from "vue";
 import { KouContent } from "./content.js";
 import KouCheckbox from "./KouCheckbox.vue";
 import KouPagination from "./KouPagination.vue";
@@ -87,12 +87,33 @@ function measure(animate: boolean) {
   tops = next;
 }
 onMounted(() => measure(false));
+
+// Marks a table that is wider than its box, so CSS can fade the edge and hold the first column
+const box = useTemplateRef<HTMLDivElement>("box");
+let observer: ResizeObserver | undefined;
+function updateEdges() {
+  const el = box.value;
+  if (!el) return;
+  const hidden = el.scrollWidth - el.clientWidth;
+  const first = el.querySelector<HTMLElement>("th.kou-pin");
+  el.toggleAttribute("data-more", hidden - el.scrollLeft > 1);
+  el.toggleAttribute("data-scrolled", el.scrollLeft > 0);
+  el.toggleAttribute("data-pin", hidden > 1 && first !== null && first.offsetWidth < el.clientWidth / 2);
+}
+onMounted(() => {
+  const table = box.value?.querySelector("table");
+  if (!box.value || !table) return;
+  observer = new ResizeObserver(updateEdges);
+  observer.observe(box.value);
+  observer.observe(table);
+});
+onBeforeUnmount(() => observer?.disconnect());
 watch([() => visibleKeys.value.join("|"), sortId], (now, before) => measure(now[1] !== before[1]), { flush: "post" });
 </script>
 
 <template>
   <div class="space-y-3">
-    <div class="w-full overflow-auto" :style="{ maxHeight: maxHeight === undefined ? undefined : `${maxHeight}px` }" :aria-busy="loading || undefined">
+    <div ref="box" class="kou-table-scroll w-full overflow-auto" @scroll.passive="updateEdges" :style="{ maxHeight: maxHeight === undefined ? undefined : `${maxHeight}px` }" :aria-busy="loading || undefined">
       <table class="kou-table w-full text-[13px]">
         <thead>
           <tr>
@@ -105,10 +126,10 @@ watch([() => visibleKeys.value.join("|"), sortId], (now, before) => measure(now[
               />
             </th>
             <th
-              v-for="col in columns"
+              v-for="(col, idx) in columns"
               :key="col.key"
               :aria-sort="direction(col.key) === undefined ? undefined : direction(col.key) === 'down' ? 'descending' : 'ascending'"
-              :class="col.align === 'right' ? 'text-right' : 'text-left'"
+              :class="[col.align === 'right' ? 'text-right' : 'text-left', { 'kou-pin': idx === 0 }]"
             >
               <button v-if="col.sortValue" type="button" class="kou-th-button" :class="{ 'flex-row-reverse': col.align === 'right' }" @click="toggleSort(col.key)">
                 {{ col.header }}
@@ -142,7 +163,7 @@ watch([() => visibleKeys.value.join("|"), sortId], (now, before) => measure(now[
               <td v-if="checkable" class="w-10 pl-4" @click.stop>
                 <KouCheckbox :aria-label="`选择 ${getRowKey(row)}`" :model-value="checked.has(getRowKey(row))" @update:model-value="setChecked([getRowKey(row)], $event)" />
               </td>
-              <td v-for="col in columns" :key="col.key" :class="[col.align === 'right' ? 'text-right' : 'text-left', { 'kou-tabular': col.mono || col.align === 'right' }]">
+              <td v-for="(col, idx) in columns" :key="col.key" :class="[col.align === 'right' ? 'text-right' : 'text-left', { 'kou-tabular': col.mono || col.align === 'right', 'kou-pin': idx === 0 }]">
                 <slot :name="`cell-${col.key}`" :row="row"><KouContent :value="cell(row, col)" /></slot>
               </td>
             </tr>

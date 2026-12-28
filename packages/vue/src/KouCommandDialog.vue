@@ -79,7 +79,7 @@ function onKeydown(e: KeyboardEvent) {
           v-for="(item, idx) in filtered"
           :key="item.id"
           type="button"
-          class="w-full px-3 py-2 flex items-center justify-between gap-3 cursor-pointer text-left"
+          class="kou-touch w-full px-3 py-2 flex items-center justify-between gap-3 cursor-pointer text-left"
           :style="{ borderRadius: 'var(--ctrl-radius)', backgroundColor: idx === active ? 'var(--vp-well)' : 'transparent', color: 'var(--ink-1)' }"
           @mouseenter="active = idx"
           @click="pick(item)"

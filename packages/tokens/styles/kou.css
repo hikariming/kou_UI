@@ -412,6 +412,24 @@
   box-shadow: -12px 0 40px rgba(0, 0, 0, 0.18);
 }
 
+.kou-drawer[open] {
+  animation: kou-slide 0.22s cubic-bezier(0.2, 0, 0, 1);
+}
+
+@keyframes kou-slide {
+  from { transform: translateX(100%); }
+}
+
+/* The menu on small screens: the same dark tray as the sidebar */
+.kou-drawer.is-tray {
+  --vp-bg: var(--sh-bg);
+  --vp-hover: var(--sh-hover);
+  --ink-1: var(--sh-fg);
+  --ink-2: var(--sh-muted);
+  --rule: var(--sh-line);
+  width: min(320px, calc(100vw - 48px));
+}
+
 .kou-modal {
   margin: auto;
   width: min(520px, calc(100vw - 32px));
@@ -419,6 +437,7 @@
   padding: 0;
   border: 0;
   border-radius: var(--panel-radius);
+  --table-bg: var(--vp-raised);
   background-color: var(--vp-raised);
   color: var(--ink-1);
   box-shadow: var(--shadow-modal);
@@ -702,7 +721,7 @@
 }
 
 .kou-table tbody tr:is(.is-checked, .is-selected) > td {
-  background-color: color-mix(in srgb, var(--accent-soft) 50%, transparent);
+  background-color: color-mix(in srgb, var(--accent-soft) 50%, var(--table-bg, var(--vp-bg)));
 }
 
 .kou-table tbody tr.is-selected > td:first-child {
@@ -711,6 +730,30 @@
 
 .kou-table tbody tr:focus-visible {
   outline-offset: -2px;
+}
+
+/* Too wide for its box: fade the edge that hides more, keep the first column in place */
+.kou-table-scroll[data-more] {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent);
+}
+
+.kou-table-scroll[data-pin] .kou-pin {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+}
+
+.kou-table-scroll[data-pin] tr:not(:hover, .is-checked, .is-selected) > td.kou-pin {
+  background-color: var(--table-bg, var(--vp-bg));
+}
+
+.kou-table-scroll[data-pin] th.kou-pin {
+  z-index: 2;
+}
+
+.kou-table-scroll[data-pin][data-scrolled] .kou-pin {
+  box-shadow: 1px 0 0 var(--rule-strong);
 }
 
 .kou-th-button {
@@ -820,7 +863,7 @@
 
 /* Reuses menu and header styles on the content background */
 .kou-on-canvas,
-.kou-drawer {
+.kou-drawer:not(.is-tray) {
   --sh-bg: var(--vp-bg);
   --sh-fg: var(--ink-1);
   --sh-muted: var(--ink-2);
@@ -895,4 +938,124 @@
 .kou-heat-cell:hover {
   transform: scale(1.18);
   outline: 1.5px solid var(--ink-1);
+}
+
+/* ==========================================================================
+   Touch: fingers need about 44px. Mouse layouts stay compact.
+   ========================================================================== */
+@media (pointer: coarse) {
+  /* iPhones zoom the page when a focused field has text under 16px */
+  .kou-root :is(input, textarea, select),
+  .kou-control {
+    font-size: 16px;
+  }
+
+  .kou-control {
+    height: 44px;
+  }
+
+  .kou-btn {
+    min-height: 44px;
+  }
+
+  .kou-btn.is-small {
+    min-height: 36px;
+    padding-inline: 12px;
+    font-size: 13px;
+  }
+
+  .kou-touch,
+  .kou-drawer .kou-menu .kou-nav-item {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* Looks the same, but the area that reacts is 44px */
+  .kou-hit,
+  .kou-btn.is-small {
+    position: relative;
+  }
+
+  .kou-hit::after,
+  .kou-btn.is-small::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 44px);
+    height: 44px;
+    transform: translate(-50%, -50%);
+  }
+
+  .kou-btn.is-small::after {
+    width: 100%;
+  }
+
+  /* The whole box focuses the field, not just the line of text */
+  .kou-control > input {
+    align-self: stretch;
+  }
+
+  /* Sidebar on a tablet */
+  .kou-menu .kou-nav-item {
+    height: 40px;
+  }
+
+  .kou-table label:has(> .kou-checkbox:only-child) {
+    position: relative;
+  }
+
+  .kou-table label:has(> .kou-checkbox:only-child)::after {
+    content: "";
+    position: absolute;
+    inset: -12px;
+  }
+
+  .kou-segment > button {
+    min-width: 44px;
+    min-height: 38px;
+  }
+
+  .kou-check {
+    min-height: 44px;
+  }
+
+  .kou-checkbox {
+    width: 20px;
+    height: 20px;
+  }
+
+  .kou-radio {
+    width: 18px;
+    height: 18px;
+  }
+
+  .kou-star {
+    min-width: 44px;
+    min-height: 44px;
+    font-size: 26px;
+  }
+
+  .kou-range {
+    height: 44px;
+  }
+
+  .kou-option,
+  .kou-th-button,
+  .kou-tab {
+    min-height: 44px;
+  }
+
+  .kou-page {
+    min-width: 36px;
+    height: 44px;
+  }
+
+  .kou-calendar {
+    width: 294px;
+  }
+
+  .kou-calendar .kou-day {
+    min-height: 42px;
+  }
 }

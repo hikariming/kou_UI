@@ -26,8 +26,8 @@ export function Sidebar({
   onFail: () => void;
 }) {
   return (
-    <aside className="kou-shell order-last xl:order-none w-full xl:w-[232px] shrink-0 px-3 pb-3.5 flex flex-col text-xs">
-      <a href="../" title="返回官网" className="hidden xl:flex pt-3.5 px-1.5 items-center gap-2.5 text-[13px] font-semibold">
+    <aside className="kou-shell w-[232px] shrink-0 px-3 pb-3.5 flex flex-col text-xs">
+      <a href="../" title="返回官网" className="flex pt-3.5 px-1.5 items-center gap-2.5 text-[13px] font-semibold">
         <span
           className="w-6 h-6 flex items-center justify-center"
           style={{ backgroundColor: "var(--sh-active)", border: "1px solid var(--sh-line)", borderRadius: "var(--ctrl-radius)" }}
@@ -43,13 +43,13 @@ export function Sidebar({
       <p className="px-2.5 pb-3" style={{ color: "var(--sh-muted)" }}>
         {orders.length > 0 ? "拖到右边的时间轴上" : "全部排好了"}
       </p>
-      <div className="grid grid-cols-1 sm:grid-cols-3 xl:grid-cols-1 gap-1.5">
+      <div className="grid gap-1.5">
         {orders.map((order) => (
           <div
             key={order.id}
             data-order={order.id}
             onPointerDown={editable ? (e) => onDrag(e, { type: "order", id: order.id }) : undefined}
-            className={`px-2.5 py-2 select-none ${editable ? "xl:cursor-grab" : ""}`}
+            className={`px-2.5 py-2 select-none ${editable ? "cursor-grab" : ""}`}
             style={{
               borderRadius: "var(--panel-radius)",
               backgroundColor: "var(--sh-surface)",
@@ -72,7 +72,7 @@ export function Sidebar({
         type="button"
         disabled={!canFail}
         onClick={onFail}
-        className={`${SIDE_BUTTON} mt-4 xl:mt-auto h-9 flex items-center justify-center gap-2`}
+        className={`${SIDE_BUTTON} mt-auto h-9 flex items-center justify-center gap-2`}
         style={{ border: "1px solid var(--sh-line)", color: "var(--sh-fg)" }}
       >
         <TriangleAlert size={15} />

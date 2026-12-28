@@ -113,6 +113,7 @@ export const Timeline = forwardRef<TimelineHandle, TimelineProps>(function Timel
         {MACHINES.map((machine, row) => (
           <div
             key={machine.id}
+            data-machine={machine.id}
             className="absolute left-0"
             style={{
               top: AXIS + row * ROW,

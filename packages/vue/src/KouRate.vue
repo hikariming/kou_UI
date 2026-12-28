@@ -12,7 +12,7 @@ const model = defineModel<number>({ required: true });
       :aria-label="`${star} 星`"
       :aria-pressed="star <= model"
       :disabled="readonly"
-      class="text-xl leading-none cursor-pointer disabled:cursor-default"
+      class="kou-star text-xl leading-none cursor-pointer disabled:cursor-default"
       :style="{ color: star <= model ? 'var(--accent)' : 'var(--rule-strong)' }"
       @click="model = star"
     >

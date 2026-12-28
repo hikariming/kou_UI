@@ -87,7 +87,7 @@ export function KouCheckbox({
 
   return (
     <label
-      className={`inline-flex items-center gap-2 text-[13px] align-middle cursor-pointer ${className}`.trim()}
+      className={`kou-check inline-flex items-center gap-2 text-[13px] align-middle cursor-pointer ${className}`.trim()}
     >
       <input
         ref={ref}
@@ -119,7 +119,7 @@ export function KouSwitch({ checked, onChange, label, disabled = false }: KouSwi
       aria-label={label}
       disabled={disabled}
       onClick={() => onChange(!checked)}
-      className="relative w-8 h-[18px] shrink-0 rounded-full cursor-pointer transition-colors disabled:opacity-45"
+      className="kou-hit relative w-8 h-[18px] shrink-0 rounded-full cursor-pointer transition-colors disabled:opacity-45"
       style={{ backgroundColor: checked ? "var(--accent)" : "var(--rule-strong)" }}
     >
       <span

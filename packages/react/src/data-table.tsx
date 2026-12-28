@@ -1,4 +1,4 @@
-import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { KouCheckbox } from "./forms.js";
 import { KouPagination } from "./navigation.js";
 
@@ -67,6 +67,32 @@ function SortIcon({ direction }: { direction: "up" | "down" | null }) {
   );
 }
 
+/** Marks a table that is wider than its box, so CSS can fade the edge and hold the first column. */
+function useScrollEdges() {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const box = ref.current;
+    const table = box?.querySelector("table");
+    if (!box || !table) return;
+    const update = () => {
+      const hidden = box.scrollWidth - box.clientWidth;
+      const first = box.querySelector<HTMLElement>("th.kou-pin");
+      box.toggleAttribute("data-more", hidden - box.scrollLeft > 1);
+      box.toggleAttribute("data-scrolled", box.scrollLeft > 0);
+      box.toggleAttribute("data-pin", hidden > 1 && first !== null && first.offsetWidth < box.clientWidth / 2);
+    };
+    const observer = new ResizeObserver(update);
+    observer.observe(box);
+    observer.observe(table);
+    box.addEventListener("scroll", update, { passive: true });
+    return () => {
+      observer.disconnect();
+      box.removeEventListener("scroll", update);
+    };
+  }, []);
+  return ref;
+}
+
 /** Table with horizontal rules only. Numbers in right-aligned columns line up. */
 export function KouDataTable<Row>({
   columns,
@@ -121,11 +147,12 @@ export function KouDataTable<Row>({
   };
 
   const bodyRef = useRowMotion(visibleKeys.join("|"), sort ? `${sort.key}${sort.desc}` : "");
+  const boxRef = useScrollEdges();
   const columnCount = columns.length + (checkable ? 1 : 0);
 
   return (
     <div className="space-y-3">
-      <div className="w-full overflow-auto" style={{ maxHeight }} aria-busy={loading || undefined}>
+      <div ref={boxRef} className="kou-table-scroll w-full overflow-auto" style={{ maxHeight }} aria-busy={loading || undefined}>
         <table className="kou-table w-full text-[13px]">
           <thead>
             <tr>
@@ -139,14 +166,14 @@ export function KouDataTable<Row>({
                   />
                 </th>
               ) : null}
-              {columns.map((col) => {
+              {columns.map((col, idx) => {
                 const sorting = sort?.key === col.key ? sort : null;
                 const right = col.align === "right";
                 return (
                   <th
                     key={col.key}
                     aria-sort={sorting ? (sorting.desc ? "descending" : "ascending") : undefined}
-                    className={right ? "text-right" : "text-left"}
+                    className={`${right ? "text-right" : "text-left"} ${idx === 0 ? "kou-pin" : ""}`.trim()}
                   >
                     {col.sortValue ? (
                       <button
@@ -205,12 +232,12 @@ export function KouDataTable<Row>({
                           />
                         </td>
                       ) : null}
-                      {columns.map((col) => (
+                      {columns.map((col, idx) => (
                         <td
                           key={col.key}
                           className={`${col.align === "right" ? "text-right" : "text-left"} ${
                             col.mono || col.align === "right" ? "kou-tabular" : ""
-                          }`.trim()}
+                          } ${idx === 0 ? "kou-pin" : ""}`.trim()}
                         >
                           {col.render(row)}
                         </td>

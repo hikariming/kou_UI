@@ -64,7 +64,7 @@ export function AssistantPage() {
         className="block w-full resize-none bg-transparent outline-none text-sm"
       />
       <div className="flex justify-end">
-        <button type="submit" aria-label="发送" disabled={!draft.trim()} className="kou-btn-primary w-8 h-8 !rounded-full flex items-center justify-center cursor-pointer disabled:opacity-45"><ArrowUp size={16} /></button>
+        <button type="submit" aria-label="发送" disabled={!draft.trim()} className="kou-btn-primary kou-touch w-8 h-8 !rounded-full flex items-center justify-center cursor-pointer disabled:opacity-45"><ArrowUp size={16} /></button>
       </div>
     </form>
   );

@@ -28,7 +28,7 @@ export function KouTabs<T extends string>({ items, value, onChange }: KouTabsPro
             type="button"
             aria-pressed={active}
             onClick={() => onChange(item.value)}
-            className={`py-2.5 whitespace-nowrap cursor-pointer ${active ? "font-semibold" : ""}`}
+            className={`kou-tab py-2.5 whitespace-nowrap cursor-pointer ${active ? "font-semibold" : ""}`}
             style={{
               color: active ? "var(--ink-1)" : "var(--ink-2)",
               boxShadow: active ? "inset 0 -2px 0 var(--accent)" : "none"
@@ -204,11 +204,13 @@ export interface KouDrawerProps {
   title: string;
   /** Actions pinned to the bottom */
   footer?: ReactNode;
+  /** "tray" is dark and narrow, for menus */
+  tone?: "sheet" | "tray";
   children: ReactNode;
 }
 
 /** Side panel for details and short forms. Closes on Escape or a click outside. */
-export function KouDrawer({ open, onClose, title, footer, children }: KouDrawerProps) {
+export function KouDrawer({ open, onClose, title, footer, tone = "sheet", children }: KouDrawerProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
 
@@ -233,7 +235,7 @@ export function KouDrawer({ open, onClose, title, footer, children }: KouDrawerP
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="kou-drawer"
+      className={`kou-drawer ${tone === "tray" ? "is-tray" : ""}`.trim()}
     >
       {open ? (
         <div className="h-full flex flex-col">
@@ -248,7 +250,7 @@ export function KouDrawer({ open, onClose, title, footer, children }: KouDrawerP
               关闭
             </KouButton>
           </header>
-          <div className="flex-1 overflow-y-auto px-6 py-5 space-y-6">{children}</div>
+          <div className={`flex-1 overflow-y-auto ${tone === "tray" ? "px-3 py-4" : "px-6 py-5"} space-y-6`}>{children}</div>
           {footer ? (
             <footer
               className="px-6 py-4 flex items-center justify-end gap-2"

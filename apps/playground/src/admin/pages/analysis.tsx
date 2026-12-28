@@ -85,28 +85,28 @@ export function AnalysisPage() {
   return (
     <div className="kou-stack space-y-8">
       <h1 className="sr-only">分析页</h1>
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-x-10 gap-y-8">
+      <div className="grid grid-cols-2 xl:grid-cols-4 gap-x-5 sm:gap-x-10 gap-y-8">
         <KouCard footer={<><Muted>日均</Muted> 280</>}>
           <div className="text-[13px]"><Muted>总访问量</Muted></div>
-          <div className="pt-1 pb-4 text-3xl font-semibold kou-tabular">102,400</div>
-          <div className="h-12 flex items-end gap-4 text-[13px]">
+          <div className="pt-1 pb-4 text-2xl sm:text-3xl font-semibold kou-tabular">102,400</div>
+          <div className="h-12 flex flex-wrap items-end content-end gap-x-4 text-[13px]">
             <Change label="周同比" value={12} />
             <Change label="日同比" value={-3} />
           </div>
         </KouCard>
         <KouCard footer={<><Muted>今日</Muted> 1,234</>}>
           <div className="text-[13px]"><Muted>活跃用户</Muted></div>
-          <div className="pt-1 pb-4 text-3xl font-semibold kou-tabular">8,846</div>
+          <div className="pt-1 pb-4 text-2xl sm:text-3xl font-semibold kou-tabular">8,846</div>
           <KouSparkline title="近 16 天活跃用户" values={VISITS} />
         </KouCard>
         <KouCard footer={<><Muted>完成率</Muted> 60%</>}>
           <div className="text-[13px]"><Muted>完成任务</Muted></div>
-          <div className="pt-1 pb-4 text-3xl font-semibold kou-tabular">6,560</div>
+          <div className="pt-1 pb-4 text-2xl sm:text-3xl font-semibold kou-tabular">6,560</div>
           <KouSparkline title="近 16 天完成任务" values={EVENTS} type="bar" />
         </KouCard>
-        <KouCard footer={<div className="flex gap-5"><Change label="周同比" value={8} /><Change label="日同比" value={1} /></div>}>
+        <KouCard footer={<div className="flex flex-wrap gap-x-5"><Change label="周同比" value={8} /><Change label="日同比" value={1} /></div>}>
           <div className="text-[13px]"><Muted>季度目标</Muted></div>
-          <div className="pt-1 pb-4 text-3xl font-semibold kou-tabular">78%</div>
+          <div className="pt-1 pb-4 text-2xl sm:text-3xl font-semibold kou-tabular">78%</div>
           <div className="h-12 flex items-end">
             <KouProgress value={78} label="季度目标" showValue={false} />
           </div>

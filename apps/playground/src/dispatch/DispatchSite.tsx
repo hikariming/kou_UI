@@ -1,11 +1,13 @@
 import { useEffect, useMemo, useReducer, useRef, useState, type KeyboardEvent } from "react";
-import { KouCommandDialog, KouSegmented, type KouCommandItem } from "@kou-ui/react";
-import { DraftBar, EventBar, TopBar, type Speed } from "./Bars.js";
+import { KouButton, KouCommandDialog, KouSegmented, type KouCommandItem } from "@kou-ui/react";
+import { useMedia } from "../useMedia.js";
+import { DraftBar, EventBar, ReplaySlider, TopBar, type Speed, type TopBarProps } from "./Bars.js";
 import { MACHINES, ORDERS } from "./data.ts";
 import { draftForOp, type Draft } from "./draft.ts";
 import {
   HORIZON,
   STEP,
+  clock,
   endOf,
   findConflicts,
   measure,
@@ -18,6 +20,7 @@ import {
   type RecoveryPlan
 } from "./engine.ts";
 import { MachinePanel, OrderPanel, RecoveryPanel, SummaryPanel } from "./Panels.js";
+import { DockActions, MobileDock, MobileTopBar, WaitingList } from "./Mobile.js";
 import { Plant } from "./Plant.js";
 import { Sidebar } from "./Sidebar.js";
 import {
@@ -47,6 +50,10 @@ export function DispatchSite() {
   const [draft, setDraft] = useState<Draft | null>(null);
   const [planId, setPlanId] = useState<string | null>(null);
   const [cmdOpen, setCmdOpen] = useState(false);
+  /** Small screens only: the list of waiting orders */
+  const [listOpen, setListOpen] = useState(false);
+  const wide = useMedia("(min-width: 1280px)");
+  const board = useRef<HTMLElement>(null);
   const timeline = useRef<TimelineHandle>(null);
   const grab = useRef(0);
 
@@ -114,7 +121,7 @@ export function DispatchSite() {
       orderId: draft.orderId
     });
     clearDraft();
-    if (planId) setSelection(null);
+    if (planId || !wide) setSelection(null);
   };
   const step = (type: "undo" | "redo") => {
     clearDraft();
@@ -253,9 +260,90 @@ export function DispatchSite() {
   const canFail = editable && openConflicts.size === 0 && machineToFail(state) !== null;
   const dragOrder = drag.active?.source.type === "order" ? drag.active : null;
 
+  const bar: TopBarProps = {
+    now: state.now,
+    time,
+    replaying: replay !== null,
+    playing: active,
+    canPlay,
+    speed,
+    metrics,
+    nextMetrics,
+    output: outputAt(view.ops, ORDERS, time),
+    running: `${runningCount} / ${MACHINES.length}`,
+    canUndo: editable && canUndo(state),
+    canRedo: editable && canRedo(state),
+    onPlay: () => setPlaying(!playing),
+    onSpeed: setSpeed,
+    onReplay: showTime,
+    onUndo: () => step("undo"),
+    onRedo: () => step("redo"),
+    onReset: () => {
+      showTime(null);
+      setSelection(null);
+      dispatch({ type: "reset" });
+    },
+    onSearch: () => setCmdOpen(true)
+  };
+
+  const detail =
+    failure && editable && !selection ? (
+      <RecoveryPanel plans={plans} machineId={failure.machineId} affected={openConflicts.size} previewId={planId} onPreview={previewPlan} />
+    ) : selectedOrder ? (
+      <OrderPanel orderId={selectedOrder} ops={shownOps} time={time} editable={editable} onClose={() => setSelection(null)} onNudge={nudge} onSwitch={switchMachine} />
+    ) : selectedMachine ? (
+      <MachinePanel machineId={selectedMachine} ops={shownOps} downs={view.downs} time={time} canFail={canFail} onClose={() => setSelection(null)} onSelectOrder={(id) => setSelection({ type: "order", id })} onFail={fail} />
+    ) : null;
+  // On small screens a preview of the whole schedule needs the room, so its panel steps aside
+  const panel =
+    wide || (draft && draft.focusId === undefined) ? null : listOpen && !selection ? (
+      <WaitingList
+        orders={waiting}
+        editable={editable && openConflicts.size === 0}
+        onAdd={(order) => {
+          setListOpen(false);
+          addOrder(order, nowMinute);
+        }}
+        onClose={() => setListOpen(false)}
+      />
+    ) : detail;
+  const added = !wide && draft?.orderId && draft.focusId === undefined ? draft.ops.find((op) => op.orderId === draft.orderId) : undefined;
+  // Keep what the panel is about in the space above it
+  const focusRow =
+    selectedMachine ??
+    (selectedOrder ? shownOps.find((op) => op.orderId === selectedOrder && endOf(op) > state.now)?.machineId : failure?.machineId);
+  const focus = wide || (listOpen && !selection) ? null : panel ? (focusRow ?? null) : draft ? "board" : null;
+  useEffect(() => {
+    if (focus === null) return;
+    const row = focus === "board" ? null : board.current?.querySelector(`[data-machine="${focus}"]`);
+    if (row) window.scrollBy({ top: row.getBoundingClientRect().top - window.innerHeight * 0.32, behavior: "smooth" });
+    else board.current?.scrollIntoView({ block: "start", behavior: "smooth" });
+  }, [focus]);
+  useEffect(() => {
+    if (added) timeline.current?.scrollToMinute(added.start);
+  }, [added?.id, added?.start]);
+
+  const draftBar = draft && nextMetrics ? (
+    <DraftBar
+      draft={draft}
+      before={metrics}
+      after={nextMetrics}
+      dragging={drag.active !== null}
+      onCancel={clearDraft}
+      onConfirm={confirm}
+      onSlot={() => {
+        const op = draft.ops.find((item) => item.id === draft.focusId);
+        if (op && draft.slot !== null) editOp({ ...op, start: draft.slot });
+      }}
+      onShift={() => {
+        if (draft.shifted) setDraft({ ...draft, ops: draft.shifted, conflicts: [], slot: null, shifted: null });
+      }}
+    />
+  ) : null;
+
   return (
-    <div className="kou-shell min-h-dvh xl:h-dvh flex flex-col xl:flex-row">
-      <Sidebar
+    <div className={wide ? "kou-shell h-dvh flex" : "kou-shell min-h-dvh"}>
+      {wide ? <Sidebar
         orders={waiting}
         selectedOrder={selectedOrder}
         editable={editable && openConflicts.size === 0}
@@ -264,34 +352,12 @@ export function DispatchSite() {
         onAuto={(order) => addOrder(order, nowMinute)}
         onDrag={drag.begin}
         onFail={() => fail(machineToFail(state))}
-      />
-      <div className="kou-viewport kou-on-canvas flex-1 min-w-0 flex flex-col xl:overflow-hidden max-xl:!m-0 max-xl:!rounded-none">
-        <TopBar
-          now={state.now}
-          time={time}
-          replaying={replay !== null}
-          playing={active}
-          canPlay={canPlay}
-          speed={speed}
-          metrics={metrics}
-          nextMetrics={nextMetrics}
-          output={outputAt(view.ops, ORDERS, time)}
-          running={`${runningCount} / ${MACHINES.length}`}
-          canUndo={editable && canUndo(state)}
-          canRedo={editable && canRedo(state)}
-          onPlay={() => setPlaying(!playing)}
-          onSpeed={setSpeed}
-          onReplay={showTime}
-          onUndo={() => step("undo")}
-          onRedo={() => step("redo")}
-          onReset={() => {
-            showTime(null);
-            setSelection(null);
-            dispatch({ type: "reset" });
-          }}
-          onSearch={() => setCmdOpen(true)}
-        />
-        <div className="flex-1 min-h-0 flex flex-col xl:flex-row">
+      /> : null}
+      <div className={`kou-viewport kou-on-canvas flex-1 min-w-0 flex flex-col ${wide ? "overflow-hidden" : "!m-0 !rounded-none min-h-dvh"}`}
+        style={wide ? undefined : { paddingBottom: panel ? "calc(44dvh + 72px)" : 72 }}
+      >
+        {wide ? <TopBar {...bar} /> : <MobileTopBar {...bar} />}
+        <div className={`flex-1 min-h-0 flex ${wide ? "" : "flex-col"}`}>
           <main className="flex-1 min-w-0 xl:overflow-y-auto px-4 sm:px-6 py-5">
             <section aria-label="产线图">
               <Plant
@@ -304,25 +370,9 @@ export function DispatchSite() {
                 onSelectMachine={(id) => setSelection({ type: "machine", id })}
               />
             </section>
-            <section aria-label="排产时间轴" className="mt-6">
+            <section ref={board} aria-label="排产时间轴" className="mt-6 scroll-mt-28">
               <div className="min-h-10 pb-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px]">
-                {draft && nextMetrics ? (
-                  <DraftBar
-                    draft={draft}
-                    before={metrics}
-                    after={nextMetrics}
-                    dragging={drag.active !== null}
-                    onCancel={clearDraft}
-                    onConfirm={confirm}
-                    onSlot={() => {
-                      const op = draft.ops.find((item) => item.id === draft.focusId);
-                      if (op && draft.slot !== null) editOp({ ...op, start: draft.slot });
-                    }}
-                    onShift={() => {
-                      if (draft.shifted) setDraft({ ...draft, ops: draft.shifted, conflicts: [], slot: null, shifted: null });
-                    }}
-                  />
-                ) : (
+                {wide && draftBar ? draftBar : (
                   <>
                     <h2 className="text-sm font-semibold">排产</h2>
                     <span className="hidden sm:inline mr-auto" style={{ color: "var(--ink-3)" }}>
@@ -354,22 +404,43 @@ export function DispatchSite() {
                 onDrag={drag.begin}
                 onKey={onOpKey}
               />
+              {wide ? null : (
+                <div className="pt-3">
+                  <ReplaySlider now={state.now} time={time} onReplay={showTime} className="flex-1 min-w-0" />
+                </div>
+              )}
             </section>
           </main>
-          <aside aria-label="详情" className="w-full xl:w-[320px] shrink-0 xl:overflow-y-auto px-4 sm:px-6 xl:px-5 py-5 text-[13px]" style={{ borderLeft: "1px solid var(--rule)" }}>
-            {failure && editable && !selection ? (
-              <RecoveryPanel plans={plans} machineId={failure.machineId} affected={openConflicts.size} previewId={planId} onPreview={previewPlan} />
-            ) : selectedOrder ? (
-              <OrderPanel orderId={selectedOrder} ops={shownOps} time={time} editable={editable} onClose={() => setSelection(null)} onNudge={nudge} onSwitch={switchMachine} />
-            ) : selectedMachine ? (
-              <MachinePanel machineId={selectedMachine} ops={shownOps} downs={view.downs} time={time} canFail={canFail} onClose={() => setSelection(null)} onSelectOrder={(id) => setSelection({ type: "order", id })} onFail={fail} />
-            ) : (
-              <SummaryPanel ops={view.ops} time={time} />
-            )}
+          <aside aria-label={wide ? "详情" : "今日产量"} className={`shrink-0 py-5 text-[13px] ${wide ? "w-[320px] overflow-y-auto px-5" : "px-4 sm:px-6"}`} style={wide ? { borderLeft: "1px solid var(--rule)" } : undefined}>
+            {(wide && detail) || <SummaryPanel ops={view.ops} time={time} />}
           </aside>
         </div>
         <EventBar events={state.events} onOpen={openEvent} />
       </div>
+      {wide ? null : (
+        <MobileDock panel={panel}>
+          {draftBar ?? (replay !== null ? (
+            <>
+              <span className="flex-1">正在回放 {clock(replay)}，不能修改</span>
+              <KouButton onClick={() => showTime(null)}>回到现在</KouButton>
+            </>
+          ) : (
+            <DockActions
+              waiting={waiting.length}
+              canFail={canFail}
+              listOpen={listOpen}
+              onList={() => {
+                setSelection(null);
+                setListOpen(!listOpen);
+              }}
+              onFail={() => {
+                setListOpen(false);
+                fail(machineToFail(state));
+              }}
+            />
+          ))}
+        </MobileDock>
+      )}
       {dragOrder ? (
         <span
           className="fixed z-50 px-2.5 py-1 text-xs font-semibold pointer-events-none"

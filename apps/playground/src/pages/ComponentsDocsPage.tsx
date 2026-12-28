@@ -171,7 +171,7 @@ export function ComponentsDocsPage({
                 setCopiedImport(true);
                 window.setTimeout(() => setCopiedImport(false), 1400);
               }}
-              className="max-w-full inline-flex items-center gap-2 font-mono text-xs text-left cursor-pointer"
+              className="kou-hit max-w-full inline-flex items-center gap-2 font-mono text-xs text-left cursor-pointer"
               style={{ color: "var(--ink-2)" }}
             >
               <span className="break-all">{importStatement}</span>

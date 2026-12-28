@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ChevronUp, Moon, Pause, Play, Redo2, RotateCcw, Search, Sun, Undo2 } from "lucide-react";
-import { KouAccentPicker, KouBrandMark, KouButton, KouSegmented, useKouTheme } from "@kou-ui/react";
+import { KouAccentPicker, KouButton, KouSegmented, useKouTheme } from "@kou-ui/react";
 import { describeConflict, type Draft } from "./draft.ts";
 import { clock, type Metrics } from "./engine.ts";
 import type { LogEvent } from "./state.ts";
@@ -9,7 +9,13 @@ const ICON = "kou-btn-ghost w-8 h-8 inline-flex items-center justify-center curs
 
 export type Speed = "1" | "4" | "16";
 
-export function TopBar(props: {
+export const SPEEDS: readonly { value: Speed; label: string }[] = [
+  { value: "1", label: "1x" },
+  { value: "4", label: "4x" },
+  { value: "16", label: "16x" }
+];
+
+export interface TopBarProps {
   now: number;
   time: number;
   replaying: boolean;
@@ -29,7 +35,28 @@ export function TopBar(props: {
   onRedo: () => void;
   onReset: () => void;
   onSearch: () => void;
-}) {
+}
+
+export function ReplaySlider({ now, time, onReplay, className }: Pick<TopBarProps, "now" | "time" | "onReplay"> & { className: string }) {
+  return (
+    <label className="flex items-center gap-2 text-[13px]" style={{ color: "var(--ink-2)" }}>
+      回放
+      <input
+        type="range"
+        aria-label="回放时间"
+        aria-valuetext={clock(time)}
+        min={0}
+        max={Math.floor(now)}
+        value={Math.floor(time)}
+        onChange={(e) => onReplay(Number(e.target.value) >= Math.floor(now) ? null : Number(e.target.value))}
+        className={`kou-range cursor-pointer ${className}`}
+        style={{ accentColor: "var(--accent)" }}
+      />
+    </label>
+  );
+}
+
+export function TopBar(props: TopBarProps) {
   const { mode, setMode } = useKouTheme();
   const { metrics, nextMetrics } = props;
   const facts = [
@@ -39,7 +66,6 @@ export function TopBar(props: {
   ];
   return (
     <header className="shrink-0 px-4 sm:px-6 py-2.5 flex flex-wrap items-center gap-x-6 gap-y-2.5 text-[13px]" style={{ borderBottom: "1px solid var(--rule)" }}>
-      <a href="../" title="返回官网" aria-label="返回官网" className="xl:hidden"><KouBrandMark size={20} /></a>
       <h1 className="text-base font-semibold">产线调度台</h1>
       <div className="flex items-center gap-2">
         <time className="w-14 text-lg font-semibold kou-tabular">{clock(props.time)}</time>
@@ -49,25 +75,12 @@ export function TopBar(props: {
         <KouSegmented
           value={props.speed}
           onChange={props.onSpeed}
-          options={[{ value: "1", label: "1x" }, { value: "4", label: "4x" }, { value: "16", label: "16x" }]}
+          options={SPEEDS}
         />
       </div>
-      <label className="flex items-center gap-2" style={{ color: "var(--ink-2)" }}>
-        回放
-        <input
-          type="range"
-          aria-label="回放时间"
-          aria-valuetext={clock(props.time)}
-          min={0}
-          max={Math.floor(props.now)}
-          value={Math.floor(props.time)}
-          onChange={(e) => props.onReplay(Number(e.target.value) >= Math.floor(props.now) ? null : Number(e.target.value))}
-          className="w-28 cursor-pointer"
-          style={{ accentColor: "var(--accent)" }}
-        />
-      </label>
+      <ReplaySlider now={props.now} time={props.time} onReplay={props.onReplay} className="w-28" />
       {props.replaying ? <KouButton size="sm" onClick={() => props.onReplay(null)}>回到现在</KouButton> : null}
-      <dl className="flex gap-6 xl:ml-auto">
+      <dl className="flex gap-6 ml-auto">
         {facts.map(([label, value]) => (
           <div key={label} className="flex items-baseline gap-2">
             <dt style={{ color: "var(--ink-2)" }}>{label}</dt>

@@ -138,7 +138,7 @@ export function KouCommandDialog({
                     item.onSelect();
                     onOpenChange(false);
                   }}
-                  className="w-full px-3 py-2 flex items-center justify-between gap-3 cursor-pointer text-left"
+                  className="kou-touch w-full px-3 py-2 flex items-center justify-between gap-3 cursor-pointer text-left"
                   style={{
                     borderRadius: "var(--ctrl-radius)",
                     backgroundColor: active ? "var(--vp-well)" : "transparent",

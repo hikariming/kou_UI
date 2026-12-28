@@ -42,7 +42,7 @@ export function BoardPage() {
             setDraft("");
           }}
         >
-          <KouInput value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="新任务" aria-label="新任务" className="w-44" />
+          <KouInput value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="新任务" aria-label="新任务" className="w-32 sm:w-44" />
           <KouButton type="submit" variant="primary">添加</KouButton>
         </form>
       }
@@ -73,7 +73,7 @@ export function BoardPage() {
                         <KouDropdown
                           label={`移动“${task.title}”`}
                           width={132}
-                          triggerClassName="kou-btn-ghost w-6 h-6"
+                          triggerClassName="kou-btn-ghost kou-touch w-6 h-6"
                           trigger={<Ellipsis size={14} />}
                           items={COLUMNS.filter((c) => c !== column).map((c) => ({ id: c, label: `移到${c}`, onSelect: () => move(task.id, c) }))}
                         />

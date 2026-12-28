@@ -323,7 +323,8 @@ export const FORM_COMPONENT_DOCS: readonly ComponentDocSpec[] = [
       { prop: "open", description: "是否打开", type: "boolean", defaultVal: "-" },
       { prop: "onClose", description: "请求关闭时调用", type: "() => void", defaultVal: "-" },
       { prop: "title", description: "标题", type: "string", defaultVal: "-" },
-      { prop: "footer", description: "底部操作区", type: "ReactNode", defaultVal: "-" }
+      { prop: "footer", description: "底部操作区", type: "ReactNode", defaultVal: "-" },
+      { prop: "tone", description: "tray 是深色窄抽屉，适合放菜单", type: '"sheet" | "tray"', defaultVal: '"sheet"' }
     ],
     tokens: ["--vp-bg", "--rule"]
   }

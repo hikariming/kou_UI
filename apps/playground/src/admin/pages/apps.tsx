@@ -10,10 +10,11 @@ import {
   KouTabs,
   KouUpload
 } from "@kou-ui/react";
+import { CalendarMobile, type CalendarEvent } from "./calendar-mobile.js";
 import { DemoPage, matches, PEOPLE, SearchBox, TODAY, useNotify } from "../shared.js";
 
 const pad = (n: number) => String(n).padStart(2, "0");
-const INITIAL_EVENTS: readonly { date: string; title: string }[] = [
+const INITIAL_EVENTS: readonly CalendarEvent[] = [
   { date: "2026-12-03", title: "设计评审" },
   { date: "2026-12-10", title: "版本发布" },
   { date: "2026-12-16", title: "用户访谈" },
@@ -23,17 +24,21 @@ const INITIAL_EVENTS: readonly { date: string; title: string }[] = [
   { date: "2027-01-05", title: "新年启动会" }
 ];
 
+const dateOf = (year: number, index: number, day: number) => `${year}-${pad(index + 1)}-${pad(day)}`;
+
 export function CalendarPage() {
   const [month, setMonth] = useState({ year: 2026, index: 11 });
   const [events, setEvents] = useState(INITIAL_EVENTS);
   const [picked, setPicked] = useState<string | null>(null);
   const [title, setTitle] = useState("");
+  const [day, setDay] = useState(TODAY);
   const lead = (new Date(month.year, month.index, 1).getDay() + 6) % 7;
   const count = new Date(month.year, month.index + 1, 0).getDate();
   const cells = Array.from({ length: Math.ceil((lead + count) / 7) * 7 }, (_, i) => (i >= lead && i < lead + count ? i - lead + 1 : null));
   const shift = (step: number) => {
     const next = new Date(month.year, month.index + step, 1);
     setMonth({ year: next.getFullYear(), index: next.getMonth() });
+    setDay(dateOf(next.getFullYear(), next.getMonth(), 1));
   };
   const add = () => {
     if (!picked || !title.trim()) return;
@@ -43,24 +48,31 @@ export function CalendarPage() {
   };
 
   return (
-    <DemoPage title="日历" description="点一天就能添加日程。">
+    <DemoPage title="日历" description="点一天查看或添加日程。">
       <KouCard
         title={<span className="kou-tabular">{month.year} 年 {month.index + 1} 月</span>}
         extra={
           <div className="flex gap-1">
             <KouButton size="sm" aria-label="上个月" icon={<ChevronLeft size={14} />} onClick={() => shift(-1)} />
-            <KouButton size="sm" onClick={() => setMonth({ year: 2026, index: 11 })}>今天</KouButton>
+            <KouButton size="sm" onClick={() => { setMonth({ year: 2026, index: 11 }); setDay(TODAY); }}>今天</KouButton>
             <KouButton size="sm" aria-label="下个月" icon={<ChevronRight size={14} />} onClick={() => shift(1)} />
           </div>
         }
        
       >
-        <div className="overflow-x-auto">
+        <CalendarMobile
+          dates={cells.map((n) => (n === null ? null : dateOf(month.year, month.index, n)))}
+          events={events}
+          selected={day}
+          onSelect={setDay}
+          onAdd={() => { setTitle(""); setPicked(day); }}
+        />
+        <div className="hidden sm:block overflow-x-auto">
           <div className="min-w-[640px] grid grid-cols-7 text-[13px]">
             {["一", "二", "三", "四", "五", "六", "日"].map((day) => <div key={day} className="py-2.5 text-center" style={{ color: "var(--ink-2)" }}>{day}</div>)}
             {cells.map((day, i) => {
               if (day === null) return <div key={i} style={{ borderTop: "1px solid var(--rule)", backgroundColor: "var(--vp-well)" }} />;
-              const date = `${month.year}-${pad(month.index + 1)}-${pad(day)}`;
+              const date = dateOf(month.year, month.index, day);
               const today = date === TODAY;
               return (
                 <button key={i} type="button" aria-label={`${date} 添加日程`} onClick={() => { setTitle(""); setPicked(date); }} className="h-28 p-2 flex flex-col items-start gap-1 text-left cursor-pointer hover:bg-[var(--vp-hover)]" style={{ borderTop: "1px solid var(--rule)", borderLeft: i % 7 ? "1px solid var(--rule)" : undefined }}>

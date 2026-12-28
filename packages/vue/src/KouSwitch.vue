@@ -14,7 +14,7 @@ const model = defineModel<boolean>({ default: false });
     :aria-checked="model"
     :aria-label="label"
     :disabled="disabled"
-    class="relative w-8 h-[18px] shrink-0 rounded-full cursor-pointer transition-colors disabled:opacity-45"
+    class="kou-hit relative w-8 h-[18px] shrink-0 rounded-full cursor-pointer transition-colors disabled:opacity-45"
     :style="{ backgroundColor: model ? 'var(--accent)' : 'var(--rule-strong)' }"
     @click="model = !model"
   >

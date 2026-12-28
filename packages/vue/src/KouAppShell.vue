@@ -6,7 +6,7 @@ import KouSidebar from "./KouSidebar.vue";
 import SidebarBrand from "./SidebarBrand.vue";
 import type { KouSidebarOptions } from "./types.js";
 
-const { pageKey, defaultCollapsed = false } = defineProps<{
+const { pageKey, defaultCollapsed = false, onOpenCommand } = defineProps<{
   sidebar: KouSidebarOptions;
   defaultCollapsed?: boolean;
   /** When this changes, the content scrolls back to the top */
@@ -38,6 +38,10 @@ function toggle() {
   inner.value = next;
   controlled.value = next;
 }
+function search() {
+  menuOpen.value = false;
+  onOpenCommand?.();
+}
 function select(id: string) {
   menuOpen.value = false;
   emit("select", id);
@@ -60,7 +64,7 @@ watch(
       </SidebarBrand>
       <div class="ml-auto flex items-center gap-1">
         <slot name="mobileActions" />
-        <button type="button" aria-label="打开菜单" class="kou-menu-item w-9 h-9 flex items-center justify-center cursor-pointer" @click="menuOpen = true">
+        <button type="button" aria-label="打开菜单" class="kou-menu-item kou-touch w-9 h-9 flex items-center justify-center cursor-pointer" @click="menuOpen = true">
           <svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
             <path d="M2.5 5h11M2.5 11h11" />
           </svg>
@@ -86,7 +90,14 @@ watch(
     <main ref="sheet" class="kou-viewport flex-1 min-w-0 min-h-0 overflow-y-auto" :class="{ 'is-under-bar': $slots.topBar }">
       <slot />
     </main>
-    <KouDrawer v-model:open="menuOpen" title="菜单">
+    <KouDrawer v-model:open="menuOpen" title="菜单" tone="tray">
+      <button v-if="onOpenCommand" type="button" class="kou-side-search kou-touch w-full h-10 px-3 flex items-center gap-2.5 text-sm cursor-pointer" @click="search">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <circle cx="7" cy="7" r="4.5" />
+          <path d="M10.5 10.5l3 3" />
+        </svg>
+        {{ sidebar.searchPlaceholder ?? "搜索" }}
+      </button>
       <KouMenu :label="sidebar.navLabel ?? '导航'" :items="sidebar.items" :active-id="sidebar.activeId" @select="select" />
     </KouDrawer>
   </div>

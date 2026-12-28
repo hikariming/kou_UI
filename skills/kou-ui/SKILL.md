@@ -18,7 +18,9 @@ Use `<KouAppShell>`. It gives you all of this:
 - **Sidebar**: 232px wide, 60px collapsed. 12px text, 14px line icons, 29px rows, counts at the right in monospace, and a 2px light bar on the current item.
 - **Sidebar order**: brand, search (⌘K), grouped navigation, then account and theme controls at the bottom. Children hang off a thin vertical line; only the current group stays open.
 - **Sheet header**: `<KouViewportHeader>` with a 12px breadcrumb at the left and the page's buttons at the right. No second title bar and no global top navigation.
-- **Small screens**: the sidebar becomes a drawer. Put essential controls in `mobileActions`.
+- **Small screens**: the sidebar becomes a dark drawer with search at the top. Put essential controls in `mobileActions`.
+- **Touch**: library controls grow to about 44px by themselves on touch screens. Give your own icon buttons `kou-touch` (grows) or small text links `kou-hit` (looks the same, larger tap area). Fields use 16px text there, so iPhones do not zoom.
+- **Phone layout**: put the main action within thumb reach at the bottom, show figures two per row, and never rely on dragging alone.
 
 ```tsx
 <KouAppShell
@@ -86,4 +88,5 @@ For custom brand colours without a provider, or in plain HTML, call `createTheme
 - There is one primary button, and no card inside another card.
 - Numbers are monospaced and line up in columns.
 - All text is readable in both light and dark mode.
+- On a phone every control is easy to tap, and nothing important needs dragging or hovering.
 - At 375px wide nothing scrolls sideways, except wide tables inside their own container.

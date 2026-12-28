@@ -49,13 +49,13 @@ export function KouButton({
   children,
   ...rest
 }: KouButtonProps) {
-  const sizeClass = size === "sm" ? "px-2.5 py-1 text-xs" : "px-4 py-1.5 text-[13px] leading-5";
+  const sizeClass = size === "sm" ? "is-small px-2.5 py-1 text-xs" : "px-4 py-1.5 text-[13px] leading-5";
 
   if (variant === "link") {
     return (
       <button
         type="button"
-        className={`inline-flex items-center gap-1.5 text-[13px] font-medium underline underline-offset-4 cursor-pointer disabled:opacity-45 ${className}`.trim()}
+        className={`kou-hit inline-flex items-center gap-1.5 text-[13px] font-medium underline underline-offset-4 cursor-pointer disabled:opacity-45 ${className}`.trim()}
         style={{ color: "var(--ink-1)" }}
         disabled={disabled || loading}
         {...rest}
@@ -78,7 +78,7 @@ export function KouButton({
       type="button"
       aria-busy={loading || undefined}
       disabled={disabled || loading}
-      className={`${variantClass} ${sizeClass} relative font-medium whitespace-nowrap inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:cursor-not-allowed ${loading ? "is-loading" : "disabled:opacity-45"} ${className}`.trim()}
+      className={`kou-btn ${variantClass} ${sizeClass} relative font-medium whitespace-nowrap inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:cursor-not-allowed ${loading ? "is-loading" : "disabled:opacity-45"} ${className}`.trim()}
       {...rest}
     >
       {loading ? <span aria-hidden="true" className="kou-spinner" /> : null}
@@ -197,7 +197,7 @@ export function KouSegmented<T extends string>({
 }: KouSegmentedProps<T>) {
   return (
     <div
-      className="inline-flex overflow-hidden p-0.5 gap-0.5"
+      className="kou-segment inline-flex overflow-hidden p-0.5 gap-0.5"
       style={{
         border: "1px solid var(--rule-strong)",
         borderRadius: "var(--ctrl-radius)",

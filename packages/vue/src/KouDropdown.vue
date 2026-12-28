@@ -51,7 +51,7 @@ onBeforeUnmount(() => document.removeEventListener("keydown", onKey));
           v-for="item in items"
           :key="item.id"
           type="button"
-          class="kou-btn-ghost w-full px-3 py-1.5 flex items-center gap-2.5 text-left cursor-pointer"
+          class="kou-btn-ghost kou-touch w-full px-3 py-1.5 flex items-center gap-2.5 text-left cursor-pointer"
           :style="{ color: item.danger ? 'var(--mark-alert)' : 'var(--ink-1)' }"
           @click="pick(item)"
         >

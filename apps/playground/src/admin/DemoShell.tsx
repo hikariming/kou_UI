@@ -205,7 +205,7 @@ export function DemoShell({ activeId, children }: { activeId: string; children: 
                 aria-label="页面设置"
                 title="页面设置"
                 onClick={() => setSettingsOpen(true)}
-                className="kou-btn-ghost w-8 h-8 inline-flex items-center justify-center cursor-pointer"
+                className="kou-btn-ghost w-8 h-8 hidden lg:inline-flex items-center justify-center cursor-pointer"
               >
                 <Settings size={15} />
               </button>

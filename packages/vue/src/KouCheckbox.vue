@@ -11,7 +11,7 @@ const model = defineModel<boolean>({ default: false });
 </script>
 
 <template>
-  <label class="inline-flex items-center gap-2 text-[13px] align-middle cursor-pointer" :class="$attrs.class" :style="$attrs.style as string">
+  <label class="kou-check inline-flex items-center gap-2 text-[13px] align-middle cursor-pointer" :class="$attrs.class" :style="$attrs.style as string">
     <input v-model="model" type="checkbox" v-bind="controlAttrs($attrs)" :indeterminate="indeterminate" class="kou-checkbox" />
     <slot>{{ label }}</slot>
   </label>

@@ -11,6 +11,11 @@ import {
   DocPageLayout,
   type DocTocAnchor
 } from "../components/DocLayout.js";
+import {
+  LayersFigure,
+  RuleFigures,
+  SourceFigures
+} from "../components/PhilosophyArt.js";
 import { Principles } from "../components/Principles.js";
 
 export type DesignChapter =
@@ -76,33 +81,6 @@ const TOKEN_ROLES: Readonly<Record<string, string>> = {
   "--chip-radius": "标签和按键圆角",
   "--heat-radius": "热力图格子圆角"
 };
-
-const SOURCES = [
-  {
-    name: "京都",
-    text: "克制与柔和。少用颜色，多留空白，边界用细线轻轻带过，让人能长时间看下去。"
-  },
-  {
-    name: "西泠印社",
-    text: "方寸之间的章法。印面讲究疏密，一幅字画最后才落一方印。界面也一样：先排好内容，再决定主题色落在哪里。整页像一幅装裱好的字，深色底框托住一张纸。"
-  },
-  {
-    name: "工业现场",
-    text: "准确与可靠。读数要对齐，异常要醒目，同样的东西每次都在同样的位置。"
-  }
-] as const;
-
-const RULES = [
-  "每个页面最多一个主按钮，其余按钮用描边或纯文字。",
-  "状态用描边标签表示，只有异常才加红点。",
-  "汇报页面先突出一个最重要的指标；日常看板可以并排，一行最多四个。",
-  "图表默认只用主题色的深浅。几组数据互不相关时才用不同颜色，最多五种。",
-  "深色底框四面留边，内容都放在一张圆角的纸上，只有纸会滚动。",
-  "内容用细线和留白分区。只有看板卡片这类独立的东西才加边框，不在卡片里再套卡片。",
-  "数字、编号、日期和时间用等宽字体。字号不小于 12px。",
-  "只有浮层才用阴影，不用渐变、光晕和玻璃效果。",
-  "动效只用来解释变化，大约 0.2 秒。"
-] as const;
 
 const CARD_SAMPLE = [
   ["今日产量", "12,480"],
@@ -180,6 +158,7 @@ export function DesignPhilosophyPage({ chapter }: { chapter: DesignChapter }) {
 
   const tocMap: Record<DesignChapter, readonly DocTocAnchor[]> = {
     values: [
+      { id: "val-layers", label: "页面的四层" },
       { id: "val-source", label: "从哪里来" },
       { id: "val-principles", label: "三条原则" },
       { id: "val-rules", label: "具体规则" }
@@ -215,18 +194,19 @@ export function DesignPhilosophyPage({ chapter }: { chapter: DesignChapter }) {
             </p>
           </header>
 
+          <section id="val-layers" className="space-y-6 scroll-mt-20">
+            <div className="space-y-2">
+              <h2 className="text-base font-semibold">一页像一幅装裱好的字</h2>
+              <p className="text-sm leading-relaxed" style={{ color: "var(--ink-2)" }}>
+                把页面拆开看，从下往上是四层。
+              </p>
+            </div>
+            <LayersFigure />
+          </section>
+
           <section id="val-source" className="space-y-6 scroll-mt-20">
             <h2 className="text-base font-semibold">从哪里来</h2>
-            <dl className="space-y-5 text-sm leading-relaxed">
-              {SOURCES.map((item) => (
-                <div key={item.name} className="grid grid-cols-1 sm:grid-cols-12 gap-x-4 gap-y-1">
-                  <dt className="sm:col-span-3 font-semibold">{item.name}</dt>
-                  <dd className="sm:col-span-9" style={{ color: "var(--ink-2)" }}>
-                    {item.text}
-                  </dd>
-                </div>
-              ))}
-            </dl>
+            <SourceFigures />
           </section>
 
           <section id="val-principles" className="space-y-4 scroll-mt-20">
@@ -236,17 +216,7 @@ export function DesignPhilosophyPage({ chapter }: { chapter: DesignChapter }) {
 
           <section id="val-rules" className="space-y-4 scroll-mt-20">
             <h2 className="text-base font-semibold">具体规则</h2>
-            <ul className="text-sm" style={{ borderTop: "1px solid var(--rule)" }}>
-              {RULES.map((rule) => (
-                <li
-                  key={rule}
-                  className="py-3 leading-relaxed"
-                  style={{ borderBottom: "1px solid var(--rule)" }}
-                >
-                  {rule}
-                </li>
-              ))}
-            </ul>
+            <RuleFigures />
           </section>
         </article>
       ) : null}

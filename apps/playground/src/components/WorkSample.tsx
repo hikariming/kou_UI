@@ -93,7 +93,7 @@ export function WorkSample() {
               ...LINES.map((name) => ({ value: name, label: name, hint: String(ORDERS.filter((order) => order.line === name).length) }))
             ]}
           />
-          <KouDateRangePicker aria-label="交期" className="w-[238px]" value={range} onChange={setRange} />
+          <KouDateRangePicker aria-label="交期" className="w-full sm:w-[238px]" value={range} onChange={setRange} />
           <span className="flex-1" />
           <span className="text-[13px] kou-tabular" style={{ color: "var(--ink-2)" }}>
             {chosen.length > 0 ? `已选 ${chosen.length} 张` : `共 ${rows.length} 张`}

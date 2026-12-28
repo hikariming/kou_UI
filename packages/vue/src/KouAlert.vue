@@ -31,6 +31,6 @@ const { tone = "info" } = defineProps<{
       <div class="font-medium">{{ title }}</div>
       <div v-if="$slots.default" style="color: var(--ink-2)"><slot /></div>
     </div>
-    <button v-if="onClose" type="button" aria-label="关闭" class="px-1 cursor-pointer" @click="onClose()">×</button>
+    <button v-if="onClose" type="button" aria-label="关闭" class="kou-hit px-1 cursor-pointer" @click="onClose()">×</button>
   </div>
 </template>

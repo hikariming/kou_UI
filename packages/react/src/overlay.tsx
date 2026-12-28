@@ -46,7 +46,7 @@ export function KouModal({ open, onClose, title, footer, children }: KouModalPro
               type="button"
               aria-label="关闭"
               onClick={onClose}
-              className="w-7 h-7 text-lg leading-none cursor-pointer"
+              className="kou-touch w-7 h-7 text-lg leading-none cursor-pointer"
               style={{ color: "var(--ink-2)" }}
             >
               ×
@@ -129,7 +129,7 @@ export function KouDropdown({
                     setOpen(false);
                     item.onSelect();
                   }}
-                  className="kou-btn-ghost w-full px-3 py-1.5 flex items-center gap-2.5 text-left cursor-pointer"
+                  className="kou-btn-ghost kou-touch w-full px-3 py-1.5 flex items-center gap-2.5 text-left cursor-pointer"
                   style={{ color: item.danger ? "var(--mark-alert)" : "var(--ink-1)" }}
                 >
                   {item.icon}

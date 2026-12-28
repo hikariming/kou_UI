@@ -12,7 +12,7 @@ const model = defineModel<T>({ required: true });
       :key="item.value"
       type="button"
       :aria-pressed="item.value === model"
-      class="py-2.5 whitespace-nowrap cursor-pointer"
+      class="kou-tab py-2.5 whitespace-nowrap cursor-pointer"
       :class="{ 'font-semibold': item.value === model }"
       :style="{
         color: item.value === model ? 'var(--ink-1)' : 'var(--ink-2)',

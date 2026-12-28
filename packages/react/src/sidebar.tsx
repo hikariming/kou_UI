@@ -52,7 +52,7 @@ function Brand({ name, mark, href, compact = false }: { name: string; mark?: Rea
       {compact ? null : <span className="truncate">{name}</span>}
     </>
   );
-  const className = "min-w-0 flex items-center gap-2.5 text-[13px] font-semibold";
+  const className = "kou-hit min-w-0 flex items-center gap-2.5 text-[13px] font-semibold";
   return href ? (
     <a href={href} title={name} className={className}>
       {content}
@@ -219,7 +219,7 @@ export function KouAppShell({
             type="button"
             aria-label="打开菜单"
             onClick={() => setMenuOpen(true)}
-            className="kou-menu-item w-9 h-9 flex items-center justify-center cursor-pointer"
+            className="kou-menu-item kou-touch w-9 h-9 flex items-center justify-center cursor-pointer"
           >
             <svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" aria-hidden="true">
               <path d="M2.5 5h11M2.5 11h11" />
@@ -247,7 +247,23 @@ export function KouAppShell({
       >
         {children}
       </main>
-      <KouDrawer open={menuOpen} onClose={() => setMenuOpen(false)} title="菜单">
+      <KouDrawer open={menuOpen} onClose={() => setMenuOpen(false)} title="菜单" tone="tray">
+        {sidebar.onOpenCommand ? (
+          <button
+            type="button"
+            onClick={() => {
+              setMenuOpen(false);
+              sidebar.onOpenCommand?.();
+            }}
+            className="kou-side-search kou-touch w-full h-10 px-3 flex items-center gap-2.5 text-sm cursor-pointer"
+          >
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
+              <circle cx="7" cy="7" r="4.5" />
+              <path d="M10.5 10.5l3 3" />
+            </svg>
+            {sidebar.searchPlaceholder ?? "搜索"}
+          </button>
+        ) : null}
         <KouMenu
           label={sidebar.navLabel ?? "导航"}
           items={sidebar.items}

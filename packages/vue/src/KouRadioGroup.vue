@@ -14,13 +14,13 @@ const name = useId();
 
 <template>
   <div role="radiogroup" :aria-label="label" class="flex flex-wrap gap-x-6 gap-y-2 text-[13px]">
-    <label v-for="option in options" :key="option.value" class="inline-flex items-center gap-2 cursor-pointer">
+    <label v-for="option in options" :key="option.value" class="kou-check inline-flex items-center gap-2 cursor-pointer">
       <input
         type="radio"
         :name="name"
         :value="option.value"
         :checked="option.value === model"
-        class="w-3.5 h-3.5 cursor-pointer"
+        class="kou-radio w-3.5 h-3.5 cursor-pointer"
         style="accent-color: var(--accent)"
         @change="model = option.value"
       />

@@ -123,7 +123,7 @@ export function KouAlert({ tone = "info", title, children, onClose }: KouAlertPr
         {children ? <div style={{ color: "var(--ink-2)" }}>{children}</div> : null}
       </div>
       {onClose ? (
-        <button type="button" aria-label="关闭" onClick={onClose} className="px-1 cursor-pointer">
+        <button type="button" aria-label="关闭" onClick={onClose} className="kou-hit px-1 cursor-pointer">
           ×
         </button>
       ) : null}

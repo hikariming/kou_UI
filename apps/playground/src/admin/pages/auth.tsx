@@ -20,7 +20,7 @@ function AuthFrame({ title, children }: { title: string; children: ReactNode }) 
   );
 }
 
-const LINK = "underline underline-offset-4 cursor-pointer";
+const LINK = "kou-hit underline underline-offset-4 cursor-pointer";
 
 export function LoginPage() {
   const [name, setName] = useState("demo");

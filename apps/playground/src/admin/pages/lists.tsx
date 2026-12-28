@@ -82,7 +82,7 @@ export function SearchListPage() {
               <ul className="list-none">
                 {articles.map((a) => (
                   <li key={a.id} className="py-5 space-y-2 text-[13px]" style={{ borderTop: "1px solid var(--rule)" }}>
-                    <button type="button" className="text-sm font-semibold cursor-pointer hover:underline underline-offset-4" onClick={() => openDemo("detail-basic")}>{a.title}</button>
+                    <button type="button" className="kou-hit text-sm font-semibold cursor-pointer hover:underline underline-offset-4" onClick={() => openDemo("detail-basic")}>{a.title}</button>
                     <div><KouChip>{a.topic}</KouChip></div>
                     <p style={{ color: "var(--ink-2)" }}>{a.text}</p>
                     <div className="flex items-center gap-2">
@@ -341,7 +341,7 @@ export function BasicListPage() {
                 <KouDropdown
                   label={`${item.title}的更多操作`}
                   width={128}
-                  triggerClassName="kou-btn-ghost w-8 h-7"
+                  triggerClassName="kou-btn-ghost kou-touch w-8 h-7"
                   trigger={<Ellipsis size={15} />}
                   items={[
                     { id: "done", label: "标为完成", onSelect: () => setItems((prev) => prev.map((i) => (i.id === item.id ? { ...i, progress: 100 } : i))) },

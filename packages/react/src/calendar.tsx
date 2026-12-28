@@ -87,7 +87,7 @@ export function KouCalendar({ value, end, onChange, min, max, autoFocus = false 
   };
 
   const arrow = (label: string, delta: number, path: string) => (
-    <button type="button" aria-label={label} onClick={() => setCursor(addMonths(cursor, months ? delta * 12 : delta))} className="kou-btn-ghost w-7 h-7 inline-flex items-center justify-center cursor-pointer">
+    <button type="button" aria-label={label} onClick={() => setCursor(addMonths(cursor, months ? delta * 12 : delta))} className="kou-btn-ghost kou-touch w-7 h-7 inline-flex items-center justify-center cursor-pointer">
       <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
         <path d={path} stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
@@ -95,9 +95,9 @@ export function KouCalendar({ value, end, onChange, min, max, autoFocus = false 
   );
 
   return (
-    <div className="w-[252px] select-none text-[13px]">
+    <div className="kou-calendar w-[252px] select-none text-[13px]">
       <div className="pb-2 flex items-center">
-        <button type="button" aria-expanded={months} onClick={() => setMonths(!months)} className="kou-btn-ghost mr-auto px-2 h-7 font-semibold kou-tabular cursor-pointer" style={{ color: "var(--ink-1)" }}>
+        <button type="button" aria-expanded={months} onClick={() => setMonths(!months)} className="kou-btn-ghost kou-touch mr-auto px-2 h-7 font-semibold kou-tabular cursor-pointer" style={{ color: "var(--ink-1)" }}>
           {months ? `${year} 年` : `${year} 年 ${month + 1} 月`}
         </button>
         {arrow(months ? "上一年" : "上个月", -1, "M8.5 3.5L5 7l3.5 3.5")}

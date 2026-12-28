@@ -42,17 +42,19 @@ export function InstallCommand() {
     window.setTimeout(() => setCopied(false), 1400);
   };
   return (
-    <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px]">
+    <div className="flex flex-wrap items-center justify-between sm:justify-start gap-x-3 gap-y-2 text-[13px]">
       <FrameworkSwitch value={framework} onChange={setFramework} />
-      <code className="font-mono">{command}</code>
-      <button type="button" aria-label="复制安装命令" onClick={copy} className="kou-btn-ghost w-8 h-8 inline-flex items-center justify-center cursor-pointer">
-        {copied ? <Check size={14} /> : <Copy size={14} />}
-      </button>
+      <span className="order-last sm:order-none w-full sm:w-auto pl-3.5 pr-0.5 py-0.5 sm:p-0 flex items-center justify-between gap-3 max-sm:bg-[var(--vp-well)] max-sm:rounded-[var(--ctrl-radius)]">
+        <code className="font-mono">{command}</code>
+        <button type="button" aria-label="复制安装命令" onClick={copy} className="kou-btn-ghost kou-touch w-8 h-8 inline-flex items-center justify-center cursor-pointer">
+          {copied ? <Check size={14} /> : <Copy size={14} />}
+        </button>
+      </span>
       <a
         href={`https://www.npmjs.com/package/@kou-ui/${framework}`}
         target="_blank"
         rel="noreferrer"
-        className="font-mono hover:underline"
+        className="kou-hit font-mono hover:underline"
         style={{ color: "var(--ink-2)" }}
       >
         npm {PACKAGE_VERSION}

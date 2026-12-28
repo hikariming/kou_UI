@@ -23,13 +23,13 @@ export function KouRadioGroup<T extends string>({
   return (
     <div role="radiogroup" aria-label={label} className="flex flex-wrap gap-x-6 gap-y-2 text-[13px]">
       {options.map((option) => (
-        <label key={option.value} className="inline-flex items-center gap-2 cursor-pointer">
+        <label key={option.value} className="kou-check inline-flex items-center gap-2 cursor-pointer">
           <input
             type="radio"
             name={name}
             checked={option.value === value}
             onChange={() => onChange(option.value)}
-            className="w-3.5 h-3.5 cursor-pointer"
+            className="kou-radio w-3.5 h-3.5 cursor-pointer"
             style={{ accentColor: "var(--accent)" }}
           />
           {option.label}
@@ -66,7 +66,7 @@ export function KouSlider({
         step={step}
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="flex-1 min-w-0 cursor-pointer"
+        className="kou-range flex-1 min-w-0 cursor-pointer"
         style={{ accentColor: "var(--accent)" }}
       />
       <span className="w-9 text-right kou-tabular">{value}</span>
@@ -93,7 +93,7 @@ export function KouRate({ label, value, onChange, max = 5 }: KouRateProps) {
           aria-pressed={idx < value}
           disabled={!onChange}
           onClick={() => onChange?.(idx + 1)}
-          className="text-xl leading-none cursor-pointer disabled:cursor-default"
+          className="kou-star text-xl leading-none cursor-pointer disabled:cursor-default"
           style={{ color: idx < value ? "var(--accent)" : "var(--rule-strong)" }}
         >
           ★

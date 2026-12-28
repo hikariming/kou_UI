@@ -7,7 +7,7 @@ const model = defineModel<T>({ required: true });
 
 <template>
   <div
-    class="inline-flex overflow-hidden p-0.5 gap-0.5"
+    class="kou-segment inline-flex overflow-hidden p-0.5 gap-0.5"
     style="border: 1px solid var(--rule-strong); border-radius: var(--ctrl-radius); background-color: var(--vp-well)"
   >
     <button
