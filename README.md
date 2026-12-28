@@ -11,7 +11,7 @@ npm install @kou-ui/react   # React 18、19
 npm install @kou-ui/vue     # Vue 3.5 及以上
 ```
 
-> 现在是 0.0.2，接口还可能调整。
+> 现在是 0.0.2，接口还可能调整。每个版本改了什么见[更新日志](./CHANGELOG.md)。
 
 ## 设计理念
 
