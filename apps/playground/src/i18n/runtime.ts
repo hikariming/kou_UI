@@ -24,11 +24,22 @@ function closest(tag: string): LanguageCode | null {
   return LANGUAGES.find((item) => item.code.toLowerCase().split("-")[0] === base)?.code ?? null;
 }
 
+function remember(code: LanguageCode) {
+  try {
+    window.localStorage.setItem(STORAGE_KEY, code);
+  } catch {
+    // The address still carries the choice
+  }
+}
+
 function detect(): LanguageCode {
   const asked = new URLSearchParams(window.location.search).get("lang");
   if (asked) {
     const match = closest(asked);
-    if (match) return match;
+    if (match) {
+      remember(match);
+      return match;
+    }
   }
   try {
     const saved = window.localStorage.getItem(STORAGE_KEY);
@@ -59,11 +70,7 @@ export async function loadLanguage(): Promise<void> {
 
 /** Remembers the choice and reopens the same page in that language */
 export function setLanguage(next: LanguageCode) {
-  try {
-    window.localStorage.setItem(STORAGE_KEY, next);
-  } catch {
-    // The address below still carries the choice
-  }
+  remember(next);
   const url = new URL(window.location.href);
   url.searchParams.set("lang", next);
   window.history.replaceState(null, "", url);
