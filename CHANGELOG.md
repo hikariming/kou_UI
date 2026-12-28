@@ -2,6 +2,17 @@
 
 三个包 `@kou-ui/tokens`、`@kou-ui/react` 和 `@kou-ui/vue` 使用同一个版本号。1.0 之前接口还可能调整。
 
+## 未发布
+
+### 新增
+
+- `KouAccentPicker` 新增 `sidebar` 属性，打开后可以同时选择侧边栏底色，有 8 种预设，也能自定义。
+- `useKouTheme()` 新增 `sidebar` 和 `setSidebar`；`@kou-ui/tokens` 新增 `KOU_SIDEBARS`、`findSidebar` 和 `sidebarForMode`。
+
+### 改进
+
+- 切换亮色和暗色时，会保留选好的侧边栏颜色，之前会恢复成默认的黑色。
+
 ## [0.0.2] - 2026-12-28
 
 这一版主要改进手机和平板上的使用体验。React 版和 Vue 版改动相同，没有不兼容的改动。

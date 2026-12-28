@@ -1,47 +1,70 @@
-# kou_UI
+<div align="center">
 
-**给严肃工作用的界面。** 面向工业、项目管理和企业后台的 React 与 Vue 组件库。
+<a href="https://hikariming.github.io/kou_UI/"><img src="./.github/readme/demo.gif" alt="kou_UI 演示：设备停机后重新排产，项目延期后找回上线日期" width="100%"></a>
 
-*React and Vue components for industrial and enterprise software.*
+**面向工业、项目管理和企业后台的 React 与 Vue 组件库**<br>
+React and Vue components for industrial and enterprise software
 
-[在线文档](https://hikariming.github.io/kou_UI/) · [通用后台](https://hikariming.github.io/kou_UI/admin/) · [产线调度台](https://hikariming.github.io/kou_UI/dispatch/) · [组件展示](https://hikariming.github.io/kou_UI/gallery/) · [MIT License](./LICENSE)
+<a href="https://www.npmjs.com/package/@kou-ui/react"><img src="https://img.shields.io/npm/v/%40kou-ui%2Freact?label=react&style=flat-square&labelColor=1a1c21&color=b04c06" alt="React 包版本"></a> <a href="https://www.npmjs.com/package/@kou-ui/vue"><img src="https://img.shields.io/npm/v/%40kou-ui%2Fvue?label=vue&style=flat-square&labelColor=1a1c21&color=b04c06" alt="Vue 包版本"></a> <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-b04c06?style=flat-square&labelColor=1a1c21&color=b04c06" alt="MIT 许可"></a>
+
+[在线文档](https://hikariming.github.io/kou_UI/) · [全部组件](https://hikariming.github.io/kou_UI/#components/overview) · [设计理念](https://hikariming.github.io/kou_UI/#design/values) · [更新日志](./CHANGELOG.md)
+
+</div>
 
 ```bash
 npm install @kou-ui/react   # React 18、19
 npm install @kou-ui/vue     # Vue 3.5 及以上
 ```
 
-> 现在是 0.0.2，接口还可能调整。每个版本改了什么见[更新日志](./CHANGELOG.md)。
+上面的动图不是设计稿，是用 kou_UI 做出来的真实界面，[打开就能操作](https://hikariming.github.io/kou_UI/)。
 
-## 设计理念
+## 打开就能用的示例
 
-kou_UI 取京都的克制与柔和，取西泠印社方寸之间的章法，用在生产、财务、运维这些不能看错的地方。
+<table>
+<tr>
+<td width="50%"><a href="https://hikariming.github.io/kou_UI/dispatch/"><picture><source media="(prefers-color-scheme: dark)" srcset="./.github/readme/dispatch-dark.png"><img src="./.github/readme/dispatch-light.png" alt="产线调度台" width="100%"></picture></a></td>
+<td width="50%"><a href="https://hikariming.github.io/kou_UI/admin/"><picture><source media="(prefers-color-scheme: dark)" srcset="./.github/readme/admin-dark.png"><img src="./.github/readme/admin-light.png" alt="通用后台的分析页" width="100%"></picture></a></td>
+</tr>
+<tr>
+<td><b><a href="https://hikariming.github.io/kou_UI/dispatch/">产线调度台</a></b><br>拖动排产、模拟故障、预览方案、撤销和回放</td>
+<td><b><a href="https://hikariming.github.io/kou_UI/admin/">通用后台</a></b><br>33 个页面，仪表盘、表单、列表、详情都有</td>
+</tr>
+<tr>
+<td><a href="https://hikariming.github.io/kou_UI/"><picture><source media="(prefers-color-scheme: dark)" srcset="./.github/readme/sample-dark.png"><img src="./.github/readme/sample-light.png" alt="工单表格、产量图和日历" width="100%"></picture></a></td>
+<td><a href="https://hikariming.github.io/kou_UI/gallery/"><picture><source media="(prefers-color-scheme: dark)" srcset="./.github/readme/gallery-dark.png"><img src="./.github/readme/gallery-light.png" alt="组件展示" width="100%"></picture></a></td>
+</tr>
+<tr>
+<td><b><a href="https://hikariming.github.io/kou_UI/">表格、图表和日期</a></b><br>筛选、排序、勾选、翻页，数字逐位对齐</td>
+<td><b><a href="https://hikariming.github.io/kou_UI/gallery/">组件展示</a></b><br>所有组件铺在一起，都可以直接操作</td>
+</tr>
+</table>
+
+## 27 类组件，React 和 Vue 各一套
+
+<a href="https://hikariming.github.io/kou_UI/#components/overview"><picture><source media="(prefers-color-scheme: dark)" srcset="./.github/readme/components-dark.png"><img src="./.github/readme/components-light.png" alt="27 类组件的示意图" width="100%"></picture></a>
+
+每个组件都有可以运行的示例，以及 React、Vue 两种代码。适配亮色、暗色和触屏，[逐个查看](https://hikariming.github.io/kou_UI/#components/overview)。
+
+## 换几个颜色，就是你的产品
+
+<a href="https://hikariming.github.io/kou_UI/#theme-lab"><img src="./.github/readme/themes.png" alt="同一个页面的六种配色" width="100%"></a>
+
+选好侧边栏、内容区和主色三个颜色，其余颜色自动算出，文字对比度也会跟着调整。内置 8 种主色和 8 种侧边栏底色，明暗两种模式都调好了。
+
+```tsx
+<KouAccentPicker />          // 让用户自己换主色
+<KouAccentPicker sidebar />  // 再加上侧边栏底色，从 0.0.3 开始支持
+```
+
+## 设计从哪里来
+
+<a href="https://hikariming.github.io/kou_UI/#design/values"><picture><source media="(prefers-color-scheme: dark)" srcset="./.github/readme/ideas-dark.png"><img src="./.github/readme/ideas-light.png" alt="京都、西泠印社和工业现场，分别变成细线留白、唯一的主按钮和对齐的数字" width="100%"></picture></a>
 
 - **一页一印**：像一幅字只盖一方印，每页只有一个实心主按钮，留给最重要的操作。
 - **留白分区**：底框托住一张圆角的纸，内容用留白和细线分开，不堆卡片。
 - **数字可靠**：数字用等宽字体逐位对齐，只有异常才加标记。
 
-## 包
-
-| 包名 | 说明 |
-| :--- | :--- |
-| [`@kou-ui/tokens`](./packages/tokens) | 主题变量和亮色、暗色两种模式，没有其他依赖，任何框架都能用 |
-| [`@kou-ui/react`](./packages/react) | 布局、表单、表格和图表等 React 组件，支持 React 18 和 19 |
-| [`@kou-ui/vue`](./packages/vue) | 同一套组件的 Vue 版，支持 `v-model` 和插槽，需要 Vue 3.5 以上 |
-| [`skills/kou-ui`](./skills/kou-ui) | 给 AI 编码工具用的设计规则，复制到你的技能目录就能用 |
-
-## 主题
-
-选好底框、内容区和主题色三个颜色，其余变量自动算出。
-
-| 主题 | 底框和侧边栏 | 内容区 | 主题色 |
-| :--- | :--- | :--- | :--- |
-| 亮色 `kou-light`（默认） | `#111317` | `#ffffff` | `#b04c06` |
-| 暗色 `kou-dark` | `#08090b` | `#17181c` | `#ee9550` |
-
-除了默认的橙色，还有钢青、深蓝、亮蓝、绿、紫、红、黑 7 种主色，明暗两种模式都调好了。放一个 `<KouAccentPicker />` 就能让用户自己换。
-
-## 使用
+## 开始使用
 
 ### React
 
@@ -85,6 +108,9 @@ export default function App() {
 
 ### Vue
 
+<details>
+<summary>展开 Vue 示例，以及和 React 版的用法对照</summary>
+
 ```vue
 <script setup lang="ts">
 import { ref } from "vue";
@@ -127,6 +153,8 @@ const rows = [{ code: "SO-1001", amount: "12,480" }];
 | `icon={<Send />}` | `:icon="Send"` |
 | 表格列的 `render` | `#cell-列名` 插槽，或 `render` |
 
+</details>
+
 ### 样式怎么引入
 
 - 没用 Tailwind：引入 `@kou-ui/react/styles.css` 或 `@kou-ui/vue/styles.css`，里面已经包含组件样式和主题变量。
@@ -151,7 +179,17 @@ applyThemeVariables(document.documentElement, {
 });
 ```
 
+## 包
+
+| 包名 | 说明 |
+| :--- | :--- |
+| [`@kou-ui/tokens`](./packages/tokens) | 主题变量和亮色、暗色两种模式，没有其他依赖，任何框架都能用 |
+| [`@kou-ui/react`](./packages/react) | 布局、表单、表格和图表等 React 组件，支持 React 18 和 19 |
+| [`@kou-ui/vue`](./packages/vue) | 同一套组件的 Vue 版，支持 `v-model` 和插槽，需要 Vue 3.5 以上 |
+| [`skills/kou-ui`](./skills/kou-ui) | 给 AI 编码工具用的设计规则，复制到你的技能目录就能用 |
+
 ## 本地开发
+
 
 ```bash
 git clone https://github.com/hikariming/kou_UI.git
@@ -161,6 +199,8 @@ pnpm build
 pnpm dev         # http://127.0.0.1:4180
 pnpm test
 ```
+
+现在是 0.0.2，接口还可能调整。想参与的话，先看[贡献指南](./CONTRIBUTING.md)。
 
 ## License
 

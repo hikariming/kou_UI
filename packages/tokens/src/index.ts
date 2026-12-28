@@ -6,6 +6,7 @@ export type {
   KouOfficialThemeId,
   KouRadiusScale,
   KouShellMode,
+  KouSidebarPreset,
   KouThemeMode,
   KouThemePreset,
   KouThemeSeeds
@@ -28,10 +29,13 @@ export {
   KOU_CANVAS_SWATCHES,
   KOU_DEFAULT_THEME_ID,
   KOU_OFFICIAL_THEMES,
+  KOU_SIDEBARS,
   KOU_SIDEBAR_SWATCHES,
   accentForMode,
   findAccent,
-  getOfficialTheme
+  findSidebar,
+  getOfficialTheme,
+  sidebarForMode
 } from "./presets.js";
 
 export {

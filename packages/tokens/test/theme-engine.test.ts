@@ -4,12 +4,15 @@ import { readFileSync } from "node:fs";
 import {
   KOU_ACCENTS,
   KOU_OFFICIAL_THEMES,
+  KOU_SIDEBARS,
   accentForMode,
   createThemeTokens,
+  findSidebar,
   getContrastRatio,
   getThemeMode,
   hexToOklch,
-  serializeThemeCss
+  serializeThemeCss,
+  sidebarForMode
 } from "../dist/index.js";
 
 describe("@kou-ui/tokens 3-seed theme engine", () => {
@@ -91,5 +94,22 @@ describe("@kou-ui/tokens 3-seed theme engine", () => {
       if (accent.id !== "ink") assert.ok(hexToOklch(soft).c > 0.012, `${accent.id} tint is grey`);
       assert.equal(accentForMode(accentForMode(accent.light, "dark"), "light"), accent.light);
     }
+  });
+
+  it("keeps sidebar presets readable and lets a choice survive switching modes", () => {
+    const seen = new Set<string>();
+    for (const preset of KOU_SIDEBARS) {
+      for (const mode of ["light", "dark"] as const) {
+        const color = preset[mode];
+        assert.ok(!seen.has(color), `${color} is used twice`);
+        seen.add(color);
+        assert.equal(findSidebar(color)?.id, preset.id);
+        const tokens = createThemeTokens({ sidebar: color, canvas: mode === "dark" ? "#17181c" : "#ffffff", accent: "#b04c06" });
+        assert.ok(getContrastRatio(color, tokens["--sh-fg"]) >= 10, `${preset.id} ${mode} contrast too low`);
+      }
+      assert.equal(sidebarForMode(sidebarForMode(preset.light, "dark"), "light"), preset.light);
+    }
+    assert.equal(sidebarForMode("#ffe9c7", "light"), "#ffe9c7");
+    assert.ok(getContrastRatio(sidebarForMode("#ffe9c7", "dark"), "#f2f3f5") >= 10);
   });
 });

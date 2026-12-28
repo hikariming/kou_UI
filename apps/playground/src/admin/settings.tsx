@@ -121,7 +121,7 @@ export function SettingsDrawer({
             </button>
           ))}
         </div>
-        <Row label="主色"><KouAccentPicker className="kou-btn-ghost w-8 h-8" /></Row>
+        <Row label="主色和侧边栏"><KouAccentPicker sidebar className="kou-btn-ghost w-8 h-8" /></Row>
       </section>
       <section className="space-y-4">
         <h3 className="text-[13px] font-semibold">布局</h3>

@@ -1,26 +1,80 @@
 import { useRef, useState } from "react";
-import { KOU_ACCENTS, findAccent } from "@kou-ui/tokens";
+import { KOU_ACCENTS, KOU_SIDEBARS, findAccent, findSidebar } from "@kou-ui/tokens";
 import { KouPopup } from "./popup.js";
 import { useKouTheme } from "./theme-context.js";
 
 export interface KouAccentPickerProps {
+  /** Also offer sidebar background colours */
+  sidebar?: boolean;
   className?: string;
 }
 
-/** Round button that changes the accent colour of the whole theme. Stays open, so colours can be compared. */
-export function KouAccentPicker({ className = "" }: KouAccentPickerProps) {
-  const { accent, mode, seeds, setAccent } = useKouTheme();
+interface ColorSectionProps {
+  title: string;
+  customLabel: string;
+  options: readonly { id: string; name: string; value: string; color: string }[];
+  currentId: string | undefined;
+  /** The colour on screen */
+  color: string;
+  /** The colour as chosen, before adjusting it for dark mode */
+  value: string;
+  onChange: (hex: string) => void;
+}
+
+function ColorSection({ title, customLabel, options, currentId, color, value, onChange }: ColorSectionProps) {
+  const current = options.find((item) => item.id === currentId);
+  return (
+    <section aria-label={title}>
+      <div className="px-1 pb-2 flex items-baseline justify-between gap-3">
+        <span className="font-semibold">{title}</span>
+        <span className="text-xs kou-tabular" style={{ color: "var(--ink-2)" }}>
+          {current?.name ?? "自定义"} {color}
+        </span>
+      </div>
+      <div className="grid grid-cols-4 gap-1">
+        {options.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            aria-pressed={item.id === currentId}
+            onClick={() => onChange(item.value)}
+            className="kou-accent-option"
+          >
+            <span className="kou-swatch w-7 h-7" style={{ backgroundColor: item.color }} />
+            {item.name}
+          </button>
+        ))}
+      </div>
+      <label className="kou-btn-ghost relative mt-1 px-2 py-1.5 flex items-center justify-between gap-3 cursor-pointer">
+        {customLabel}
+        <span className="kou-swatch w-5 h-5" style={{ backgroundColor: current ? "transparent" : color }} />
+        <input
+          type="color"
+          aria-label={customLabel}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+        />
+      </label>
+    </section>
+  );
+}
+
+/** Round button that changes the colours of the whole theme. Stays open, so colours can be compared. */
+export function KouAccentPicker({ sidebar = false, className = "" }: KouAccentPickerProps) {
+  const theme = useKouTheme();
+  const { mode, seeds } = theme;
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
-  const current = findAccent(accent);
+  const label = sidebar ? "选择主色和侧边栏颜色" : "选择主色";
 
   return (
     <>
       <button
         ref={triggerRef}
         type="button"
-        aria-label="选择主色"
-        title="选择主色"
+        aria-label={label}
+        title={label}
         aria-haspopup="dialog"
         aria-expanded={open}
         onClick={() => setOpen(!open)}
@@ -40,38 +94,34 @@ export function KouAccentPicker({ className = "" }: KouAccentPickerProps) {
             triggerRef.current?.focus();
           }}
         >
-          <div role="dialog" aria-label="选择主色" className="w-[248px] p-3">
-            <div className="px-1 pb-2 flex items-baseline justify-between gap-3">
-              <span className="font-semibold">主色</span>
-              <span className="text-xs kou-tabular" style={{ color: "var(--ink-2)" }}>
-                {current?.name ?? "自定义"} {seeds.accent}
-              </span>
-            </div>
-            <div className="grid grid-cols-4 gap-1">
-              {KOU_ACCENTS.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  aria-pressed={item.id === current?.id}
-                  onClick={() => setAccent(item.light)}
-                  className="kou-accent-option"
-                >
-                  <span className="kou-swatch w-7 h-7" style={{ backgroundColor: item[mode] }} />
-                  {item.name}
-                </button>
-              ))}
-            </div>
-            <label className="kou-btn-ghost relative mt-2 px-2 py-1.5 flex items-center justify-between gap-3 cursor-pointer">
-              自定义颜色
-              <span className="kou-swatch w-5 h-5" style={{ backgroundColor: current ? "transparent" : "var(--accent)" }} />
-              <input
-                type="color"
-                aria-label="自定义颜色"
-                value={accent}
-                onChange={(e) => setAccent(e.target.value)}
-                className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
-              />
-            </label>
+          <div role="dialog" aria-label={label} className="w-[256px] p-3">
+            <ColorSection
+              title="主色"
+              customLabel="自定义主色"
+              options={KOU_ACCENTS.map((item) => ({ id: item.id, name: item.name, value: item.light, color: item[mode] }))}
+              currentId={findAccent(theme.accent)?.id}
+              color={seeds.accent}
+              value={theme.accent}
+              onChange={theme.setAccent}
+            />
+            {sidebar ? (
+              <div className="mt-2 pt-3" style={{ borderTop: "1px solid var(--rule)" }}>
+                <ColorSection
+                  title="侧边栏底色"
+                  customLabel="自定义侧边栏颜色"
+                  options={KOU_SIDEBARS.map((item) => ({
+                    id: item.id,
+                    name: (mode === "dark" && item.nameDark) || item.name,
+                    value: item.light,
+                    color: item[mode]
+                  }))}
+                  currentId={findSidebar(theme.sidebar)?.id}
+                  color={seeds.sidebar}
+                  value={theme.sidebar}
+                  onChange={theme.setSidebar}
+                />
+              </div>
+            ) : null}
           </div>
         </KouPopup>
       ) : null}

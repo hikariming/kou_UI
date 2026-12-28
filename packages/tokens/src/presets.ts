@@ -1,5 +1,5 @@
-import { getContrastRatio, hexToOklch, normalizeHex, oklchToHex } from "./color-math.js";
-import type { KouAccentPreset, KouColorSwatch, KouOfficialThemeId, KouThemeMode, KouThemePreset } from "./types.js";
+import { getContrastRatio, getRelativeLuminance, hexToOklch, normalizeHex, oklchToHex } from "./color-math.js";
+import type { KouAccentPreset, KouColorSwatch, KouOfficialThemeId, KouSidebarPreset, KouThemeMode, KouThemePreset } from "./types.js";
 
 /** One official theme in two modes. */
 export const KOU_OFFICIAL_THEMES: readonly KouThemePreset[] = [
@@ -72,6 +72,34 @@ export function accentForMode(hex: string, mode: KouThemeMode): string {
     result = oklchToHex({ ...color, l });
   }
   return result;
+}
+
+/** Sidebar backgrounds to choose from. The first one is the default. No colour appears twice. */
+export const KOU_SIDEBARS: readonly KouSidebarPreset[] = [
+  { id: "ink", name: "墨黑", light: "#111317", dark: "#08090b" },
+  { id: "navy", name: "深蓝", light: "#0f1b2d", dark: "#0a121f" },
+  { id: "pine", name: "松墨", light: "#11211c", dark: "#0a1512" },
+  { id: "charcoal", name: "暖炭", light: "#1f1c17", dark: "#12100d" },
+  { id: "plum", name: "绛紫", light: "#1c1529", dark: "#120d1b" },
+  { id: "mist", name: "浅灰", nameDark: "石墨", light: "#f1f3f5", dark: "#23262b" },
+  { id: "linen", name: "暖白", nameDark: "暖灰", light: "#f5f3ef", dark: "#282521" },
+  { id: "night", name: "极夜", light: "#0a0a0a", dark: "#000000" }
+] as const;
+
+/** The preset a sidebar colour belongs to, in either mode */
+export function findSidebar(hex: string): KouSidebarPreset | undefined {
+  const value = normalizeHex(hex);
+  return KOU_SIDEBARS.find((sidebar) => sidebar.light === value || sidebar.dark === value);
+}
+
+/** The same sidebar colour for the other mode. Unknown pale colours are darkened in dark mode. */
+export function sidebarForMode(hex: string, mode: KouThemeMode): string {
+  const preset = findSidebar(hex);
+  if (preset) return preset[mode];
+  const value = normalizeHex(hex);
+  if (mode === "light" || getRelativeLuminance(value) < 0.05) return value;
+  const color = hexToOklch(value);
+  return oklchToHex({ h: color.h, c: Math.min(color.c, 0.05), l: 0.26 });
 }
 
 export const KOU_SIDEBAR_SWATCHES: readonly KouColorSwatch[] = [

@@ -28,6 +28,16 @@ export interface KouAccentPreset {
   dark: string;
 }
 
+/** One sidebar background. It also fills the frame around the content. */
+export interface KouSidebarPreset {
+  id: string;
+  name: string;
+  /** Name in dark mode, for the pale colours that turn dark there */
+  nameDark?: string;
+  light: string;
+  dark: string;
+}
+
 export interface KouColorSwatch {
   name: string;
   hex: string;

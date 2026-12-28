@@ -5,9 +5,11 @@ import {
   accentForMode,
   createThemeTokens,
   findAccent,
+  findSidebar,
   getOfficialTheme,
   getThemeMode,
   serializeThemeCss,
+  sidebarForMode,
   type KouDerivedTokens,
   type KouOfficialThemeId,
   type KouThemeMode,
@@ -29,7 +31,11 @@ export interface KouTheme {
   accent: ComputedRef<string>;
   /** Changes the accent in both modes. Pass the light-mode colour. */
   setAccent: (hex: string) => void;
-  /** Switches between the light and dark official theme, keeping accent, layout and radius choices */
+  /** The chosen sidebar background as it looks in light mode; seeds.sidebar is the one in use */
+  sidebar: ComputedRef<string>;
+  /** Changes the sidebar and frame background in both modes. Pass the light-mode colour. */
+  setSidebar: (hex: string) => void;
+  /** Switches between light and dark, keeping accent, sidebar, layout and radius choices */
   setMode: (mode: KouThemeMode) => void;
   updateSeeds: (partial: Partial<KouThemeSeeds>) => void;
   exportCss: (selector?: string) => string;
@@ -88,9 +94,10 @@ function savedSeeds(key: string): Partial<KouThemeSeeds> | null {
 export function createKouTheme(options: Required<Omit<KouThemeProviderProps, "defaultSeeds">> & Pick<KouThemeProviderProps, "defaultSeeds">): KouTheme {
   const { defaultTheme, defaultSeeds, storageKey } = options;
   const accentKey = storageKey === "" ? "" : `${storageKey}_accent`;
+  const sidebarKey = storageKey === "" ? "" : `${storageKey}_sidebar`;
   const seeds = ref<Seeds>(completeSeeds(defaultTheme, savedSeeds(storageKey) ?? defaultSeeds));
 
-  // Dark mode lightens a custom accent, so the original has to be remembered too
+  // Each mode has its own version of these colours, so the originals have to be remembered too
   const saved = read(accentKey);
   const accent = ref(
     saved && accentForMode(saved, getThemeMode(seeds.value)) === seeds.value.accent
@@ -98,10 +105,18 @@ export function createKouTheme(options: Required<Omit<KouThemeProviderProps, "de
       : (findAccent(seeds.value.accent)?.light ?? seeds.value.accent)
   );
 
+  const savedSidebar = read(sidebarKey);
+  const sidebar = ref(
+    savedSidebar && sidebarForMode(savedSidebar, getThemeMode(seeds.value)) === seeds.value.sidebar
+      ? savedSidebar
+      : (findSidebar(seeds.value.sidebar)?.light ?? seeds.value.sidebar)
+  );
+
   watch(
-    [seeds, accent],
+    [seeds, accent, sidebar],
     () => {
       write(accentKey, accent.value);
+      write(sidebarKey, sidebar.value);
       write(storageKey, JSON.stringify(seeds.value));
     },
     { immediate: true }
@@ -117,20 +132,27 @@ export function createKouTheme(options: Required<Omit<KouThemeProviderProps, "de
     tokens: computed(() => createThemeTokens(seeds.value)),
     officialThemes: KOU_OFFICIAL_THEMES,
     accent: computed(() => accent.value),
+    sidebar: computed(() => sidebar.value),
     setPreset(id) {
       const next = getOfficialTheme(id).seeds;
       accent.value = findAccent(next.accent)?.light ?? next.accent;
+      sidebar.value = findSidebar(next.sidebar)?.light ?? next.sidebar;
       seeds.value = { ...next };
     },
     setAccent(hex) {
       accent.value = hex;
       seeds.value = { ...seeds.value, accent: accentForMode(hex, mode.value) };
     },
+    setSidebar(hex) {
+      sidebar.value = hex;
+      seeds.value = { ...seeds.value, sidebar: sidebarForMode(hex, mode.value) };
+    },
     setMode(next) {
       const { shellMode, indicatorMode, radius } = seeds.value;
       seeds.value = {
         ...getOfficialTheme(next === "dark" ? "kou-dark" : "kou-light").seeds,
         accent: accentForMode(accent.value, next),
+        sidebar: sidebarForMode(sidebar.value, next),
         shellMode,
         indicatorMode,
         radius
@@ -138,6 +160,7 @@ export function createKouTheme(options: Required<Omit<KouThemeProviderProps, "de
     },
     updateSeeds(partial) {
       if (partial.accent) accent.value = findAccent(partial.accent)?.light ?? partial.accent;
+      if (partial.sidebar) sidebar.value = findSidebar(partial.sidebar)?.light ?? partial.sidebar;
       seeds.value = { ...seeds.value, ...partial };
     },
     exportCss: (selector = `[data-kou-theme="${activePresetId.value}"]`) => serializeThemeCss(selector, seeds.value)
