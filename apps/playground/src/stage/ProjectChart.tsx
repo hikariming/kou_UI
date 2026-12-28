@@ -26,6 +26,9 @@ const MONTHS = Array.from({ length: HORIZON_DAYS }, (_, day) => ({ day, date: da
 /** Rough width of a 12px label: Chinese characters are square, the rest about half as wide */
 const textWidth = (text: string) => [...text].reduce((sum, char) => sum + (char > "\u2E7F" ? 12 : char === " " ? 3.5 : 7), 0);
 
+/** Room the longest team name needs, whatever the language */
+const TEAM_WIDTH = Math.max(...TEAMS.map((team) => textWidth(team.name))) + 10;
+
 export interface ProjectChartProps {
   plan: Plan;
   /** Show moved tasks as a problem, with their old place outlined */
@@ -52,7 +55,7 @@ export function ProjectChart({ plan, alarmed, focusId, onFocus, onMove, onGrab }
   }, []);
 
   const narrow = box < 520;
-  const LABEL = narrow ? 34 : 48;
+  const LABEL = narrow ? Math.min(72, Math.max(34, TEAM_WIDTH)) : Math.min(104, Math.max(48, TEAM_WIDTH));
   const ROW = narrow ? 21 : 27;
   const scale = Math.max(0, box - LABEL) / HORIZON_DAYS;
   const x = (day: number) => LABEL + day * scale;
@@ -103,7 +106,7 @@ export function ProjectChart({ plan, alarmed, focusId, onFocus, onMove, onGrab }
             className="absolute inset-x-0 font-medium"
             style={{ top: tops[idx] - BAND_GAP / 2, paddingTop: BAND_GAP / 2, height: team.lines * ROW + BAND_GAP, lineHeight: `${ROW}px`, color: "var(--ink-2)", borderTop: "1px solid var(--rule)" }}
           >
-            {team.name}
+            <span className="block truncate pr-2" style={{ width: LABEL }}>{team.name}</span>
           </div>
         ))}
         {MONTHS.map((month) => (
@@ -210,7 +213,7 @@ export function ProjectChart({ plan, alarmed, focusId, onFocus, onMove, onGrab }
       <div className="hidden md:block pt-3" style={{ borderTop: "1px solid var(--rule)" }} role="img" aria-label="各团队每周的忙碌程度">
         {TEAMS.map((team, idx) => (
           <div key={team.name} className="flex items-center" style={{ height: LOAD_ROW }}>
-            <span className="shrink-0" style={{ width: LABEL, color: "var(--ink-3)" }}>{team.name}</span>
+            <span className="shrink-0 truncate pr-2" style={{ width: LABEL, color: "var(--ink-3)" }}>{team.name}</span>
             {load[idx].map((level, week) => (
               <span key={week} style={{ width: 7 * scale, height: LOAD_ROW - 3, paddingRight: 2 }}>
                 <span className="block h-full" style={{ borderRadius: "var(--heat-radius)", backgroundColor: level === 0 ? "var(--vp-well)" : `var(--h${level})`, transition: `background-color 0.4s ease ${week * 12}ms` }} />

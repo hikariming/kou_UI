@@ -1,5 +1,4 @@
 import {
-  Activity,
   Blocks,
   BookOpen,
   Boxes,
@@ -10,11 +9,14 @@ import {
   Palette,
   PanelsTopLeft,
   Shapes,
+  Stamp,
   Table2,
   TextCursorInput
 } from "lucide-react";
 import type { ReactNode } from "react";
 import type { KouNavItem } from "@kou-ui/react";
+import { KouIconFactory } from "@kou-ui/react/icons";
+import { KOU_ICON_SETS } from "@kou-ui/tokens/icons";
 import type { ComponentCategory } from "./data/component-doc-types.js";
 import { ALL_COMPONENT_DOCS, CATEGORIES } from "./data/component-docs.js";
 
@@ -62,6 +64,13 @@ export const SITE_NAV: readonly KouNavItem[] = [
     icon: <Table2 size={ICON} />,
     badge: ALL_COMPONENT_DOCS.length
   },
+  {
+    id: "icons",
+    group: "组件",
+    label: "图标",
+    icon: <Stamp size={ICON} />,
+    badge: KOU_ICON_SETS.reduce((sum, set) => sum + set.icons.length, 0)
+  },
   ...CATEGORIES.map((category) => {
     const docs = ALL_COMPONENT_DOCS.filter((doc) => doc.category === category);
     return {
@@ -74,7 +83,7 @@ export const SITE_NAV: readonly KouNavItem[] = [
     };
   }),
   { id: "demo-admin", group: "示例", label: "通用后台", icon: <PanelsTopLeft size={ICON} />, href: "admin/" },
-  { id: "demo-dispatch", group: "示例", label: "产线调度台", icon: <Activity size={ICON} />, href: "dispatch/" },
+  { id: "demo-dispatch", group: "示例", label: "产线调度台", icon: <KouIconFactory size={ICON} />, href: "dispatch/" },
   { id: "demo-gallery", group: "示例", label: "组件展示", icon: <Boxes size={ICON} />, href: "gallery/" }
 ];
 

@@ -44,6 +44,20 @@ The animation above is not a mockup. It is a real interface built with kou_UI, a
 
 Each one has a running example with React and Vue code, and supports light mode, dark mode and touch screens. [Browse them all](https://hikariming.github.io/kou_UI/?lang=en#components/overview).
 
+## 50 industry icons
+
+<a href="https://hikariming.github.io/kou_UI/?lang=en#icons"><picture><source media="(prefers-color-scheme: dark)" srcset="./.github/readme/icons-dark.png"><img src="./.github/readme/icons-light.png" alt="Icons for industry, project management and finance" width="100%"></picture></a>
+
+Machine tools, Gantt charts, reconciliation: the icons that industrial, project and finance apps need and general icon sets rarely have. Cut corners and a single solid mark, like a seal on paper. [Search and copy](https://hikariming.github.io/kou_UI/?lang=en#icons).
+
+```tsx
+import { KouIconRobotArm } from "@kou-ui/react/icons";   // Vue: @kou-ui/vue/icons
+
+<KouIconRobotArm size={24} seal />   // seal: accent color for the solid mark
+```
+
+Icons need a version after 0.0.4.
+
 ## Change a few colors and it is your product
 
 <a href="https://hikariming.github.io/kou_UI/?lang=en#theme-lab"><img src="./.github/readme/themes.png" alt="One page in six color schemes" width="100%"></a>

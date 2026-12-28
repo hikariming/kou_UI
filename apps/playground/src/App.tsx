@@ -14,6 +14,7 @@ import { ALL_COMPONENT_DOCS } from "./data/component-docs.js";
 import { ComponentsDocsPage } from "./pages/ComponentsDocsPage.js";
 import { DesignPhilosophyPage, type DesignChapter } from "./pages/DesignPhilosophyPage.js";
 import { DevGuidePage, type GuideChapter } from "./pages/DevGuidePage.js";
+import { IconsPage } from "./pages/IconsPage.js";
 import { LandingPage } from "./pages/LandingPage.js";
 import { ThemeLabPage } from "./pages/ThemeLabPage.js";
 import { currentPage, openPage, pageTitle, SITE_NAV } from "./site.js";
@@ -101,6 +102,8 @@ export function App() {
             <KouViewportHeader category={heading.parent} title={heading.title} meta={doc?.enName} />
             {section === "design" ? (
               <DesignPhilosophyPage chapter={chapter as DesignChapter} />
+            ) : section === "icons" ? (
+              <IconsPage />
             ) : section === "guide" ? (
               <DevGuidePage chapter={chapter as GuideChapter} />
             ) : section === "components" ? (

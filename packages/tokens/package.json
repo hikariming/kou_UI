@@ -25,6 +25,10 @@
       "types": "./dist/locales/*.d.ts",
       "import": "./dist/locales/*.js"
     },
+    "./icons": {
+      "types": "./dist/icons/index.d.ts",
+      "import": "./dist/icons/index.js"
+    },
     "./styles.css": "./styles/kou.css"
   },
   "files": [

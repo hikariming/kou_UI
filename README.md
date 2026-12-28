@@ -45,6 +45,20 @@ npm install @kou-ui/vue     # Vue 3.5 及以上
 
 每个组件都有可以运行的示例，以及 React、Vue 两种代码。适配亮色、暗色和触屏，[逐个查看](https://hikariming.github.io/kou_UI/#components/overview)。
 
+## 50 个行业图标
+
+<a href="https://hikariming.github.io/kou_UI/#icons"><picture><source media="(prefers-color-scheme: dark)" srcset="./.github/readme/icons-dark.png"><img src="./.github/readme/icons-light.png" alt="工业、项目管理和金融图标" width="100%"></picture></a>
+
+机床、甘特图、对账……工业、项目管理和金融里常用、通用图标库又少有的图标。线条切角，只有一处实心，像盖了一方印。[搜索和复制](https://hikariming.github.io/kou_UI/#icons)。
+
+```tsx
+import { KouIconRobotArm } from "@kou-ui/react/icons";   // Vue 用 @kou-ui/vue/icons
+
+<KouIconRobotArm size={24} seal />   // seal：实心用主色
+```
+
+图标功能在 0.0.4 之后的版本提供。
+
 ## 换几个颜色，就是你的产品
 
 <a href="https://hikariming.github.io/kou_UI/#theme-lab"><img src="./.github/readme/themes.png" alt="同一个页面的六种配色" width="100%"></a>

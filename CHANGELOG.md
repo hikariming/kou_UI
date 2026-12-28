@@ -2,6 +2,14 @@
 
 三个包 `@kou-ui/tokens`、`@kou-ui/react` 和 `@kou-ui/vue` 使用同一个版本号。1.0 之前接口还可能调整。
 
+## 未发布
+
+### 新增
+
+- 50 个工业、项目管理和金融图标，从 `@kou-ui/react/icons` 或 `@kou-ui/vue/icons` 导入，只会打包你用到的图标。`seal` 属性让实心部分使用主色。
+- `@kou-ui/tokens/icons` 提供图标数据、分组 `KOU_ICON_SETS` 和生成 SVG 文字的 `kouIconSvg()`，不用 React 和 Vue 也能用。
+- `createKouIcon()` 可以把你自己画的图标做成同样的组件。
+
 ## [0.0.4] - 2026-12-28
 
 组件自带的文字支持 20 种语言，默认仍是简体中文。React 版和 Vue 版改动相同。

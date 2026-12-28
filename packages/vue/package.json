@@ -22,6 +22,10 @@
       "types": "./dist/locales.d.ts",
       "import": "./dist/locales.js"
     },
+    "./icons": {
+      "types": "./dist/icons.d.ts",
+      "import": "./dist/icons.js"
+    },
     "./styles.css": "./dist/styles.css"
   },
   "sideEffects": ["**/*.css"],
