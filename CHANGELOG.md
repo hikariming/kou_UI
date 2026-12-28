@@ -2,7 +2,9 @@
 
 三个包 `@kou-ui/tokens`、`@kou-ui/react` 和 `@kou-ui/vue` 使用同一个版本号。1.0 之前接口还可能调整。
 
-## 未发布
+## [0.0.5] - 2026-12-28
+
+这一版加入了行业图标。React 版和 Vue 版改动相同，没有不兼容的改动。
 
 ### 新增
 
@@ -72,6 +74,7 @@
 - 亮色和暗色两种模式，默认主色为橙色。
 - 选好侧边栏、内容区和主色三个颜色，其余颜色自动算出。
 
+[0.0.5]: https://github.com/hikariming/kou_UI/compare/v0.0.4...v0.0.5
 [0.0.4]: https://github.com/hikariming/kou_UI/compare/v0.0.3...v0.0.4
 [0.0.3]: https://github.com/hikariming/kou_UI/compare/v0.0.2...v0.0.3
 [0.0.2]: https://github.com/hikariming/kou_UI/compare/v0.0.1...v0.0.2

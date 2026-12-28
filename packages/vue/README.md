@@ -70,6 +70,18 @@ import { en } from "@kou-ui/vue/locales";
 
 文档和示例：https://hikariming.github.io/kou_UI/
 
+50 icons for industry, project management and finance ([browse them](https://hikariming.github.io/kou_UI/?lang=en#icons)). `seal` colours the solid mark with the accent:
+
+```vue
+<script setup lang="ts">
+import { KouIconRobotArm } from "@kou-ui/vue/icons";
+</script>
+
+<template>
+  <KouIconRobotArm :size="24" seal />
+</template>
+```
+
 ## License
 
 [MIT](https://github.com/hikariming/kou_UI/blob/main/LICENSE) © hikariming

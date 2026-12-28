@@ -56,8 +56,6 @@ import { KouIconRobotArm } from "@kou-ui/react/icons";   // Vue: @kou-ui/vue/ico
 <KouIconRobotArm size={24} seal />   // seal: accent color for the solid mark
 ```
 
-Icons need a version after 0.0.4.
-
 ## Change a few colors and it is your product
 
 <a href="https://hikariming.github.io/kou_UI/?lang=en#theme-lab"><img src="./.github/readme/themes.png" alt="One page in six color schemes" width="100%"></a>
@@ -225,7 +223,7 @@ pnpm dev         # http://127.0.0.1:4180
 pnpm test
 ```
 
-The current version is 0.0.4 and the API may still change. To contribute, start with the [contribution guide](./CONTRIBUTING.md) (Chinese).
+The current version is 0.0.5 and the API may still change. To contribute, start with the [contribution guide](./CONTRIBUTING.md) (Chinese).
 
 ## License
 

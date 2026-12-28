@@ -64,6 +64,14 @@ import { en } from "@kou-ui/react/locales";
 
 文档和示例：https://hikariming.github.io/kou_UI/
 
+50 icons for industry, project management and finance ([browse them](https://hikariming.github.io/kou_UI/?lang=en#icons)). `seal` colours the solid mark with the accent:
+
+```tsx
+import { KouIconRobotArm } from "@kou-ui/react/icons";
+
+<KouIconRobotArm size={24} seal />
+```
+
 ## License
 
 [MIT](https://github.com/hikariming/kou_UI/blob/main/LICENSE) © hikariming

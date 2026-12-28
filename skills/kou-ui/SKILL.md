@@ -19,7 +19,7 @@ Use `<KouAppShell>`. It gives you all of this:
 - **Sidebar order**: brand, search (⌘K), grouped navigation, then account and theme controls at the bottom. Children hang off a thin vertical line; only the current group stays open.
 - **Sheet header**: `<KouViewportHeader>` with a 12px breadcrumb at the left and the page's buttons at the right. No second title bar and no global top navigation.
 - **Small screens**: the sidebar becomes a dark drawer with search at the top. Put essential controls in `mobileActions`.
-- **Icons**: for machines, project work and finance use `@kou-ui/react/icons` or `@kou-ui/vue/icons` (after 0.0.4), e.g. `<KouIconRobotArm size={14} />`; `KOU_ICON_SETS` in `@kou-ui/tokens/icons` lists all ids. Add `seal` only where the icon stands alone, not in menus. Use Lucide for general icons. Do not mix in other sets.
+- **Icons**: for machines, project work and finance use `@kou-ui/react/icons` or `@kou-ui/vue/icons` (0.0.5 and later), e.g. `<KouIconRobotArm size={14} />`; `KOU_ICON_SETS` in `@kou-ui/tokens/icons` lists all ids. Add `seal` only where the icon stands alone, not in menus. Use Lucide for general icons. Do not mix in other sets.
 - **Touch**: library controls grow to about 44px by themselves on touch screens. Give your own icon buttons `kou-touch` (grows) or small text links `kou-hit` (looks the same, larger tap area). Fields use 16px text there, so iPhones do not zoom.
 - **Phone layout**: put the main action within thumb reach at the bottom, show figures two per row, and never rely on dragging alone.
 

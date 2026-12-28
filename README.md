@@ -57,8 +57,6 @@ import { KouIconRobotArm } from "@kou-ui/react/icons";   // Vue 用 @kou-ui/vue/
 <KouIconRobotArm size={24} seal />   // seal：实心用主色
 ```
 
-图标功能在 0.0.4 之后的版本提供。
-
 ## 换几个颜色，就是你的产品
 
 <a href="https://hikariming.github.io/kou_UI/#theme-lab"><img src="./.github/readme/themes.png" alt="同一个页面的六种配色" width="100%"></a>
@@ -226,7 +224,7 @@ pnpm dev         # http://127.0.0.1:4180
 pnpm test
 ```
 
-现在是 0.0.4，接口还可能调整。想参与的话，先看[贡献指南](./CONTRIBUTING.md)。
+现在是 0.0.5，接口还可能调整。想参与的话，先看[贡献指南](./CONTRIBUTING.md)。
 
 ## License
 
