@@ -68,7 +68,18 @@ export const nl: KouLocale = {
     large: "Groot",
     pasteCss: "Plak dit in je project en het werkt:",
     copyCss: "CSS-variabelen kopiëren",
-    ownColor: "Eigen kleur"
+    ownColor: "Eigen kleur",
+    chat: "Gesprek",
+    chatPlaceholder: "Typ een bericht",
+    send: "Versturen",
+    stop: "Stoppen",
+    addFiles: "Bestanden toevoegen",
+    removeFile: "{name} verwijderen",
+    thinking: "Aan het nadenken",
+    chatSteps: "Uitgevoerde stappen ({count})",
+    sources: "Bronnen",
+    runAction: "Uitvoeren",
+    skipAction: "Niet uitvoeren"
   },
   names: {
     "亮色": "Licht",

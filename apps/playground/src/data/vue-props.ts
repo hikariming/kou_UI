@@ -31,6 +31,12 @@ const CHANGES: Readonly<Record<string, Readonly<Record<string, Change>>>> = {
     onCheckedChange: { prop: "#cell-列名", description: "自定义一列的内容，参数是 { row }", type: "插槽" }
   },
   forensics: { onCopyPrompt: event("copy-prompt", "(item)") },
+  chat: {
+    "KouComposer.onSend": { prop: "KouComposer @send", type: "(draft: { text: string; files: readonly File[] })" },
+    "KouComposer.onStop": { prop: "KouComposer @stop", description: "监听后，回答时显示停止按钮", type: "()" },
+    "KouChatMessage.onSource": { prop: "KouChatMessage @source", type: "(index: number)" },
+    "KouChatAction.result": { type: "string" }
+  },
   menu: { onSelect: event("select", "(id: string)") },
   choice: {
     "KouSlider.value": { prop: "KouSlider v-model" },

@@ -941,6 +941,190 @@
 }
 
 /* ==========================================================================
+   Chat
+   ========================================================================== */
+.kou-composer {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 8px;
+  color: var(--ink-1);
+  background-color: var(--vp-bg);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--panel-radius);
+  transition: border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.kou-composer:has(textarea:focus),
+.kou-composer[data-over] {
+  border-color: var(--accent-ink);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.kou-composer textarea {
+  flex: 1 0 100%;
+  min-width: 0;
+  max-height: 200px;
+  padding: 4px 6px;
+  font-size: 13px;
+  line-height: 24px;
+  resize: none;
+  background: transparent;
+  border: 0;
+  outline: none;
+}
+
+.kou-composer textarea::placeholder {
+  color: var(--ink-3);
+}
+
+.kou-composer-files {
+  display: flex;
+  flex: 1 0 100%;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 2px 6px 6px;
+  list-style: none;
+}
+
+.kou-composer-tools {
+  display: flex;
+  flex: 1 0 100%;
+  align-items: center;
+  gap: 8px;
+}
+
+.kou-composer-button {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+}
+
+.kou-composer-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.kou-composer-send {
+  margin-left: auto;
+}
+
+/* Attach, text and send on one line */
+.kou-composer[data-compact] {
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.kou-composer[data-compact] .kou-composer-tools {
+  display: contents;
+}
+
+.kou-composer[data-compact] textarea {
+  flex: 1 1 0;
+  order: 1;
+}
+
+.kou-composer[data-compact] .kou-composer-send {
+  order: 2;
+}
+
+.kou-chat {
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.kou-chat-message {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 48rem;
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.kou-chat-message[data-from="user"] {
+  gap: 8px;
+  width: fit-content;
+  max-width: 80%;
+  margin-left: auto;
+  padding: 8px 14px;
+  white-space: pre-line;
+  background-color: var(--accent-soft);
+  border-radius: var(--panel-radius);
+}
+
+.kou-chat-message :is(ul, ol) {
+  list-style: none;
+}
+
+.kou-chat-steps {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.kou-chat-steps summary {
+  width: fit-content;
+  cursor: pointer;
+}
+
+.kou-chat-steps ul {
+  padding: 4px 0 0 14px;
+}
+
+.kou-chat-sources {
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.kou-chat-sources button {
+  text-align: left;
+  cursor: pointer;
+}
+
+.kou-chat-sources button:is(:hover, [aria-pressed="true"]) {
+  color: var(--accent-ink);
+}
+
+.kou-chat-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.kou-chat-spinner {
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid var(--rule-strong);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: kou-spin 0.7s linear infinite;
+}
+
+.kou-suggestion {
+  padding: 4px 12px;
+  font-size: 12px;
+  color: var(--ink-2);
+  text-align: left;
+  cursor: pointer;
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+  transition: color 0.12s ease, border-color 0.12s ease;
+}
+
+.kou-suggestion:hover {
+  color: var(--ink-1);
+  border-color: var(--ink-3);
+}
+
+/* ==========================================================================
    Touch: fingers need about 44px. Mouse layouts stay compact.
    ========================================================================== */
 @media (pointer: coarse) {

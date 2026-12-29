@@ -68,7 +68,18 @@ export const ptBR: KouLocale = {
     large: "Grandes",
     pasteCss: "Cole no seu projeto:",
     copyCss: "Copiar variáveis CSS",
-    ownColor: "Escolher cor"
+    ownColor: "Escolher cor",
+    chat: "Conversa",
+    chatPlaceholder: "Digite uma mensagem",
+    send: "Enviar",
+    stop: "Parar",
+    addFiles: "Adicionar arquivos",
+    removeFile: "Remover {name}",
+    thinking: "Pensando",
+    chatSteps: "Etapas realizadas ({count})",
+    sources: "Fontes",
+    runAction: "Executar",
+    skipAction: "Não executar"
   },
   names: {
     "亮色": "Claro",

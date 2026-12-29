@@ -161,6 +161,21 @@ export {
 
 export { KouSelect, type KouSelectOption, type KouSelectProps } from "./select.js";
 
+export { KouComposer, type KouComposerProps, type KouDraft } from "./composer.js";
+
+export {
+  KouChat,
+  KouChatAction,
+  KouChatMessage,
+  KouSuggestions,
+  type KouChatActionProps,
+  type KouChatFile,
+  type KouChatMessageProps,
+  type KouChatProps,
+  type KouChatSource,
+  type KouSuggestionsProps
+} from "./chat.js";
+
 export { KouCalendar, type KouCalendarProps } from "./calendar.js";
 
 export {

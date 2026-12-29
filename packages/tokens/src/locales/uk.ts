@@ -68,7 +68,18 @@ export const uk: KouLocale = {
     large: "Велике",
     pasteCss: "Вставте у свій проєкт:",
     copyCss: "Копіювати CSS-змінні",
-    ownColor: "Свій колір"
+    ownColor: "Свій колір",
+    chat: "Розмова",
+    chatPlaceholder: "Введіть повідомлення",
+    send: "Надіслати",
+    stop: "Зупинити",
+    addFiles: "Додати файли",
+    removeFile: "Прибрати {name}",
+    thinking: "Думаю",
+    chatSteps: "Виконані кроки ({count})",
+    sources: "Джерела",
+    runAction: "Виконати",
+    skipAction: "Не виконувати"
   },
   names: {
     "亮色": "Світла",

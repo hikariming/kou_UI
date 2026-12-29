@@ -65,6 +65,7 @@ Add `kou-on-canvas` to the content wrapper. Without it, menu items placed on the
 6. **Mark only exceptions**: use `<KouChip>` for status and `<KouProgressRing>` for progress. Add `alertDot` only when something is wrong. Red means a problem, nothing else. No coloured pills.
 7. **One colour in charts**: charts default to shades of `--accent`. Use `palette="series"` only for unrelated groups, five at most. Never use two y-axes.
 8. **Use the library controls**: `<KouSelect>`, `<KouDatePicker>` and `<KouDateRangePicker>` instead of native ones. Pass `loading` to `<KouButton>` and `<KouDataTable>` while waiting.
+   For an assistant, build the page from `<KouChat>`, `<KouChatMessage>` and `<KouComposer>` (after 0.0.5). Show where an answer comes from with `sources`, and put every change the assistant wants to make in a `<KouChatAction>` for a person to confirm.
 9. **Shadows only for floating layers**: use `--vp-raised` with `--shadow-pop`. No gradients, glows or glass effects.
 10. **Motion explains a change**: about 0.2s, for rows that move or values that update. No decorative animation.
 

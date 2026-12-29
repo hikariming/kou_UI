@@ -68,7 +68,18 @@ export const th: KouLocale = {
     large: "ใหญ่",
     pasteCss: "วางในโปรเจกต์ของคุณเพื่อใช้งาน:",
     copyCss: "คัดลอกตัวแปร CSS",
-    ownColor: "เลือกสีเอง"
+    ownColor: "เลือกสีเอง",
+    chat: "การสนทนา",
+    chatPlaceholder: "พิมพ์ข้อความ",
+    send: "ส่ง",
+    stop: "หยุด",
+    addFiles: "เพิ่มไฟล์",
+    removeFile: "นำ {name} ออก",
+    thinking: "กำลังคิด",
+    chatSteps: "ขั้นตอนที่ทำ ({count})",
+    sources: "แหล่งอ้างอิง",
+    runAction: "ดำเนินการ",
+    skipAction: "ไม่ดำเนินการ"
   },
   names: {
     "亮色": "สว่าง",

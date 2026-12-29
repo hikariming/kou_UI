@@ -68,7 +68,18 @@ export const it: KouLocale = {
     large: "Grandi",
     pasteCss: "Incolla questo nel tuo progetto:",
     copyCss: "Copia variabili CSS",
-    ownColor: "Colore libero"
+    ownColor: "Colore libero",
+    chat: "Conversazione",
+    chatPlaceholder: "Scrivi un messaggio",
+    send: "Invia",
+    stop: "Interrompi",
+    addFiles: "Aggiungi file",
+    removeFile: "Rimuovi {name}",
+    thinking: "Sto pensando",
+    chatSteps: "Passaggi eseguiti ({count})",
+    sources: "Fonti",
+    runAction: "Esegui",
+    skipAction: "Non eseguire"
   },
   names: {
     "亮色": "Chiaro",

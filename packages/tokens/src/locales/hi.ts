@@ -68,7 +68,18 @@ export const hi: KouLocale = {
     large: "बड़ा",
     pasteCss: "अपने प्रोजेक्ट में पेस्ट करके इस्तेमाल करें:",
     copyCss: "CSS वेरिएबल कॉपी करें",
-    ownColor: "खुद रंग चुनें"
+    ownColor: "खुद रंग चुनें",
+    chat: "बातचीत",
+    chatPlaceholder: "संदेश लिखें",
+    send: "भेजें",
+    stop: "रोकें",
+    addFiles: "फ़ाइलें जोड़ें",
+    removeFile: "{name} हटाएँ",
+    thinking: "सोच रहा है",
+    chatSteps: "किए गए चरण ({count})",
+    sources: "स्रोत",
+    runAction: "आगे बढ़ें",
+    skipAction: "न चलाएँ"
   },
   names: {
     "亮色": "लाइट",
