@@ -109,7 +109,10 @@ export const vi: KouLocale = {
     next: "Tiếp",
     imageFailed: "Không tải được ảnh",
     onThisPage: "Trên trang này",
-    toLatest: "Đến mới nhất"
+    toLatest: "Đến mới nhất",
+    addTag: "Nhập rồi nhấn Enter",
+    verificationCode: "Mã xác minh",
+    resize: "Đổi kích thước"
   },
   names: {
     "亮色": "Sáng",

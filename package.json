@@ -1,6 +1,6 @@
 {
   "name": "kou-ui-monorepo",
-  "version": "0.0.6",
+  "version": "0.0.7",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -8,7 +8,7 @@
   "scripts": {
     "build": "pnpm --filter @kou-ui/tokens build && pnpm --filter @kou-ui/react --filter @kou-ui/vue build && pnpm --filter @kou-ui/playground build",
     "typecheck": "pnpm -r typecheck",
-    "test": "pnpm --filter @kou-ui/tokens build && node --test packages/tokens/test/theme-engine.test.ts packages/tokens/test/locales.test.ts packages/tokens/test/icons.test.ts packages/tokens/test/tree.test.ts packages/tokens/test/markdown.test.ts apps/playground/test/i18n.test.ts apps/playground/test/dispatch.test.ts apps/playground/test/project.test.ts",
+    "test": "pnpm --filter @kou-ui/tokens build && node --test packages/tokens/test/theme-engine.test.ts packages/tokens/test/locales.test.ts packages/tokens/test/icons.test.ts packages/tokens/test/tree.test.ts packages/tokens/test/markdown.test.ts packages/tokens/test/entry.test.ts apps/playground/test/i18n.test.ts apps/playground/test/dispatch.test.ts apps/playground/test/project.test.ts",
     "i18n:missing": "node apps/playground/i18n/missing.ts",
     "dev": "pnpm --filter @kou-ui/playground dev",
     "preview": "pnpm --filter @kou-ui/playground preview"

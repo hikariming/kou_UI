@@ -59,6 +59,12 @@ const CHANGES: Readonly<Record<string, Readonly<Record<string, Change>>>> = {
   },
   empty: { "KouEmpty.text": { type: "string" }, "KouEmpty.children": { prop: "KouEmpty 默认插槽", type: "插槽" } },
   tooltip: { "KouPopconfirm.text": { type: "string" }, "KouPopconfirm.onConfirm": { prop: "KouPopconfirm @confirm", description: "确认后触发，返回 Promise 时显示加载" } },
+  "tag-input": { value: model("readonly string[]"), onChange: null },
+  mention: { value: model("string"), onChange: null },
+  "code-input": { value: model("string"), onChange: null, onComplete: event("complete", "(code: string)", "填满时触发") },
+  split: { "first / second": { prop: "#first / #second", type: "插槽" }, size: { prop: "v-model:size" }, onSizeChange: null },
+  carousel: { children: { prop: "默认插槽", type: "插槽" } },
+  comment: { note: { type: "string" }, children: { prop: "默认插槽", type: "插槽" }, actions: { prop: "#actions", type: "插槽" }, replies: { prop: "#replies", type: "插槽" } },
   markdown: {
     blocks: { prop: "#语言名", type: "插槽 { text, complete }" },
     onSource: event("source", "(index: number)", "监听后 [1] 可以点击，序号从 0 开始")

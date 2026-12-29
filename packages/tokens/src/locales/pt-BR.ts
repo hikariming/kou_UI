@@ -109,7 +109,10 @@ export const ptBR: KouLocale = {
     next: "Próxima",
     imageFailed: "Não foi possível carregar a imagem",
     onThisPage: "Nesta página",
-    toLatest: "Ir para o mais recente"
+    toLatest: "Ir para o mais recente",
+    addTag: "Digite e pressione Enter",
+    verificationCode: "Código de verificação",
+    resize: "Redimensionar"
   },
   names: {
     "亮色": "Claro",

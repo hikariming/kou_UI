@@ -109,7 +109,10 @@ export const tr: KouLocale = {
     next: "Sonraki",
     imageFailed: "Resim yüklenemedi",
     onThisPage: "Bu sayfada",
-    toLatest: "En yeniye git"
+    toLatest: "En yeniye git",
+    addTag: "Yazıp Enter'a basın",
+    verificationCode: "Doğrulama kodu",
+    resize: "Boyutlandır"
   },
   names: {
     "亮色": "Açık",

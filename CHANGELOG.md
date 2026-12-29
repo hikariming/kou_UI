@@ -2,6 +2,20 @@
 
 三个包 `@kou-ui/tokens`、`@kou-ui/react` 和 `@kou-ui/vue` 使用同一个版本号。1.0 之前接口还可能调整。
 
+## [0.0.7] - 2026-12-28
+
+这一版加入了 6 个组件，现在共 49 类。React 版和 Vue 版改动相同，没有不兼容的改动。
+
+### 新增
+
+- 6 个组件，React 版和 Vue 版相同：
+  - `KouTagInput` 标签输入，粘贴一列内容会自动拆开，格式不对的留在框里标红。
+  - `KouMention` 提及，输入 @ 选择同事；`findMentions()` 从文字里找出提到了谁。
+  - `KouCodeInput` 验证码输入，支持粘贴和手机短信自动填入。
+  - `KouSplit` 可拖动分栏，也可以用方向键调整，双击恢复。
+  - `KouCarousel` 轮播，不会自动播放。
+  - `KouComment` 评论和回复。
+
 ## [0.0.6] - 2026-12-28
 
 这一版加入了助手对话组件、Markdown 显示和 16 个常用组件。React 版和 Vue 版改动相同，没有不兼容的改动。
@@ -99,6 +113,7 @@
 - 亮色和暗色两种模式，默认主色为橙色。
 - 选好侧边栏、内容区和主色三个颜色，其余颜色自动算出。
 
+[0.0.7]: https://github.com/hikariming/kou_UI/compare/v0.0.6...v0.0.7
 [0.0.6]: https://github.com/hikariming/kou_UI/compare/v0.0.5...v0.0.6
 [0.0.5]: https://github.com/hikariming/kou_UI/compare/v0.0.4...v0.0.5
 [0.0.4]: https://github.com/hikariming/kou_UI/compare/v0.0.3...v0.0.4

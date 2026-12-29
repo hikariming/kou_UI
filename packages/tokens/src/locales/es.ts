@@ -109,7 +109,10 @@ export const es: KouLocale = {
     next: "Siguiente",
     imageFailed: "No se pudo cargar la imagen",
     onThisPage: "En esta página",
-    toLatest: "Ir a lo último"
+    toLatest: "Ir a lo último",
+    addTag: "Escribe y pulsa Intro",
+    verificationCode: "Código de verificación",
+    resize: "Cambiar tamaño"
   },
   names: {
     "亮色": "Claro",

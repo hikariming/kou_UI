@@ -109,7 +109,10 @@ export const ru: KouLocale = {
     next: "Вперёд",
     imageFailed: "Не удалось загрузить изображение",
     onThisPage: "На этой странице",
-    toLatest: "К последним"
+    toLatest: "К последним",
+    addTag: "Введите и нажмите Enter",
+    verificationCode: "Код подтверждения",
+    resize: "Изменить размер"
   },
   names: {
     "亮色": "Светлая",

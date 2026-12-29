@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { computed, nextTick, ref, useId, useTemplateRef, watch } from "vue";
+import { computed, ref, useId, useTemplateRef } from "vue";
 import { controlAttrs } from "./content.js";
 import KouPopup from "./KouPopup.vue";
+import OptionList from "./OptionList.vue";
 import type { KouSelectOption } from "./types.js";
 
 defineOptions({ inheritAttrs: false });
@@ -19,7 +20,6 @@ const model = defineModel<string>({ required: true });
 const open = ref(false);
 const active = ref(-1);
 const box = useTemplateRef("box");
-const list = useTemplateRef("list");
 const listId = useId();
 const found = computed(() => {
   const text = model.value.trim().toLowerCase();
@@ -52,10 +52,6 @@ function onKeydown(e: KeyboardEvent) {
   e.preventDefault();
   e.stopPropagation();
 }
-watch(active, async () => {
-  await nextTick();
-  list.value?.children[active.value]?.scrollIntoView({ block: "nearest" });
-});
 </script>
 
 <template>
@@ -77,23 +73,7 @@ watch(active, async () => {
       @blur="open = false"
     />
     <KouPopup v-if="shown" :anchor="box" match-width @close="open = false">
-      <ul :id="listId" ref="list" role="listbox" class="list-none m-0 p-1 max-h-[280px] overflow-y-auto" @pointerdown.prevent>
-        <li
-          v-for="(option, idx) in found"
-          :id="`${listId}-${idx}`"
-          :key="option.value"
-          role="option"
-          :aria-selected="idx === active"
-          :aria-disabled="option.disabled || undefined"
-          :data-active="idx === active || undefined"
-          class="kou-option font-normal!"
-          @pointermove="active = idx"
-          @click="pick(option)"
-        >
-          <span class="flex-1 truncate">{{ option.label }}</span>
-          <span v-if="option.hint" class="text-xs kou-tabular" style="color: var(--ink-3)">{{ option.hint }}</span>
-        </li>
-      </ul>
+      <OptionList :id="listId" :options="found" :active="active" @active="active = $event" @pick="pick" />
     </KouPopup>
   </div>
 </template>

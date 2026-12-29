@@ -109,7 +109,10 @@ export const hi: KouLocale = {
     next: "अगला",
     imageFailed: "चित्र लोड नहीं हो सका",
     onThisPage: "इस पेज पर",
-    toLatest: "नवीनतम पर जाएँ"
+    toLatest: "नवीनतम पर जाएँ",
+    addTag: "लिखकर Enter दबाएँ",
+    verificationCode: "सत्यापन कोड",
+    resize: "आकार बदलें"
   },
   names: {
     "亮色": "लाइट",

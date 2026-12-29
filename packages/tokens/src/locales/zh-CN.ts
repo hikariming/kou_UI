@@ -107,7 +107,10 @@ export const zhCN = {
     next: "下一张",
     imageFailed: "图片打不开",
     onThisPage: "本页内容",
-    toLatest: "回到最新"
+    toLatest: "回到最新",
+    addTag: "输入后按回车",
+    verificationCode: "验证码",
+    resize: "调整大小"
   },
   names: {}
 };

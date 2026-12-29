@@ -1,4 +1,5 @@
 import { useId, useRef, useState, type InputHTMLAttributes, type KeyboardEvent } from "react";
+import { OptionList } from "./option-list.js";
 import { KouPopup } from "./popup.js";
 import type { KouSelectOption } from "./select.js";
 
@@ -72,25 +73,7 @@ export function KouAutocomplete({ value, onChange, options, onPick, filter = tru
       />
       {shown ? (
         <KouPopup anchorRef={boxRef} onClose={() => setOpen(false)} matchWidth>
-          <ul id={listId} role="listbox" className="list-none m-0 p-1 max-h-[280px] overflow-y-auto" onPointerDown={(e) => e.preventDefault()}>
-            {found.map((option, idx) => (
-              <li
-                key={option.value}
-                id={`${listId}-${idx}`}
-                ref={idx === active ? (el) => el?.scrollIntoView({ block: "nearest" }) : undefined}
-                role="option"
-                aria-selected={idx === active}
-                aria-disabled={option.disabled || undefined}
-                data-active={idx === active || undefined}
-                onPointerMove={() => (idx === active ? undefined : setActive(idx))}
-                onClick={() => pick(option)}
-                className="kou-option font-normal!"
-              >
-                <span className="flex-1 truncate">{option.label}</span>
-                {option.hint ? <span className="text-xs kou-tabular" style={{ color: "var(--ink-3)" }}>{option.hint}</span> : null}
-              </li>
-            ))}
-          </ul>
+          <OptionList id={listId} options={found} active={active} onActive={setActive} onPick={pick} />
         </KouPopup>
       ) : null}
     </div>
