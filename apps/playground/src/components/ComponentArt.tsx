@@ -3,6 +3,7 @@ import { KouBrandMark } from "@kou-ui/react";
 import { ALERT, INK, ON_SEAL, PAPER, RULE, SEAL, SOFT, TRAY, WELL } from "./artColors.js";
 import { Bar, Box, Cursor, LIFT, Line, Num, Tick } from "./artParts.js";
 import { ENTRY_ART } from "./componentArtEntry.js";
+import { MORE_ART } from "./componentArtMore.js";
 
 /* One drawing per component on a 160 × 100 grid. The accent marks what the component is about. */
 
@@ -24,6 +25,7 @@ const HEAT = [
 
 const ART: Readonly<Record<string, ReactNode>> = {
   ...ENTRY_ART,
+  ...MORE_ART,
   button: (
     <>
       <Box x={20} y={25} w={54} h={20} fill={SEAL} stroke="none" />

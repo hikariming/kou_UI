@@ -109,7 +109,10 @@ export const id: KouLocale = {
     next: "Berikutnya",
     imageFailed: "Gambar tidak dapat dimuat",
     onThisPage: "Di halaman ini",
-    toLatest: "Ke yang terbaru"
+    toLatest: "Ke yang terbaru",
+    addTag: "Ketik lalu tekan Enter",
+    verificationCode: "Kode verifikasi",
+    resize: "Ubah ukuran"
   },
   names: {
     "亮色": "Terang",

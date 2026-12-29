@@ -109,7 +109,10 @@ export const zhTW: KouLocale = {
     next: "下一張",
     imageFailed: "圖片無法開啟",
     onThisPage: "本頁內容",
-    toLatest: "回到最新"
+    toLatest: "回到最新",
+    addTag: "輸入後按 Enter",
+    verificationCode: "驗證碼",
+    resize: "調整大小"
   },
   names: {
     "亮色": "淺色",

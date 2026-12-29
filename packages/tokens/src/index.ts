@@ -72,3 +72,7 @@ export {
 } from "./tree.js";
 
 export { watermarkImage } from "./watermark.js";
+
+export { findMentions, mentionAt, type KouMentionQuery } from "./mention.js";
+
+export { addTags, splitTags, type KouTagRules } from "./tags.js";

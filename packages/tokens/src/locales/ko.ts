@@ -109,7 +109,10 @@ export const ko: KouLocale = {
     next: "다음",
     imageFailed: "이미지를 불러올 수 없습니다",
     onThisPage: "이 페이지의 내용",
-    toLatest: "최신으로 이동"
+    toLatest: "최신으로 이동",
+    addTag: "입력 후 Enter",
+    verificationCode: "인증 코드",
+    resize: "크기 조절"
   },
   names: {
     "亮色": "라이트",

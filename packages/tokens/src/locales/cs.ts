@@ -109,7 +109,10 @@ export const cs: KouLocale = {
     next: "Další",
     imageFailed: "Obrázek se nepodařilo načíst",
     onThisPage: "Na této stránce",
-    toLatest: "Přejít na nejnovější"
+    toLatest: "Přejít na nejnovější",
+    addTag: "Napište a stiskněte Enter",
+    verificationCode: "Ověřovací kód",
+    resize: "Změnit velikost"
   },
   names: {
     "亮色": "Světlý",

@@ -200,6 +200,20 @@ export { KouAutocomplete, type KouAutocompleteProps } from "./autocomplete.js";
 
 export { KouAnchor, type KouAnchorItem, type KouAnchorProps } from "./anchor.js";
 
+export { KouTagInput, type KouTagInputProps } from "./tag-input.js";
+
+export { KouMention, type KouMentionProps } from "./mention.js";
+
+export { KouCodeInput, type KouCodeInputProps } from "./code-input.js";
+
+export { KouSplit, type KouSplitProps } from "./split.js";
+
+export { KouCarousel, type KouCarouselProps } from "./carousel.js";
+
+export { KouComment, type KouCommentProps } from "./comment.js";
+
+export { findMentions } from "@kou-ui/tokens";
+
 export { KouWatermark, type KouWatermarkProps } from "./watermark.js";
 
 export { KouNumberInput, type KouNumberInputProps } from "./number-input.js";

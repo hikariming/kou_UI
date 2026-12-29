@@ -109,7 +109,10 @@ export const uk: KouLocale = {
     next: "Далі",
     imageFailed: "Не вдалося завантажити зображення",
     onThisPage: "На цій сторінці",
-    toLatest: "До останніх"
+    toLatest: "До останніх",
+    addTag: "Введіть і натисніть Enter",
+    verificationCode: "Код підтвердження",
+    resize: "Змінити розмір"
   },
   names: {
     "亮色": "Світла",

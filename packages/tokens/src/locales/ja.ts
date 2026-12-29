@@ -109,7 +109,10 @@ export const ja: KouLocale = {
     next: "次へ",
     imageFailed: "画像を読み込めません",
     onThisPage: "このページの内容",
-    toLatest: "最新へ移動"
+    toLatest: "最新へ移動",
+    addTag: "入力して Enter",
+    verificationCode: "確認コード",
+    resize: "サイズを変更"
   },
   names: {
     "亮色": "ライト",

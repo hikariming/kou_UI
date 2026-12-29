@@ -109,7 +109,10 @@ export const nl: KouLocale = {
     next: "Volgende",
     imageFailed: "Afbeelding kan niet worden geladen",
     onThisPage: "Op deze pagina",
-    toLatest: "Naar het nieuwste"
+    toLatest: "Naar het nieuwste",
+    addTag: "Typ en druk op Enter",
+    verificationCode: "Verificatiecode",
+    resize: "Formaat wijzigen"
   },
   names: {
     "亮色": "Licht",
