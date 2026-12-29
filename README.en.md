@@ -38,9 +38,9 @@ The animation above is not a mockup. It is a real interface built with kou_UI, a
 </tr>
 </table>
 
-## 28 kinds of components, for React and for Vue
+## 38 kinds of components, for React and for Vue
 
-<a href="https://hikariming.github.io/kou_UI/?lang=en#components/overview"><picture><source media="(prefers-color-scheme: dark)" srcset="./.github/readme/components-dark.png"><img src="./.github/readme/components-light.png" alt="Illustrations of the 28 kinds of components" width="100%"></picture></a>
+<a href="https://hikariming.github.io/kou_UI/?lang=en#components/overview"><picture><source media="(prefers-color-scheme: dark)" srcset="./.github/readme/components-dark.png"><img src="./.github/readme/components-light.png" alt="Illustrations of the 38 kinds of components" width="100%"></picture></a>
 
 Each one has a running example with React and Vue code, and supports light mode, dark mode and touch screens. [Browse them all](https://hikariming.github.io/kou_UI/?lang=en#components/overview).
 

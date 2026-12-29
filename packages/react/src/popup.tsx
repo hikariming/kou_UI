@@ -52,6 +52,7 @@ export function KouPopup({ anchorRef, onClose, matchWidth = false, align = "left
     place();
     const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(place);
     observer?.observe(el);
+    observer?.observe(anchor);
     window.addEventListener("scroll", place, true);
     window.addEventListener("resize", place);
     return () => {

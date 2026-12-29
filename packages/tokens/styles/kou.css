@@ -1125,6 +1125,611 @@
 }
 
 /* ==========================================================================
+   Fields: number, time, several options
+   ========================================================================== */
+.kou-input[data-disabled] {
+  background-color: var(--vp-well);
+  color: var(--ink-3);
+  cursor: not-allowed;
+}
+
+.kou-number {
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+}
+
+.kou-number > input {
+  flex: 1;
+  min-width: 0;
+  padding: 0 4px 0 12px;
+  color: inherit;
+  background: transparent;
+  outline: none;
+}
+
+.kou-number-unit {
+  align-self: center;
+  padding-right: 10px;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.kou-number-step {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  color: var(--ink-2);
+  border-left: 1px solid var(--rule);
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.kou-number-step:hover:not(:disabled) {
+  color: var(--ink-1);
+  background-color: var(--vp-hover);
+}
+
+.kou-number-step:disabled {
+  color: var(--ink-3);
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Columns divided by thin lines; the picked row reads as one time */
+.kou-time {
+  display: flex;
+  margin: 0 -12px;
+}
+
+.kou-time-column {
+  flex: 1;
+  min-width: 68px;
+}
+
+.kou-time-column + .kou-time-column {
+  border-left: 1px solid var(--rule);
+}
+
+.kou-time-label {
+  padding-bottom: 6px;
+  font-size: 12px;
+  color: var(--ink-3);
+  text-align: center;
+}
+
+.kou-time-column ul {
+  position: relative;
+  height: 196px;
+  margin: 0;
+  padding: 0 6px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  list-style: none;
+  outline: none;
+}
+
+.kou-time-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  border-radius: var(--chip-radius);
+  cursor: pointer;
+}
+
+.kou-time-option:hover {
+  background-color: var(--vp-hover);
+}
+
+.kou-time-option[aria-selected="true"] {
+  font-weight: 600;
+  color: var(--accent-ink);
+  background-color: var(--accent-soft);
+}
+
+.kou-time-column ul:focus-visible .kou-time-option[aria-selected="true"],
+.kou-time-column ul:focus-visible:not(:has([aria-selected="true"])) .kou-time-option:first-child {
+  box-shadow: inset 0 0 0 1.5px var(--accent-ink);
+}
+
+.kou-multi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-height: 34px;
+  padding: 4px;
+  font-size: 13px;
+  cursor: text;
+}
+
+.kou-multi > input {
+  flex: 1 1 64px;
+  order: 1;
+  min-width: 64px;
+  height: 24px;
+  padding: 0 8px;
+  color: inherit;
+  background: transparent;
+  outline: none;
+}
+
+.kou-multi > input::placeholder,
+.kou-search::placeholder {
+  color: var(--ink-3);
+}
+
+.kou-tag {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  height: 24px;
+  padding-left: 8px;
+  font-size: 12px;
+  background-color: var(--vp-well);
+  border: 1px solid var(--rule);
+  border-radius: var(--chip-radius);
+}
+
+.kou-tag > button {
+  align-self: stretch;
+  padding: 0 7px;
+  font-size: 14px;
+  line-height: 1;
+  color: var(--ink-3);
+  cursor: pointer;
+}
+
+.kou-tag > button:hover:not(:disabled) {
+  color: var(--ink-1);
+}
+
+.kou-tag > button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* A drawn checkbox for rows that are options themselves */
+.kou-tick {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--ink-3);
+  border-radius: 4px;
+}
+
+.kou-tick:is([data-state="all"], [data-state="some"]) {
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+
+.kou-tick[data-state="all"]::before {
+  content: "";
+  width: 9px;
+  height: 5px;
+  margin-top: -3px;
+  border: solid var(--accent-fg);
+  border-width: 0 0 1.75px 1.75px;
+  transform: rotate(-45deg);
+}
+
+.kou-tick[data-state="some"]::before {
+  content: "";
+  width: 8px;
+  height: 1.75px;
+  background-color: var(--accent-fg);
+}
+
+[aria-disabled] .kou-tick {
+  opacity: 0.45;
+}
+
+.kou-no-match {
+  padding: 20px 12px;
+  font-size: 13px;
+  color: var(--ink-3);
+  text-align: center;
+}
+
+.kou-search {
+  display: block;
+  width: 100%;
+  height: 36px;
+  padding: 0 12px;
+  font-size: 13px;
+  color: var(--ink-1);
+  background: transparent;
+  border-bottom: 1px solid var(--rule);
+  outline: none;
+}
+
+.kou-search:focus {
+  border-bottom-color: var(--accent-ink);
+}
+
+/* ==========================================================================
+   Tree, transfer and list: thin lines carry the structure
+   ========================================================================== */
+.kou-tree {
+  font-size: 13px;
+}
+
+.kou-tree-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 32px;
+  padding-right: 10px;
+  border-radius: var(--ctrl-radius);
+  cursor: pointer;
+}
+
+.kou-tree-row:hover {
+  background-color: var(--vp-hover);
+}
+
+.kou-tree-row:focus-visible {
+  outline-offset: -2px !important;
+}
+
+.kou-tree-row[aria-selected="true"] {
+  font-weight: 600;
+  background-color: var(--vp-well);
+}
+
+.kou-tree-row[aria-selected="true"]::before {
+  content: "";
+  position: absolute;
+  inset: 7px auto 7px 0;
+  width: 2px;
+  border-radius: 2px;
+  background-color: var(--accent-ink);
+}
+
+.kou-tree-row[aria-disabled] {
+  color: var(--ink-3);
+  cursor: not-allowed;
+}
+
+.kou-tree-check {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  padding-right: 8px;
+}
+
+/* Runs through the middle of the arrow above it */
+.kou-tree-line {
+  flex-shrink: 0;
+  align-self: stretch;
+  width: 20px;
+  background: linear-gradient(var(--rule-strong), var(--rule-strong)) 13px 0 / 1px 100% no-repeat;
+}
+
+.kou-tree-toggle {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  align-self: stretch;
+  justify-content: center;
+  width: 26px;
+  color: var(--ink-3);
+}
+
+.kou-tree-toggle > svg {
+  transition: transform 0.16s ease;
+}
+
+.kou-tree-row[aria-expanded="true"] > .kou-tree-toggle > svg {
+  transform: rotate(90deg);
+}
+
+.kou-tree-hint {
+  padding-left: 12px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--ink-3);
+}
+
+.kou-tree-select {
+  width: 300px;
+  max-width: calc(100vw - 40px);
+  margin: -12px -12px 0;
+  box-sizing: content-box;
+}
+
+.kou-tree-select-list {
+  height: 240px;
+  padding: 6px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.kou-transfer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  font-size: 13px;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--panel-radius);
+}
+
+.kou-transfer-side {
+  display: flex;
+  flex-direction: column;
+  height: 300px;
+}
+
+.kou-transfer-side > header {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.kou-transfer-side > .kou-search {
+  flex-shrink: 0;
+}
+
+.kou-transfer-side > ul {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 4px;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.kou-transfer-item {
+  display: flex;
+  min-height: 32px;
+  padding: 0 8px;
+  border-radius: var(--chip-radius);
+}
+
+.kou-transfer-item:hover {
+  background-color: var(--vp-hover);
+}
+
+.kou-transfer-item:has(:disabled) {
+  color: var(--ink-3);
+  cursor: not-allowed;
+}
+
+.kou-transfer-moves {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 10px;
+  border: solid var(--rule);
+  border-width: 0 1px;
+}
+
+.kou-transfer-move {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+}
+
+.kou-transfer-move:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+@media (max-width: 639px) {
+  .kou-transfer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .kou-transfer-side {
+    height: 240px;
+  }
+
+  .kou-transfer-moves {
+    flex-direction: row;
+    padding: 8px;
+    border-width: 1px 0;
+  }
+
+  .kou-transfer-move > svg {
+    transform: rotate(90deg);
+  }
+}
+
+.kou-list {
+  margin: 0;
+  padding: 0;
+  font-size: 13px;
+  line-height: 20px;
+  list-style: none;
+}
+
+.kou-list-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--rule);
+  transition: background-color 0.12s ease;
+}
+
+.kou-list-row[data-clickable]:hover,
+.kou-list-row[data-selected] {
+  background-color: var(--vp-well);
+}
+
+.kou-list-row[data-selected]::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2px;
+  background-color: var(--accent-ink);
+}
+
+.kou-list-body {
+  display: flex;
+  flex: 1;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+  padding: 12px;
+  text-align: left;
+}
+
+button.kou-list-body {
+  cursor: pointer;
+}
+
+button.kou-list-body:focus-visible {
+  outline-offset: -2px !important;
+}
+
+.kou-list-leading {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  min-height: 20px;
+  color: var(--ink-2);
+}
+
+.kou-list-meta {
+  flex-shrink: 0;
+  color: var(--ink-2);
+}
+
+.kou-list-actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 4px;
+  padding-right: 8px;
+}
+
+.kou-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 40px 16px;
+  font-size: 13px;
+  line-height: 20px;
+  text-align: center;
+}
+
+.kou-empty > svg {
+  margin-bottom: 8px;
+}
+
+/* ==========================================================================
+   Messages that float: toast, tooltip, confirmation
+   ========================================================================== */
+.kou-toasts {
+  position: fixed;
+  inset: auto 0 24px;
+  width: min(420px, calc(100vw - 24px));
+  margin: 0 auto;
+  padding: 0;
+  overflow: visible;
+  color: var(--ink-1);
+  background: transparent;
+  border: 0;
+  pointer-events: none;
+}
+
+.kou-toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 8px;
+  padding: 11px 12px 11px 14px;
+  font-size: 13px;
+  line-height: 20px;
+  background-color: var(--vp-raised);
+  border: 1px solid var(--rule);
+  border-radius: var(--panel-radius);
+  box-shadow: var(--shadow-pop);
+  pointer-events: auto;
+  animation: kou-rise 0.2s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.kou-toast-mark {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--ink-2);
+}
+
+.kou-toast[data-tone="success"] > .kou-toast-mark {
+  color: var(--accent-ink);
+}
+
+.kou-toast[data-tone="error"] > .kou-toast-mark {
+  color: var(--mark-alert);
+}
+
+.kou-toast-action {
+  flex-shrink: 0;
+  font-weight: 600;
+  color: var(--accent-ink);
+  cursor: pointer;
+}
+
+.kou-toast-close {
+  flex-shrink: 0;
+  width: 20px;
+  font-size: 16px;
+  color: var(--ink-3);
+  cursor: pointer;
+}
+
+.kou-toast-close:hover {
+  color: var(--ink-1);
+}
+
+.kou-tip {
+  position: fixed;
+  inset: auto;
+  width: max-content;
+  max-width: min(280px, calc(100vw - 16px));
+  margin: 0;
+  padding: 5px 9px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  color: var(--vp-bg);
+  text-align: left;
+  white-space: normal;
+  background-color: var(--ink-1);
+  border: 0;
+  border-radius: var(--ctrl-radius);
+  pointer-events: none;
+}
+
+.kou-popconfirm {
+  width: 260px;
+  max-width: calc(100vw - 24px);
+  padding: 14px;
+  line-height: 20px;
+}
+
+.kou-btn.is-danger {
+  color: var(--mark-alert);
+}
+
+/* ==========================================================================
    Touch: fingers need about 44px. Mouse layouts stay compact.
    ========================================================================== */
 @media (pointer: coarse) {
@@ -1241,5 +1846,42 @@
 
   .kou-calendar .kou-day {
     min-height: 42px;
+  }
+
+  .kou-number-step {
+    width: 44px;
+  }
+
+  .kou-multi {
+    min-height: 44px;
+  }
+
+  .kou-multi > input,
+  .kou-tag {
+    height: 34px;
+  }
+
+  .kou-tag > button {
+    min-width: 34px;
+  }
+
+  .kou-search,
+  .kou-tree-row,
+  .kou-time-option,
+  .kou-transfer-side > header {
+    height: 44px;
+  }
+
+  .kou-tree-toggle {
+    width: 36px;
+  }
+
+  .kou-tree-line {
+    width: 24px;
+    background-position-x: 18px;
+  }
+
+  .kou-time-column ul {
+    height: 220px;
   }
 }

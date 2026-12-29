@@ -37,6 +37,20 @@ const CHANGES: Readonly<Record<string, Readonly<Record<string, Change>>>> = {
     "KouChatMessage.onSource": { prop: "KouChatMessage @source", type: "(index: number)" },
     "KouChatAction.result": { type: "string" }
   },
+  "number-input": { value: model("number | null"), onChange: null },
+  "time-picker": { value: model("string"), onChange: null },
+  "multi-select": { value: model("readonly string[]"), onChange: null },
+  "tree-select": { value: model("string"), onChange: null },
+  transfer: { value: model("readonly string[]"), onChange: null },
+  tree: { onSelect: event("select", "(id: string)", "选中时触发，不监听就不能选中"), checked: { prop: "v-model:checked" }, onCheck: null },
+  list: {
+    onSelect: event("select", "(item: Item)", "点一行时触发，不监听就不能点"),
+    actions: { prop: "#actions", type: "插槽" },
+    empty: slot("empty"),
+    onMore: event("more", "()", "监听后显示“加载更多”")
+  },
+  empty: { "KouEmpty.text": { type: "string" }, "KouEmpty.children": { prop: "KouEmpty 默认插槽", type: "插槽" } },
+  tooltip: { "KouPopconfirm.text": { type: "string" }, "KouPopconfirm.onConfirm": { prop: "KouPopconfirm @confirm", description: "确认后触发，返回 Promise 时显示加载" } },
   menu: { onSelect: event("select", "(id: string)") },
   choice: {
     "KouSlider.value": { prop: "KouSlider v-model" },

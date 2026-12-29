@@ -77,7 +77,24 @@ export const zhCN = {
     chatSteps: "处理过程（{count} 步）",
     sources: "出处",
     runAction: "确认执行",
-    skipAction: "不执行"
+    skipAction: "不执行",
+    now: "此刻",
+    pickTime: "选择时间",
+    hour: "时",
+    minute: "分",
+    second: "秒",
+    increase: "增加",
+    decrease: "减少",
+    pickOption: "请选择",
+    noMatch: "没有匹配项",
+    selectAll: "全选",
+    loadMore: "加载更多",
+    confirm: "确定",
+    cancel: "取消",
+    available: "可选",
+    chosen: "已选",
+    addSelected: "添加选中项",
+    removeSelected: "移除选中项"
   },
   names: {}
 };

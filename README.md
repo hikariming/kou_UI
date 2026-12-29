@@ -39,9 +39,9 @@ npm install @kou-ui/vue     # Vue 3.5 及以上
 </tr>
 </table>
 
-## 28 类组件，React 和 Vue 各一套
+## 38 类组件，React 和 Vue 各一套
 
-<a href="https://hikariming.github.io/kou_UI/#components/overview"><picture><source media="(prefers-color-scheme: dark)" srcset="./.github/readme/components-dark.png"><img src="./.github/readme/components-light.png" alt="28 类组件的示意图" width="100%"></picture></a>
+<a href="https://hikariming.github.io/kou_UI/#components/overview"><picture><source media="(prefers-color-scheme: dark)" srcset="./.github/readme/components-dark.png"><img src="./.github/readme/components-light.png" alt="38 类组件的示意图" width="100%"></picture></a>
 
 每个组件都有可以运行的示例，以及 React、Vue 两种代码。适配亮色、暗色和触屏，[逐个查看](https://hikariming.github.io/kou_UI/#components/overview)。
 

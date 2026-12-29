@@ -55,3 +55,18 @@ export {
 } from "./locale.js";
 
 export { zhCN } from "./locales/zh-CN.js";
+
+export { fitNumber, readNumber, stepNumber, type KouNumberRules } from "./number.js";
+
+export {
+  branchIds,
+  checkState,
+  filterTree,
+  isBranch,
+  toggleChecked,
+  treePath,
+  treeRows,
+  type KouCheckState,
+  type KouTreeNode,
+  type KouTreeRow
+} from "./tree.js";
