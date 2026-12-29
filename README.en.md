@@ -223,7 +223,7 @@ pnpm dev         # http://127.0.0.1:4180
 pnpm test
 ```
 
-The current version is 0.0.6 and the API may still change. To contribute, start with the [contribution guide](./CONTRIBUTING.md) (Chinese).
+The current version is 0.0.7 and the API may still change. To contribute, start with the [contribution guide](./CONTRIBUTING.md) (Chinese).
 
 ## License
 
