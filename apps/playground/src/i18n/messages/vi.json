@@ -2152,5 +2152,8 @@
  "下方的小按钮": "Các nút nhỏ bên dưới",
  "回复，里面放更多 KouComment": "Trả lời, bên trong đặt thêm KouComment",
  "填满时触发": "Phát ra khi đã điền đủ",
- "会通知：": "Sẽ thông báo cho: "
+ "会通知：": "Sẽ thông báo cho: ",
+ "选项前显示图标": "Hiện biểu tượng trước mỗi tùy chọn",
+ "可以放图标、头像或进度环，选中后也显示在按钮上。": "Có thể đặt biểu tượng, ảnh đại diện hoặc vòng tiến độ. Khi được chọn, nó cũng hiện trên nút.",
+ "选项前的图标": "Biểu tượng trước tùy chọn"
 }

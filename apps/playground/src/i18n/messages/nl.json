@@ -2152,5 +2152,8 @@
  "下方的小按钮": "Kleine knoppen eronder",
  "回复，里面放更多 KouComment": "Antwoorden, met daarin meer KouComment",
  "填满时触发": "Geactiveerd als alles is ingevuld",
- "会通知：": "Krijgt bericht: "
+ "会通知：": "Krijgt bericht: ",
+ "选项前显示图标": "Toon een pictogram voor elke optie",
+ "可以放图标、头像或进度环，选中后也显示在按钮上。": "Gebruik een pictogram, avatar of voortgangsring. Na het kiezen staat het ook op de knop.",
+ "选项前的图标": "Pictogram voor de optie"
 }

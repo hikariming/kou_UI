@@ -2152,5 +2152,8 @@
  "下方的小按钮": "Small buttons below",
  "回复，里面放更多 KouComment": "Replies; put more KouComment inside",
  "填满时触发": "Emitted when all boxes are filled",
- "会通知：": "Will notify: "
+ "会通知：": "Will notify: ",
+ "选项前显示图标": "Show an icon before each option",
+ "可以放图标、头像或进度环，选中后也显示在按钮上。": "Use an icon, avatar or progress ring. The selected one also shows on the button.",
+ "选项前的图标": "Icon before the option"
 }

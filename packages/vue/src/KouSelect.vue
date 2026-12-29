@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, useId, useTemplateRef, watch } from "vue";
-import { controlAttrs } from "./content.js";
+import { KouContent, controlAttrs } from "./content.js";
 import KouPopup from "./KouPopup.vue";
 import { useKouLocale } from "./locale.js";
 import type { KouSelectOption } from "./types.js";
@@ -115,6 +115,7 @@ watch(search, (field) => {
       @click="open ? close() : show()"
       @keydown="onKeydown"
     >
+      <span v-if="selected?.icon" class="shrink-0"><KouContent :value="selected.icon" :size="14" /></span>
       <span class="flex-1 min-w-0 truncate" :style="selected ? undefined : { color: 'var(--ink-3)' }">{{ selected?.label ?? placeholder }}</span>
       <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" class="kou-caret shrink-0">
         <path d="M3.5 5.25L7 8.75l3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
@@ -152,6 +153,7 @@ watch(search, (field) => {
           @pointerdown.prevent
           @click="pick(idx)"
         >
+          <span v-if="option.icon" class="shrink-0"><KouContent :value="option.icon" :size="14" /></span>
           <span class="flex-1 min-w-0">
             <span class="block truncate">{{ option.label }}</span>
             <span v-if="option.note" class="block text-xs font-normal" style="color: var(--ink-2)">{{ option.note }}</span>

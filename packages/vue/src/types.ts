@@ -36,6 +36,8 @@ export interface KouTabItem<T extends string = string> {
 export interface KouSelectOption {
   value: string;
   label: string;
+  /** Before the label, in the list and on the button. An icon, avatar or progress ring. */
+  icon?: KouContentValue;
   /** Short grey text on the right */
   hint?: string;
   /** Second line in the list, for what the option means */

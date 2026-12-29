@@ -4,7 +4,8 @@ import {
   useRef,
   useState,
   type ButtonHTMLAttributes,
-  type KeyboardEvent
+  type KeyboardEvent,
+  type ReactNode
 } from "react";
 import { KouPopup } from "./popup.js";
 import { useKouLocale } from "./locale-context.js";
@@ -12,6 +13,8 @@ import { useKouLocale } from "./locale-context.js";
 export interface KouSelectOption {
   value: string;
   label: string;
+  /** Before the label, in the list and on the button. An icon, avatar or progress ring. */
+  icon?: ReactNode;
   /** Short grey text on the right */
   hint?: string;
   /** Second line in the list, for what the option means */
@@ -136,6 +139,7 @@ export function KouSelect({
         onKeyDown={onKeyDown}
         className={quiet ? "kou-quiet-button kou-select-quiet" : "kou-input kou-control w-full pl-3 pr-2.5 flex items-center gap-2 text-left cursor-pointer"}
       >
+        {selected?.icon ? <span className="shrink-0">{selected.icon}</span> : null}
         <span className="flex-1 min-w-0 truncate" style={selected ? undefined : { color: "var(--ink-3)" }}>
           {selected?.label ?? placeholder ?? ""}
         </span>
@@ -183,6 +187,7 @@ export function KouSelect({
                 onClick={() => pick(idx)}
                 className="kou-option"
               >
+                {opt.icon ? <span className="shrink-0">{opt.icon}</span> : null}
                 <span className="flex-1 min-w-0">
                   <span className="block truncate">{opt.label}</span>
                   {opt.note ? <span className="block text-xs font-normal" style={{ color: "var(--ink-2)" }}>{opt.note}</span> : null}
