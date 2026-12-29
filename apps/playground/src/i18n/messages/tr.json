@@ -2152,5 +2152,8 @@
  "下方的小按钮": "Alttaki küçük düğmeler",
  "回复，里面放更多 KouComment": "Yanıtlar; içine başka KouComment konur",
  "填满时触发": "Tüm haneler dolunca tetiklenir",
- "会通知：": "Bildirim gidecek: "
+ "会通知：": "Bildirim gidecek: ",
+ "选项前显示图标": "Her seçeneğin önünde simge göster",
+ "可以放图标、头像或进度环，选中后也显示在按钮上。": "Simge, avatar veya ilerleme halkası konabilir. Seçilince düğmede de görünür.",
+ "选项前的图标": "Seçeneğin önündeki simge"
 }

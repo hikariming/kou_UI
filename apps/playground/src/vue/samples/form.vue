@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { computed, ref } from "vue";
-import { KouButton, KouCheckbox, KouField, KouInput, KouSelect, KouSwitch, KouTextarea } from "@kou-ui/vue";
+import { computed, h, ref } from "vue";
+import { KouButton, KouCheckbox, KouField, KouInput, KouProgressRing, KouSelect, KouSwitch, KouTextarea } from "@kou-ui/vue";
 
 const name = ref("");
 const warehouse = ref("");
@@ -22,6 +22,13 @@ const warehouses = [
   { value: "east", label: "东区仓库" },
   { value: "west", label: "西区仓库" }
 ];
+const counted = ref("east");
+const progress = [68, 25];
+const countedWarehouses = warehouses.map((item, idx) => ({
+  ...item,
+  icon: h(KouProgressRing, { value: progress[idx], size: 16, strokeWidth: 2.5 }),
+  hint: `${progress[idx]}%`
+}));
 </script>
 
 <template>
@@ -35,6 +42,7 @@ const warehouses = [
       </KouField>
     </div>
     <KouField label="物料"><KouSelect v-model="part" :options="parts" searchable /></KouField>
+    <KouField label="仓库"><KouSelect v-model="counted" :options="countedWarehouses" /></KouField>
     <KouField label="备注" hint="选填"><KouTextarea v-model="note" /></KouField>
     <div class="flex items-center justify-between gap-4 text-[13px]">
       <KouCheckbox v-model="notify" label="到货后通知我" />

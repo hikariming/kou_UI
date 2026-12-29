@@ -2152,5 +2152,8 @@
  "下方的小按钮": "Piccoli pulsanti in basso",
  "回复，里面放更多 KouComment": "Risposte, contiene altri KouComment",
  "填满时触发": "Emesso quando tutte le caselle sono piene",
- "会通知：": "Verranno avvisati: "
+ "会通知：": "Verranno avvisati: ",
+ "选项前显示图标": "Mostra un’icona prima di ogni opzione",
+ "可以放图标、头像或进度环，选中后也显示在按钮上。": "Può essere un’icona, un avatar o un anello di avanzamento. Dopo la scelta appare anche sul pulsante.",
+ "选项前的图标": "Icona prima dell’opzione"
 }

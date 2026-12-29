@@ -2152,5 +2152,8 @@
  "下方的小按钮": "Tombol kecil di bawah",
  "回复，里面放更多 KouComment": "Balasan, diisi KouComment lainnya",
  "填满时触发": "Dipicu saat semua terisi",
- "会通知：": "Akan diberi tahu: "
+ "会通知：": "Akan diberi tahu: ",
+ "选项前显示图标": "Tampilkan ikon sebelum setiap opsi",
+ "可以放图标、头像或进度环，选中后也显示在按钮上。": "Bisa berupa ikon, avatar, atau cincin progres. Setelah dipilih, ikon juga tampil di tombol.",
+ "选项前的图标": "Ikon sebelum opsi"
 }

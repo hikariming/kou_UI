@@ -2152,5 +2152,8 @@
  "下方的小按钮": "Kleine Buttons darunter",
  "回复，里面放更多 KouComment": "Antworten, enthält weitere KouComment",
  "填满时触发": "Ausgelöst, wenn alle Felder ausgefüllt sind",
- "会通知：": "Benachrichtigt werden: "
+ "会通知：": "Benachrichtigt werden: ",
+ "选项前显示图标": "Symbol vor jeder Option",
+ "可以放图标、头像或进度环，选中后也显示在按钮上。": "Möglich sind Symbol, Avatar oder Fortschrittsring. Nach der Auswahl erscheint es auch auf der Schaltfläche.",
+ "选项前的图标": "Symbol vor der Option"
 }

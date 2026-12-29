@@ -8,6 +8,7 @@ import {
   KouField,
   KouInput,
   KouPagination,
+  KouProgressRing,
   KouSelect,
   KouSteps,
   KouSwitch,
@@ -81,6 +82,22 @@ function SearchSelectDemo() {
     <div className="max-w-sm">
       <KouField label="物料">
         <KouSelect value={part} onChange={setPart} options={PARTS} searchable />
+      </KouField>
+    </div>
+  );
+}
+
+const COUNTED = WAREHOUSES.map((item, idx) => {
+  const percent = [68, 25][idx];
+  return { ...item, icon: <KouProgressRing value={percent} size={16} strokeWidth={2.5} />, hint: `${percent}%` };
+});
+
+function IconSelectDemo() {
+  const [warehouse, setWarehouse] = useState("east");
+  return (
+    <div className="max-w-sm">
+      <KouField label="仓库">
+        <KouSelect value={warehouse} onChange={setWarehouse} options={COUNTED} />
       </KouField>
     </div>
   );
@@ -179,6 +196,17 @@ export const FORM_COMPONENT_DOCS: readonly ComponentDocSpec[] = [
         description: "打开后直接输入，名称和编号都能匹配。",
         tsxCode: `<KouSelect value={part} onChange={setPart} options={parts} searchable />`,
         render: () => <SearchSelectDemo />
+      },
+      {
+        id: "select-icon",
+        title: "选项前显示图标",
+        description: "可以放图标、头像或进度环，选中后也显示在按钮上。",
+        tsxCode: `<KouSelect
+  value={warehouse}
+  onChange={setWarehouse}
+  options={[{ value: "east", label: "东区仓库", icon: <KouProgressRing value={68} size={16} strokeWidth={2.5} />, hint: "68%" }]}
+/>`,
+        render: () => <IconSelectDemo />
       }
     ],
     props: [
@@ -187,6 +215,7 @@ export const FORM_COMPONENT_DOCS: readonly ComponentDocSpec[] = [
       { prop: "KouField.hint", description: "输入框下方的提示", type: "string", defaultVal: "-" },
       { prop: "KouField.error", description: "错误信息，会替换提示", type: "string", defaultVal: "-" },
       { prop: "KouSelect.options", description: "选项", type: "readonly KouSelectOption[]", defaultVal: "-" },
+      { prop: "KouSelectOption.icon", description: "选项前的图标", type: "ReactNode", defaultVal: "-" },
       { prop: "KouSelectOption.hint", description: "选项右侧的灰色小字", type: "string", defaultVal: "-" },
       { prop: "KouSelect.onChange", description: "选择后调用", type: "(value: string) => void", defaultVal: "-" },
       { prop: "KouSelect.searchable", description: "显示搜索框", type: "boolean", defaultVal: "false" },
