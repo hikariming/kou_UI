@@ -89,7 +89,11 @@ export function KouComposer({ onSend, busy = false, onStop, placeholder, attach 
     area.current.style.height = `${area.current.scrollHeight}px`;
   }, [text]);
 
-  const add = (list: Iterable<File>) => setFiles((now) => [...now, ...list].slice(0, maxFiles));
+  const add = (list: Iterable<File>) => {
+    // The file field is cleared right after this, which also empties its list
+    const added = [...list];
+    setFiles((now) => [...now, ...added].slice(0, maxFiles));
+  };
   const send = () => {
     if (busy || empty) return;
     onSend({ text: text.trim(), files });
