@@ -224,7 +224,7 @@ pnpm dev         # http://127.0.0.1:4180
 pnpm test
 ```
 
-现在是 0.0.7，接口还可能调整。想参与的话，先看[贡献指南](./CONTRIBUTING.md)。
+现在是 0.0.8，接口还可能调整。想参与的话，先看[贡献指南](./CONTRIBUTING.md)。
 
 ## License
 

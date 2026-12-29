@@ -2,7 +2,9 @@
 
 三个包 `@kou-ui/tokens`、`@kou-ui/react` 和 `@kou-ui/vue` 使用同一个版本号。1.0 之前接口还可能调整。
 
-## 未发布
+## [0.0.8] - 2026-12-28
+
+这一版修复了 React 版输入框丢失附件的问题。Vue 版没有这个问题，只更新版本号。没有不兼容的改动。
 
 ### 修复
 
@@ -120,6 +122,7 @@
 - 亮色和暗色两种模式，默认主色为橙色。
 - 选好侧边栏、内容区和主色三个颜色，其余颜色自动算出。
 
+[0.0.8]: https://github.com/hikariming/kou_UI/compare/v0.0.7...v0.0.8
 [0.0.7]: https://github.com/hikariming/kou_UI/compare/v0.0.6...v0.0.7
 [0.0.6]: https://github.com/hikariming/kou_UI/compare/v0.0.5...v0.0.6
 [0.0.5]: https://github.com/hikariming/kou_UI/compare/v0.0.4...v0.0.5
