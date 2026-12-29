@@ -68,7 +68,18 @@ export const id: KouLocale = {
     large: "Besar",
     pasteCss: "Tempel ke proyek Anda untuk memakainya:",
     copyCss: "Salin variabel CSS",
-    ownColor: "Pilih sendiri"
+    ownColor: "Pilih sendiri",
+    chat: "Percakapan",
+    chatPlaceholder: "Tulis pesan",
+    send: "Kirim",
+    stop: "Hentikan",
+    addFiles: "Tambah file",
+    removeFile: "Hapus {name}",
+    thinking: "Sedang berpikir",
+    chatSteps: "Langkah yang dilakukan ({count})",
+    sources: "Sumber",
+    runAction: "Jalankan",
+    skipAction: "Jangan jalankan"
   },
   names: {
     "亮色": "Terang",

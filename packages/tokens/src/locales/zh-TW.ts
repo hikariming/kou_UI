@@ -68,7 +68,18 @@ export const zhTW: KouLocale = {
     large: "大",
     pasteCss: "貼到你的專案中即可使用：",
     copyCss: "複製 CSS 變數",
-    ownColor: "自選顏色"
+    ownColor: "自選顏色",
+    chat: "對話",
+    chatPlaceholder: "輸入訊息",
+    send: "傳送",
+    stop: "停止",
+    addFiles: "新增檔案",
+    removeFile: "移除 {name}",
+    thinking: "正在思考",
+    chatSteps: "處理過程（{count} 步）",
+    sources: "出處",
+    runAction: "確認執行",
+    skipAction: "不執行"
   },
   names: {
     "亮色": "淺色",

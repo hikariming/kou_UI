@@ -41,6 +41,26 @@ export interface KouSelectOption {
   disabled?: boolean;
 }
 
+export interface KouDraft {
+  text: string;
+  files: readonly File[];
+}
+
+export interface KouChatFile {
+  name: string;
+  href?: string;
+  /** Picture to show instead of the name */
+  image?: string;
+  /** Such as the size */
+  note?: string;
+}
+
+export interface KouChatSource {
+  name: string;
+  /** Where in the source, such as a page */
+  note?: string;
+}
+
 export interface KouDateRange {
   start: string;
   end: string;

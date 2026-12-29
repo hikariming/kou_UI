@@ -383,6 +383,18 @@ const ART: Readonly<Record<string, ReactNode>> = {
       <path d="M54 44H62" stroke={SEAL} />
     </>
   ),
+  chat: (
+    <>
+      <rect x="78" y="14" width="66" height="17" rx="5" fill="var(--accent-soft)" />
+      <Bar x={86} y={21} w={50} fill={INK} />
+      <Bar x={16} y={41} w={82} fill={INK} /><Bar x={16} y={49} w={64} />
+      <Num x={16} y={61.5} size={7} anchor="start" fill={SEAL}>1</Num><Bar x={23} y={57.5} w={28} h={2} />
+      <Box x={14} y={69} w={132} h={20} r={6} />
+      <Bar x={22} y={77.5} w={44} fill={RULE} />
+      <rect x="129" y="72" width="14" height="14" rx="3.5" fill={SEAL} />
+      <path d="M136 82.5v-7M133 78.4l3-3 3 3" fill="none" stroke={ON_SEAL} strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+    </>
+  ),
   "theme-studio": (
     <>
       {[TRAY, PAPER, SEAL].map((color, i) => (

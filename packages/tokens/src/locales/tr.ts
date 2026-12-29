@@ -68,7 +68,18 @@ export const tr: KouLocale = {
     large: "Büyük",
     pasteCss: "Projenize yapıştırıp kullanın:",
     copyCss: "CSS değişkenlerini kopyala",
-    ownColor: "Renk seç"
+    ownColor: "Renk seç",
+    chat: "Sohbet",
+    chatPlaceholder: "Mesaj yazın",
+    send: "Gönder",
+    stop: "Durdur",
+    addFiles: "Dosya ekle",
+    removeFile: "{name} öğesini kaldır",
+    thinking: "Düşünüyor",
+    chatSteps: "Yapılan adımlar ({count})",
+    sources: "Kaynaklar",
+    runAction: "Uygula",
+    skipAction: "Vazgeç"
   },
   names: {
     "亮色": "Açık",

@@ -2,6 +2,16 @@
 
 三个包 `@kou-ui/tokens`、`@kou-ui/react` 和 `@kou-ui/vue` 使用同一个版本号。1.0 之前接口还可能调整。
 
+## [未发布]
+
+### 新增
+
+- 助手对话组件，React 版和 Vue 版相同：
+  - `KouComposer` 输入框，支持粘贴截图、拖入文件和停止回答，`compact` 可以收成一行。
+  - `KouChat` 消息列表，自动跟到最新内容；往上翻看时不会被拉回底部。
+  - `KouChatMessage` 显示处理过程、出处和附件，`KouChatAction` 在助手改数据前请人确认，`KouSuggestions` 列出推荐问题。
+- 组件不含 Markdown 渲染和模型接口，由你的项目决定。
+
 ## [0.0.5] - 2026-12-28
 
 这一版加入了行业图标。React 版和 Vue 版改动相同，没有不兼容的改动。

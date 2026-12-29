@@ -68,7 +68,18 @@ export const ru: KouLocale = {
     large: "Большое",
     pasteCss: "Вставьте в свой проект:",
     copyCss: "Копировать CSS-переменные",
-    ownColor: "Свой цвет"
+    ownColor: "Свой цвет",
+    chat: "Диалог",
+    chatPlaceholder: "Введите сообщение",
+    send: "Отправить",
+    stop: "Остановить",
+    addFiles: "Добавить файлы",
+    removeFile: "Убрать {name}",
+    thinking: "Думаю",
+    chatSteps: "Выполненные шаги ({count})",
+    sources: "Источники",
+    runAction: "Выполнить",
+    skipAction: "Не выполнять"
   },
   names: {
     "亮色": "Светлая",

@@ -68,7 +68,18 @@ export const ja: KouLocale = {
     large: "大",
     pasteCss: "プロジェクトに貼り付けて使えます：",
     copyCss: "CSS変数をコピー",
-    ownColor: "任意の色"
+    ownColor: "任意の色",
+    chat: "会話",
+    chatPlaceholder: "メッセージを入力",
+    send: "送信",
+    stop: "停止",
+    addFiles: "ファイルを追加",
+    removeFile: "{name} を削除",
+    thinking: "考えています",
+    chatSteps: "処理の過程（{count}ステップ）",
+    sources: "出典",
+    runAction: "実行する",
+    skipAction: "実行しない"
   },
   names: {
     "亮色": "ライト",

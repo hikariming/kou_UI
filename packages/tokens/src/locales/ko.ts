@@ -68,7 +68,18 @@ export const ko: KouLocale = {
     large: "크게",
     pasteCss: "프로젝트에 붙여 넣어 사용하세요:",
     copyCss: "CSS 변수 복사",
-    ownColor: "색 직접 선택"
+    ownColor: "색 직접 선택",
+    chat: "대화",
+    chatPlaceholder: "메시지 입력",
+    send: "보내기",
+    stop: "중지",
+    addFiles: "파일 추가",
+    removeFile: "{name} 제거",
+    thinking: "생각하는 중",
+    chatSteps: "처리 과정({count}단계)",
+    sources: "출처",
+    runAction: "실행",
+    skipAction: "실행 안 함"
   },
   names: {
     "亮色": "라이트",

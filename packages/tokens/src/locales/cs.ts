@@ -68,7 +68,18 @@ export const cs: KouLocale = {
     large: "Velké",
     pasteCss: "Vložte do svého projektu a je to:",
     copyCss: "Kopírovat proměnné CSS",
-    ownColor: "Vlastní odstín"
+    ownColor: "Vlastní odstín",
+    chat: "Konverzace",
+    chatPlaceholder: "Napište zprávu",
+    send: "Odeslat",
+    stop: "Zastavit",
+    addFiles: "Přidat soubory",
+    removeFile: "Odebrat {name}",
+    thinking: "Přemýšlím",
+    chatSteps: "Provedené kroky ({count})",
+    sources: "Zdroje",
+    runAction: "Provést",
+    skipAction: "Neprovádět"
   },
   names: {
     "亮色": "Světlý",

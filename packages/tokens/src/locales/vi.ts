@@ -68,7 +68,18 @@ export const vi: KouLocale = {
     large: "Lớn",
     pasteCss: "Dán vào dự án của bạn là dùng được:",
     copyCss: "Sao chép biến CSS",
-    ownColor: "Tự chọn màu"
+    ownColor: "Tự chọn màu",
+    chat: "Cuộc trò chuyện",
+    chatPlaceholder: "Nhập tin nhắn",
+    send: "Gửi",
+    stop: "Dừng",
+    addFiles: "Thêm tệp",
+    removeFile: "Gỡ {name}",
+    thinking: "Đang suy nghĩ",
+    chatSteps: "Các bước đã làm ({count})",
+    sources: "Nguồn",
+    runAction: "Thực hiện",
+    skipAction: "Không thực hiện"
   },
   names: {
     "亮色": "Sáng",

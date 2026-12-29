@@ -66,7 +66,18 @@ export const zhCN = {
     large: "大",
     pasteCss: "粘贴到你的项目里即可使用：",
     copyCss: "复制 CSS 变量",
-    ownColor: "自选颜色"
+    ownColor: "自选颜色",
+    chat: "对话",
+    chatPlaceholder: "输入消息",
+    send: "发送",
+    stop: "停止",
+    addFiles: "添加文件",
+    removeFile: "移除 {name}",
+    thinking: "正在思考",
+    chatSteps: "处理过程（{count} 步）",
+    sources: "出处",
+    runAction: "确认执行",
+    skipAction: "不执行"
   },
   names: {}
 };
