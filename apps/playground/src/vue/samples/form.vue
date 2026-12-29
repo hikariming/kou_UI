@@ -11,6 +11,13 @@ const submitted = ref(false);
 
 const nameError = computed(() => (submitted.value && !name.value.trim() ? "请填写物料名称" : undefined));
 const warehouseError = computed(() => (submitted.value && !warehouse.value ? "请选择仓库" : undefined));
+const part = ref("M-1010");
+const parts = [
+  { value: "M-1003", label: "铸件毛坯", hint: "M-1003" },
+  { value: "M-1010", label: "焊丝", hint: "M-1010" },
+  { value: "M-1024", label: "焊枪喷嘴", hint: "M-1024" },
+  { value: "M-2001", label: "密封圈", hint: "M-2001" }
+];
 const warehouses = [
   { value: "east", label: "东区仓库" },
   { value: "west", label: "西区仓库" }
@@ -27,6 +34,7 @@ const warehouses = [
         <KouSelect v-model="warehouse" placeholder="选择仓库" :options="warehouses" :aria-invalid="Boolean(warehouseError)" />
       </KouField>
     </div>
+    <KouField label="物料"><KouSelect v-model="part" :options="parts" searchable /></KouField>
     <KouField label="备注" hint="选填"><KouTextarea v-model="note" /></KouField>
     <div class="flex items-center justify-between gap-4 text-[13px]">
       <KouCheckbox v-model="notify" label="到货后通知我" />

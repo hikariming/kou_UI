@@ -70,3 +70,5 @@ export {
   type KouTreeNode,
   type KouTreeRow
 } from "./tree.js";
+
+export { watermarkImage } from "./watermark.js";

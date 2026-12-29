@@ -96,7 +96,20 @@ export const nl: KouLocale = {
     available: "Beschikbaar",
     chosen: "Gekozen",
     addSelected: "Selectie toevoegen",
-    removeSelected: "Selectie verwijderen"
+    removeSelected: "Selectie verwijderen",
+    copy: "Kopiëren",
+    thoughts: "Redenering",
+    showPicture: "Afbeelding",
+    showCode: "Code",
+    viewImage: "Afbeelding vergroten",
+    zoomIn: "Inzoomen",
+    zoomOut: "Uitzoomen",
+    rotate: "Draaien",
+    previous: "Vorige",
+    next: "Volgende",
+    imageFailed: "Afbeelding kan niet worden geladen",
+    onThisPage: "Op deze pagina",
+    toLatest: "Naar het nieuwste"
   },
   names: {
     "亮色": "Licht",

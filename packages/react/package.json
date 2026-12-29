@@ -1,6 +1,6 @@
 {
   "name": "@kou-ui/react",
-  "version": "0.0.5",
+  "version": "0.0.6",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -24,6 +24,10 @@
     "./icons": {
       "types": "./dist/icons.d.ts",
       "import": "./dist/icons.js"
+    },
+    "./markdown": {
+      "types": "./dist/markdown.d.ts",
+      "import": "./dist/markdown.js"
     },
     "./styles.css": "./dist/styles.css"
   },

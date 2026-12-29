@@ -96,7 +96,20 @@ export const tr: KouLocale = {
     available: "Seçilebilir",
     chosen: "Seçilen",
     addSelected: "Seçilenleri ekle",
-    removeSelected: "Seçilenleri çıkar"
+    removeSelected: "Seçilenleri çıkar",
+    copy: "Kopyala",
+    thoughts: "Düşünme süreci",
+    showPicture: "Resim",
+    showCode: "Kod",
+    viewImage: "Resmi büyüt",
+    zoomIn: "Yakınlaştır",
+    zoomOut: "Uzaklaştır",
+    rotate: "Döndür",
+    previous: "Önceki",
+    next: "Sonraki",
+    imageFailed: "Resim yüklenemedi",
+    onThisPage: "Bu sayfada",
+    toLatest: "En yeniye git"
   },
   names: {
     "亮色": "Açık",

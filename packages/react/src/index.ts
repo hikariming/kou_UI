@@ -161,7 +161,7 @@ export {
 
 export { KouSelect, type KouSelectOption, type KouSelectProps } from "./select.js";
 
-export { KouComposer, type KouComposerProps, type KouDraft } from "./composer.js";
+export { KouComposer, type KouComposerPicker, type KouComposerProps, type KouDraft } from "./composer.js";
 
 export {
   KouChat,
@@ -191,6 +191,16 @@ export { KouAccentPicker, type KouAccentPickerProps } from "./accent-picker.js";
 export { KouLocaleProvider, useKouLocale, type KouLocaleProviderProps } from "./locale-context.js";
 
 export { KouPopup, type KouPopupProps } from "./popup.js";
+
+export { KouImage, type KouImageProps, type KouPicture } from "./image.js";
+
+export { KouCopyButton, type KouCopyButtonProps } from "./copy-button.js";
+
+export { KouAutocomplete, type KouAutocompleteProps } from "./autocomplete.js";
+
+export { KouAnchor, type KouAnchorItem, type KouAnchorProps } from "./anchor.js";
+
+export { KouWatermark, type KouWatermarkProps } from "./watermark.js";
 
 export { KouNumberInput, type KouNumberInputProps } from "./number-input.js";
 

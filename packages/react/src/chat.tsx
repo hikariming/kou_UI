@@ -1,5 +1,6 @@
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { KouButton } from "./primitives.js";
+import { KouImage } from "./image.js";
 import { useKouLocale } from "./locale-context.js";
 
 export interface KouChatProps {
@@ -19,6 +20,7 @@ export function KouChat({ children, busy = false, status, label }: KouChatProps)
   const view = useRef<HTMLDivElement>(null);
   const content = useRef<HTMLDivElement>(null);
   const follow = useRef(true);
+  const [away, setAway] = useState(false);
 
   useEffect(() => {
     if (!content.current) return;
@@ -36,7 +38,14 @@ export function KouChat({ children, busy = false, status, label }: KouChatProps)
     view.current.scrollTop = view.current.scrollHeight;
   }, [busy]);
 
+  const toLatest = () => {
+    follow.current = true;
+    setAway(false);
+    if (view.current) view.current.scrollTop = view.current.scrollHeight;
+  };
+
   return (
+    <div className="kou-chat-frame">
     <div
       ref={view}
       role="log"
@@ -47,6 +56,7 @@ export function KouChat({ children, busy = false, status, label }: KouChatProps)
       onScroll={(e) => {
         const { scrollHeight, scrollTop, clientHeight } = e.currentTarget;
         follow.current = scrollHeight - scrollTop - clientHeight < 40;
+        setAway(!follow.current);
       }}
     >
       <div ref={content} className="space-y-6 pb-4">
@@ -58,6 +68,12 @@ export function KouChat({ children, busy = false, status, label }: KouChatProps)
           </p>
         ) : null}
       </div>
+    </div>
+    {away ? (
+      <button type="button" aria-label={t("toLatest")} title={t("toLatest")} onClick={toLatest} className="kou-btn-secondary kou-touch kou-chat-latest">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M3.8 8.8L8 13l4.2-4.2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+      </button>
+    ) : null}
     </div>
   );
 }
@@ -79,11 +95,13 @@ export interface KouChatSource {
 
 export interface KouChatMessageProps {
   from: "user" | "assistant";
-  /** The text. Render Markdown yourself. */
+  /** The text. For Markdown use KouMarkdown from @kou-ui/react/markdown. */
   children?: ReactNode;
   files?: readonly KouChatFile[];
   /** What the assistant did before answering, folded away */
   steps?: readonly string[];
+  /** The model's own reasoning, folded away */
+  thoughts?: ReactNode;
   /** Numbered from 1, in the order the text refers to them */
   sources?: readonly KouChatSource[];
   /** The open source */
@@ -91,12 +109,21 @@ export interface KouChatMessageProps {
   onSource?: (index: number) => void;
   /** Small text below, such as the model or the time */
   note?: ReactNode;
+  /** Small buttons below, such as KouCopyButton or asking again */
+  actions?: ReactNode;
 }
 
-export function KouChatMessage({ from, children, files = [], steps = [], sources = [], sourceIndex, onSource, note }: KouChatMessageProps) {
+export function KouChatMessage({ from, children, files = [], steps = [], sources = [], sourceIndex, onSource, note, thoughts, actions }: KouChatMessageProps) {
   const { t } = useKouLocale();
+  const pictures = files.flatMap((file) => (file.image && !file.href ? [{ src: file.image, alt: file.name }] : []));
   return (
     <article className="kou-chat-message" data-from={from}>
+      {thoughts ? (
+        <details className="kou-chat-steps">
+          <summary>{t("thoughts")}</summary>
+          <div className="kou-chat-thoughts">{thoughts}</div>
+        </details>
+      ) : null}
       {steps.length > 0 ? (
         <details className="kou-chat-steps">
           <summary>{t("chatSteps", { count: steps.length })}</summary>
@@ -119,13 +146,14 @@ export function KouChatMessage({ from, children, files = [], steps = [], sources
       {files.length > 0 ? (
         <ul className="flex flex-wrap gap-2">
           {files.map((file, idx) => {
+            if (file.image && !file.href) return <li key={idx} className="max-w-full"><KouImage src={file.image} alt={file.name} gallery={pictures} className="kou-chat-picture" /></li>;
             const body = file.image ? <img src={file.image} alt={file.name} className="max-h-40 rounded" /> : <>{file.name}{file.note ? <span style={{ color: "var(--ink-3)" }}>{file.note}</span> : null}</>;
             const look = "kou-chip inline-flex items-center gap-1.5 px-2 py-1 text-xs";
             return <li key={idx} className="max-w-full">{file.href ? <a href={file.href} className={look}>{body}</a> : <span className={look}>{body}</span>}</li>;
           })}
         </ul>
       ) : null}
-      {note ? <div className="text-xs" style={{ color: "var(--ink-3)" }}>{note}</div> : null}
+      {note || actions ? <div className="kou-chat-foot">{actions}{note ? <span>{note}</span> : null}</div> : null}
     </article>
   );
 }

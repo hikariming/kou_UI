@@ -5,6 +5,7 @@ import { DISPLAY_COMPONENT_DOCS } from "./component-docs-display.js";
 import { CHAT_COMPONENT_DOCS } from "./component-docs-chat.js";
 import { ENTRY_COMPONENT_DOCS } from "./component-docs-entry.js";
 import { FEEDBACK_COMPONENT_DOCS } from "./component-docs-feedback.js";
+import { RICH_COMPONENT_DOCS } from "./component-docs-rich.js";
 import { FORM_COMPONENT_DOCS } from "./component-docs-forms.js";
 
 export const ALL_COMPONENT_DOCS: readonly ComponentDocSpec[] = [
@@ -14,7 +15,8 @@ export const ALL_COMPONENT_DOCS: readonly ComponentDocSpec[] = [
   ...DISPLAY_COMPONENT_DOCS,
   ...ADVANCED_COMPONENT_DOCS,
   ...FEEDBACK_COMPONENT_DOCS,
-  ...CHAT_COMPONENT_DOCS
+  ...CHAT_COMPONENT_DOCS,
+  ...RICH_COMPONENT_DOCS
 ];
 
 export const CATEGORIES: readonly ComponentCategory[] = [

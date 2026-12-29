@@ -96,7 +96,20 @@ export const ja: KouLocale = {
     available: "選択可能",
     chosen: "選択済み",
     addSelected: "選択した項目を追加",
-    removeSelected: "選択した項目を外す"
+    removeSelected: "選択した項目を外す",
+    copy: "コピー",
+    thoughts: "思考の過程",
+    showPicture: "画像",
+    showCode: "コード",
+    viewImage: "画像を拡大",
+    zoomIn: "拡大",
+    zoomOut: "縮小",
+    rotate: "回転",
+    previous: "前へ",
+    next: "次へ",
+    imageFailed: "画像を読み込めません",
+    onThisPage: "このページの内容",
+    toLatest: "最新へ移動"
   },
   names: {
     "亮色": "ライト",

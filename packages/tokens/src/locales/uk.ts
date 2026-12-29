@@ -96,7 +96,20 @@ export const uk: KouLocale = {
     available: "Доступні",
     chosen: "Вибрані",
     addSelected: "Додати позначені",
-    removeSelected: "Прибрати позначені"
+    removeSelected: "Прибрати позначені",
+    copy: "Копіювати",
+    thoughts: "Хід міркувань",
+    showPicture: "Зображення",
+    showCode: "Код",
+    viewImage: "Збільшити зображення",
+    zoomIn: "Збільшити",
+    zoomOut: "Зменшити",
+    rotate: "Повернути",
+    previous: "Назад",
+    next: "Далі",
+    imageFailed: "Не вдалося завантажити зображення",
+    onThisPage: "На цій сторінці",
+    toLatest: "До останніх"
   },
   names: {
     "亮色": "Світла",

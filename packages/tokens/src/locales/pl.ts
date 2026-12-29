@@ -96,7 +96,20 @@ export const pl: KouLocale = {
     available: "Dostępne",
     chosen: "Wybrane",
     addSelected: "Dodaj zaznaczone",
-    removeSelected: "Usuń zaznaczone"
+    removeSelected: "Usuń zaznaczone",
+    copy: "Kopiuj",
+    thoughts: "Tok rozumowania",
+    showPicture: "Obraz",
+    showCode: "Kod",
+    viewImage: "Powiększ obraz",
+    zoomIn: "Powiększ",
+    zoomOut: "Pomniejsz",
+    rotate: "Obróć",
+    previous: "Poprzedni",
+    next: "Następny",
+    imageFailed: "Nie udało się wczytać obrazu",
+    onThisPage: "Na tej stronie",
+    toLatest: "Przejdź do najnowszych"
   },
   names: {
     "亮色": "Jasny",

@@ -96,7 +96,20 @@ export const id: KouLocale = {
     available: "Tersedia",
     chosen: "Dipilih",
     addSelected: "Tambahkan yang ditandai",
-    removeSelected: "Hapus yang ditandai"
+    removeSelected: "Hapus yang ditandai",
+    copy: "Salin",
+    thoughts: "Proses berpikir",
+    showPicture: "Gambar",
+    showCode: "Kode",
+    viewImage: "Perbesar gambar",
+    zoomIn: "Perbesar",
+    zoomOut: "Perkecil",
+    rotate: "Putar",
+    previous: "Sebelumnya",
+    next: "Berikutnya",
+    imageFailed: "Gambar tidak dapat dimuat",
+    onThisPage: "Di halaman ini",
+    toLatest: "Ke yang terbaru"
   },
   names: {
     "亮色": "Terang",

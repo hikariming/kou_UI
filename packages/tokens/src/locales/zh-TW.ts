@@ -96,7 +96,20 @@ export const zhTW: KouLocale = {
     available: "可選",
     chosen: "已選",
     addSelected: "加入選取的項目",
-    removeSelected: "移除選取的項目"
+    removeSelected: "移除選取的項目",
+    copy: "複製",
+    thoughts: "思考過程",
+    showPicture: "看圖",
+    showCode: "看程式碼",
+    viewImage: "放大圖片",
+    zoomIn: "放大",
+    zoomOut: "縮小",
+    rotate: "旋轉",
+    previous: "上一張",
+    next: "下一張",
+    imageFailed: "圖片無法開啟",
+    onThisPage: "本頁內容",
+    toLatest: "回到最新"
   },
   names: {
     "亮色": "淺色",
