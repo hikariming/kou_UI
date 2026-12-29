@@ -47,6 +47,7 @@ onMounted(() => {
   if (typeof ResizeObserver !== "undefined") {
     observer = new ResizeObserver(place);
     observer.observe(el);
+    if (anchor) observer.observe(anchor);
   }
   window.addEventListener("scroll", place, true);
   window.addEventListener("resize", place);

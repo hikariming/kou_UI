@@ -41,6 +41,35 @@ export interface KouSelectOption {
   disabled?: boolean;
 }
 
+export interface KouTransferItem {
+  id: string;
+  label: string;
+  /** Short grey text on the right */
+  hint?: string;
+  disabled?: boolean;
+}
+
+export interface KouListItem {
+  id: string;
+  title: string;
+  text?: string;
+  /** Icon at the left */
+  leading?: KouContentValue;
+  /** Time, amount or count at the right, in monospaced digits */
+  meta?: string | number;
+}
+
+export interface KouToastOptions {
+  title: string;
+  text?: string;
+  /** Errors stay until closed */
+  tone?: "info" | "success" | "error";
+  /** One thing to do about it, such as undoing */
+  action?: { label: string; onClick: () => void };
+  /** Milliseconds; 0 keeps it until closed */
+  duration?: number;
+}
+
 export interface KouDraft {
   text: string;
   files: readonly File[];

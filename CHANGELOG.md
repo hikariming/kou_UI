@@ -11,6 +11,14 @@
   - `KouChat` 消息列表，自动跟到最新内容；往上翻看时不会被拉回底部。
   - `KouChatMessage` 显示处理过程、出处和附件，`KouChatAction` 在助手改数据前请人确认，`KouSuggestions` 列出推荐问题。
 - 组件不含 Markdown 渲染和模型接口，由你的项目决定。
+- 12 个常用组件，React 版和 Vue 版相同：
+  - 录入：`KouNumberInput` 数字输入框，`KouTimePicker` 时间选择，`KouMultiSelect` 可搜索的多选下拉框，`KouTreeSelect` 树选择，`KouTransfer` 穿梭框。
+  - 数据：`KouTree` 树，`KouList` 列表，`KouEmpty` 空状态，`KouSkeleton` 骨架屏。
+  - 反馈：`KouToastProvider` 和 `useKouToast` 轻提示，`KouTooltip` 气泡提示，`KouPopconfirm` 气泡确认。
+
+### 修复
+
+- 触发按钮的高度变化时，弹层会跟着移动。
 
 ## [0.0.5] - 2026-12-28
 

@@ -4,11 +4,15 @@ import { KouPopup } from "./popup.js";
 import { KouButton } from "./primitives.js";
 import { useKouLocale } from "./locale-context.js";
 
-interface PickerShellProps {
+export interface PickerShellProps {
   open: boolean;
   setOpen: (open: boolean) => void;
   text: ReactNode;
   filled: boolean;
+  /** The text is words, not a date or a number */
+  prose?: boolean;
+  /** Replaces the calendar icon */
+  icon?: ReactNode;
   className?: string;
   disabled?: boolean;
   label?: string;
@@ -17,7 +21,7 @@ interface PickerShellProps {
   children: ReactNode;
 }
 
-function PickerShell({ open, setOpen, text, filled, className = "", disabled, label, invalid, footer, children }: PickerShellProps) {
+export function PickerShell({ open, setOpen, text, filled, prose = false, icon, className = "", disabled, label, invalid, footer, children }: PickerShellProps) {
   const triggerRef: RefObject<HTMLButtonElement | null> = useRef(null);
   const onKeyDown = (e: KeyboardEvent) => {
     if (e.key !== "Escape") return;
@@ -41,13 +45,15 @@ function PickerShell({ open, setOpen, text, filled, className = "", disabled, la
         onKeyDown={open ? onKeyDown : undefined}
         className="kou-input kou-control w-full pl-3 pr-2.5 flex items-center gap-2 text-left cursor-pointer"
       >
-        <span className="flex-1 min-w-0 truncate kou-tabular" style={filled ? undefined : { color: "var(--ink-3)" }}>
+        <span className={`flex-1 min-w-0 truncate ${prose ? "" : "kou-tabular"}`.trim()} style={filled ? undefined : { color: "var(--ink-3)" }}>
           {text}
         </span>
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" className="shrink-0" style={{ color: "var(--ink-3)" }}>
-          <rect x="1.75" y="2.75" width="10.5" height="9.5" rx="1.75" stroke="currentColor" strokeWidth="1.3" />
-          <path d="M2 5.75h10M4.5 1.5v2.25M9.5 1.5v2.25" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
-        </svg>
+        {icon ?? (
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" className="shrink-0" style={{ color: "var(--ink-3)" }}>
+            <rect x="1.75" y="2.75" width="10.5" height="9.5" rx="1.75" stroke="currentColor" strokeWidth="1.3" />
+            <path d="M2 5.75h10M4.5 1.5v2.25M9.5 1.5v2.25" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+          </svg>
+        )}
       </button>
       {open ? (
         <KouPopup anchorRef={triggerRef} onClose={() => setOpen(false)} onKeyDown={onKeyDown}>
