@@ -34,6 +34,14 @@ const CHANGES: Readonly<Record<string, Readonly<Record<string, Change>>>> = {
   chat: {
     "KouComposer.onSend": { prop: "KouComposer @send", type: "(draft: { text: string; files: readonly File[] })" },
     "KouComposer.onStop": { prop: "KouComposer @stop", description: "监听后，回答时显示停止按钮", type: "()" },
+    "KouComposer.pickers": { description: "发送按钮前的选择项。选择后触发 @pick，参数是 id 和值" },
+    "KouComposer.text": { prop: "KouComposer v-model:text" },
+    "KouComposer.header": { prop: "KouComposer #header", type: "插槽" },
+    "KouComposer.children": { prop: "KouComposer 默认插槽", type: "插槽" },
+    "KouComposer.actions": { prop: "KouComposer #actions", type: "插槽" },
+    "KouComposer.footer": { prop: "KouComposer #footer", type: "插槽" },
+    "KouChatMessage.thoughts": { prop: "KouChatMessage #thoughts", type: "插槽" },
+    "KouChatMessage.actions": { prop: "KouChatMessage #actions", type: "插槽" },
     "KouChatMessage.onSource": { prop: "KouChatMessage @source", type: "(index: number)" },
     "KouChatAction.result": { type: "string" }
   },
@@ -51,6 +59,12 @@ const CHANGES: Readonly<Record<string, Readonly<Record<string, Change>>>> = {
   },
   empty: { "KouEmpty.text": { type: "string" }, "KouEmpty.children": { prop: "KouEmpty 默认插槽", type: "插槽" } },
   tooltip: { "KouPopconfirm.text": { type: "string" }, "KouPopconfirm.onConfirm": { prop: "KouPopconfirm @confirm", description: "确认后触发，返回 Promise 时显示加载" } },
+  markdown: {
+    blocks: { prop: "#语言名", type: "插槽 { text, complete }" },
+    onSource: event("source", "(index: number)", "监听后 [1] 可以点击，序号从 0 开始")
+  },
+  autocomplete: { value: model("string"), onChange: null, onPick: event("pick", "(option: KouSelectOption)", "选中一条建议时触发") },
+  watermark: { children: { prop: "默认插槽", type: "插槽" } },
   menu: { onSelect: event("select", "(id: string)") },
   choice: {
     "KouSlider.value": { prop: "KouSlider v-model" },

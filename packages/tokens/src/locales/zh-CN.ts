@@ -94,7 +94,20 @@ export const zhCN = {
     available: "可选",
     chosen: "已选",
     addSelected: "添加选中项",
-    removeSelected: "移除选中项"
+    removeSelected: "移除选中项",
+    copy: "复制",
+    thoughts: "思考过程",
+    showPicture: "看图",
+    showCode: "看代码",
+    viewImage: "放大图片",
+    zoomIn: "放大",
+    zoomOut: "缩小",
+    rotate: "旋转",
+    previous: "上一张",
+    next: "下一张",
+    imageFailed: "图片打不开",
+    onThisPage: "本页内容",
+    toLatest: "回到最新"
   },
   names: {}
 };

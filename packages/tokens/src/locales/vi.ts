@@ -96,7 +96,20 @@ export const vi: KouLocale = {
     available: "Có thể chọn",
     chosen: "Đã chọn",
     addSelected: "Thêm mục đã đánh dấu",
-    removeSelected: "Bỏ mục đã đánh dấu"
+    removeSelected: "Bỏ mục đã đánh dấu",
+    copy: "Sao chép",
+    thoughts: "Quá trình suy luận",
+    showPicture: "Hình",
+    showCode: "Mã",
+    viewImage: "Phóng to ảnh",
+    zoomIn: "Phóng to",
+    zoomOut: "Thu nhỏ",
+    rotate: "Xoay",
+    previous: "Trước",
+    next: "Tiếp",
+    imageFailed: "Không tải được ảnh",
+    onThisPage: "Trên trang này",
+    toLatest: "Đến mới nhất"
   },
   names: {
     "亮色": "Sáng",

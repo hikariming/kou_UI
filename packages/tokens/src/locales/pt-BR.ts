@@ -96,7 +96,20 @@ export const ptBR: KouLocale = {
     available: "Disponíveis",
     chosen: "Escolhidos",
     addSelected: "Adicionar seleção",
-    removeSelected: "Remover seleção"
+    removeSelected: "Remover seleção",
+    copy: "Copiar",
+    thoughts: "Raciocínio",
+    showPicture: "Imagem",
+    showCode: "Código",
+    viewImage: "Ampliar imagem",
+    zoomIn: "Ampliar",
+    zoomOut: "Reduzir",
+    rotate: "Girar",
+    previous: "Anterior",
+    next: "Próxima",
+    imageFailed: "Não foi possível carregar a imagem",
+    onThisPage: "Nesta página",
+    toLatest: "Ir para o mais recente"
   },
   names: {
     "亮色": "Claro",

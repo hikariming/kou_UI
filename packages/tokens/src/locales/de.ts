@@ -96,7 +96,20 @@ export const de: KouLocale = {
     available: "Verfügbar",
     chosen: "Ausgewählt",
     addSelected: "Auswahl hinzufügen",
-    removeSelected: "Auswahl entfernen"
+    removeSelected: "Auswahl entfernen",
+    copy: "Kopieren",
+    thoughts: "Gedankengang",
+    showPicture: "Bild",
+    showCode: "Code",
+    viewImage: "Bild vergrößern",
+    zoomIn: "Vergrößern",
+    zoomOut: "Verkleinern",
+    rotate: "Drehen",
+    previous: "Zurück",
+    next: "Weiter",
+    imageFailed: "Bild konnte nicht geladen werden",
+    onThisPage: "Auf dieser Seite",
+    toLatest: "Zum Neuesten"
   },
   names: {
     "亮色": "Hell",

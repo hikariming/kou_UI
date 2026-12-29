@@ -38,7 +38,32 @@ export interface KouSelectOption {
   label: string;
   /** Short grey text on the right */
   hint?: string;
+  /** Second line in the list, for what the option means */
+  note?: string;
   disabled?: boolean;
+}
+
+/** A choice next to the send button, such as the model or how long to think */
+export interface KouComposerPicker {
+  id: string;
+  /** Name for screen readers */
+  label: string;
+  value: string;
+  /** hint and note tell people what they choose */
+  options: readonly KouSelectOption[];
+}
+
+export interface KouPicture {
+  src: string;
+  alt: string;
+}
+
+export interface KouAnchorItem {
+  /** id of the element it leads to */
+  id: string;
+  label: string;
+  /** 2 sits one step to the right */
+  level?: 1 | 2;
 }
 
 export interface KouTransferItem {

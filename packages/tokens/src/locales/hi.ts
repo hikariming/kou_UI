@@ -96,7 +96,20 @@ export const hi: KouLocale = {
     available: "उपलब्ध",
     chosen: "चुने गए",
     addSelected: "चिह्नित जोड़ें",
-    removeSelected: "चिह्नित हटाएँ"
+    removeSelected: "चिह्नित हटाएँ",
+    copy: "कॉपी करें",
+    thoughts: "सोचने की प्रक्रिया",
+    showPicture: "चित्र",
+    showCode: "कोड",
+    viewImage: "चित्र बड़ा करें",
+    zoomIn: "ज़ूम इन",
+    zoomOut: "ज़ूम आउट",
+    rotate: "घुमाएँ",
+    previous: "पिछला",
+    next: "अगला",
+    imageFailed: "चित्र लोड नहीं हो सका",
+    onThisPage: "इस पेज पर",
+    toLatest: "नवीनतम पर जाएँ"
   },
   names: {
     "亮色": "लाइट",

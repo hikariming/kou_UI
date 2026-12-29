@@ -96,7 +96,20 @@ export const th: KouLocale = {
     available: "เลือกได้",
     chosen: "เลือกแล้ว",
     addSelected: "เพิ่มรายการที่เลือก",
-    removeSelected: "นำรายการที่เลือกออก"
+    removeSelected: "นำรายการที่เลือกออก",
+    copy: "คัดลอก",
+    thoughts: "กระบวนการคิด",
+    showPicture: "รูปภาพ",
+    showCode: "โค้ด",
+    viewImage: "ขยายรูปภาพ",
+    zoomIn: "ซูมเข้า",
+    zoomOut: "ซูมออก",
+    rotate: "หมุน",
+    previous: "ก่อนหน้า",
+    next: "ถัดไป",
+    imageFailed: "โหลดรูปภาพไม่ได้",
+    onThisPage: "ในหน้านี้",
+    toLatest: "ไปที่ล่าสุด"
   },
   names: {
     "亮色": "สว่าง",

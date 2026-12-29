@@ -96,7 +96,20 @@ export const ko: KouLocale = {
     available: "선택 가능",
     chosen: "선택됨",
     addSelected: "선택 항목 추가",
-    removeSelected: "선택 항목 제거"
+    removeSelected: "선택 항목 제거",
+    copy: "복사",
+    thoughts: "생각 과정",
+    showPicture: "그림",
+    showCode: "코드",
+    viewImage: "이미지 확대",
+    zoomIn: "확대",
+    zoomOut: "축소",
+    rotate: "회전",
+    previous: "이전",
+    next: "다음",
+    imageFailed: "이미지를 불러올 수 없습니다",
+    onThisPage: "이 페이지의 내용",
+    toLatest: "최신으로 이동"
   },
   names: {
     "亮色": "라이트",

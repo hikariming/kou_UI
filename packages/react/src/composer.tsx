@@ -1,9 +1,21 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { KouSelect, type KouSelectOption } from "./select.js";
 import { useKouLocale } from "./locale-context.js";
 
 export interface KouDraft {
   text: string;
   files: readonly File[];
+}
+
+/** A choice next to the send button, such as the model or how long to think */
+export interface KouComposerPicker {
+  id: string;
+  /** Name for screen readers */
+  label: string;
+  value: string;
+  /** hint and note tell people what they choose */
+  options: readonly KouSelectOption[];
+  onChange: (next: string) => void;
 }
 
 export interface KouComposerProps {
@@ -21,16 +33,49 @@ export interface KouComposerProps {
   maxFiles?: number;
   /** One line, for a page where chatting is not the main thing */
   compact?: boolean;
+  /** Text in the box, when you need to set it, for example from a template. Leave out both to let the box keep it. */
+  text?: string;
+  onTextChange?: (next: string) => void;
+  /** Models, thinking effort and other choices before the send button */
+  pickers?: readonly KouComposerPicker[];
+  /** Above the text, inside the box, such as a quote or the open record */
+  header?: ReactNode;
   /** Extra controls next to the attach button */
   children?: ReactNode;
+  /** Extra controls right before the send button */
+  actions?: ReactNode;
+  /** Below the box, such as a note about mistakes */
+  footer?: ReactNode;
 }
 
 const ICON = { width: 16, height: 16, viewBox: "0 0 16 16", fill: "none", stroke: "currentColor", strokeWidth: 1.5, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true } as const;
 
-/** Message box: type, paste a screenshot, drop or pick files. Enter sends, Shift+Enter starts a new line. */
-export function KouComposer({ onSend, busy = false, onStop, placeholder, attach = true, accept, maxFiles = 10, compact = false, children }: KouComposerProps) {
+function FileTag({ file, onRemove }: { file: File; onRemove: () => void }) {
   const { t } = useKouLocale();
-  const [text, setText] = useState("");
+  const [picture, setPicture] = useState<string>();
+  useEffect(() => {
+    if (!file.type.startsWith("image/")) return;
+    const url = URL.createObjectURL(file);
+    setPicture(url);
+    return () => URL.revokeObjectURL(url);
+  }, [file]);
+  return (
+    <li className={picture ? "kou-composer-picture" : "kou-chip inline-flex items-center gap-1.5 px-2 py-0.5 text-xs"}>
+      {picture ? <img src={picture} alt={file.name} title={file.name} /> : <span className="max-w-52 truncate">{file.name}</span>}
+      <button type="button" aria-label={t("removeFile", { name: file.name })} className="kou-hit cursor-pointer" onClick={onRemove}>×</button>
+    </li>
+  );
+}
+
+/** Message box: type, paste a screenshot, drop or pick files. Enter sends, Shift+Enter starts a new line. */
+export function KouComposer({ onSend, busy = false, onStop, placeholder, attach = true, accept, maxFiles = 10, compact = false, text: givenText, onTextChange, pickers = [], header, children, actions, footer }: KouComposerProps) {
+  const { t } = useKouLocale();
+  const [ownText, setOwnText] = useState("");
+  const text = givenText ?? ownText;
+  const setText = (next: string) => {
+    setOwnText(next);
+    onTextChange?.(next);
+  };
   const [files, setFiles] = useState<readonly File[]>([]);
   const [over, setOver] = useState(false);
   const area = useRef<HTMLTextAreaElement>(null);
@@ -52,7 +97,7 @@ export function KouComposer({ onSend, busy = false, onStop, placeholder, attach 
     setFiles([]);
   };
 
-  return (
+  const box = (
     <form
       className="kou-composer"
       data-over={over || undefined}
@@ -76,15 +121,11 @@ export function KouComposer({ onSend, busy = false, onStop, placeholder, attach 
         add(e.dataTransfer.files);
       }}
     >
+      {header ? <div className="kou-composer-header">{header}</div> : null}
       {files.length > 0 ? (
         <ul className="kou-composer-files">
           {files.map((file, idx) => (
-            <li key={idx} className="kou-chip inline-flex items-center gap-1.5 px-2 py-0.5 text-xs">
-              <span className="max-w-52 truncate">{file.name}</span>
-              <button type="button" aria-label={t("removeFile", { name: file.name })} className="kou-hit cursor-pointer" onClick={() => setFiles(files.filter((_, n) => n !== idx))}>
-                ×
-              </button>
-            </li>
+            <FileTag key={`${file.name}-${file.lastModified}-${idx}`} file={file} onRemove={() => setFiles(files.filter((_, n) => n !== idx))} />
           ))}
         </ul>
       ) : null}
@@ -127,6 +168,11 @@ export function KouComposer({ onSend, busy = false, onStop, placeholder, attach 
           </>
         ) : null}
         {children}
+        <span className="kou-composer-gap" />
+        {pickers.map((picker) => (
+          <KouSelect key={picker.id} quiet aria-label={picker.label} title={picker.label} options={picker.options} value={picker.value} onChange={picker.onChange} className="kou-composer-picker" />
+        ))}
+        {actions}
         {busy && onStop ? (
           <button type="button" aria-label={t("stop")} title={t("stop")} className="kou-btn-secondary kou-touch kou-composer-button kou-composer-send" onClick={onStop}>
             <svg {...ICON}><rect x="4.5" y="4.5" width="7" height="7" rx="1" fill="currentColor" /></svg>
@@ -138,5 +184,12 @@ export function KouComposer({ onSend, busy = false, onStop, placeholder, attach 
         )}
       </div>
     </form>
+  );
+  if (!footer) return box;
+  return (
+    <div>
+      {box}
+      <div className="kou-composer-footer">{footer}</div>
+    </div>
   );
 }

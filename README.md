@@ -39,9 +39,9 @@ npm install @kou-ui/vue     # Vue 3.5 及以上
 </tr>
 </table>
 
-## 38 类组件，React 和 Vue 各一套
+## 43 类组件，React 和 Vue 各一套
 
-<a href="https://hikariming.github.io/kou_UI/#components/overview"><picture><source media="(prefers-color-scheme: dark)" srcset="./.github/readme/components-dark.png"><img src="./.github/readme/components-light.png" alt="38 类组件的示意图" width="100%"></picture></a>
+<a href="https://hikariming.github.io/kou_UI/#components/overview"><picture><source media="(prefers-color-scheme: dark)" srcset="./.github/readme/components-dark.png"><img src="./.github/readme/components-light.png" alt="43 类组件的示意图" width="100%"></picture></a>
 
 每个组件都有可以运行的示例，以及 React、Vue 两种代码。适配亮色、暗色和触屏，[逐个查看](https://hikariming.github.io/kou_UI/#components/overview)。
 
@@ -224,7 +224,7 @@ pnpm dev         # http://127.0.0.1:4180
 pnpm test
 ```
 
-现在是 0.0.5，接口还可能调整。想参与的话，先看[贡献指南](./CONTRIBUTING.md)。
+现在是 0.0.6，接口还可能调整。想参与的话，先看[贡献指南](./CONTRIBUTING.md)。
 
 ## License
 

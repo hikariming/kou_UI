@@ -1,6 +1,6 @@
 {
   "name": "@kou-ui/tokens",
-  "version": "0.0.5",
+  "version": "0.0.6",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -29,6 +29,10 @@
       "types": "./dist/icons/index.d.ts",
       "import": "./dist/icons/index.js"
     },
+    "./markdown": {
+      "types": "./dist/markdown.d.ts",
+      "import": "./dist/markdown.js"
+    },
     "./styles.css": "./styles/kou.css"
   },
   "files": [
@@ -51,5 +55,8 @@
     "css-variables",
     "dark-mode",
     "design-system"
-  ]
+  ],
+  "dependencies": {
+    "marked": "^18.4.4"
+  }
 }

@@ -96,7 +96,20 @@ export const ru: KouLocale = {
     available: "Доступные",
     chosen: "Выбранные",
     addSelected: "Добавить отмеченные",
-    removeSelected: "Убрать отмеченные"
+    removeSelected: "Убрать отмеченные",
+    copy: "Копировать",
+    thoughts: "Ход рассуждений",
+    showPicture: "Картинка",
+    showCode: "Код",
+    viewImage: "Увеличить изображение",
+    zoomIn: "Увеличить",
+    zoomOut: "Уменьшить",
+    rotate: "Повернуть",
+    previous: "Назад",
+    next: "Вперёд",
+    imageFailed: "Не удалось загрузить изображение",
+    onThisPage: "На этой странице",
+    toLatest: "К последним"
   },
   names: {
     "亮色": "Светлая",

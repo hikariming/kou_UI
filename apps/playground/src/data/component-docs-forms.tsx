@@ -68,6 +68,24 @@ function FormDemo() {
   );
 }
 
+const PARTS = [
+  { value: "M-1003", label: "铸件毛坯", hint: "M-1003" },
+  { value: "M-1010", label: "焊丝", hint: "M-1010" },
+  { value: "M-1024", label: "焊枪喷嘴", hint: "M-1024" },
+  { value: "M-2001", label: "密封圈", hint: "M-2001" }
+];
+
+function SearchSelectDemo() {
+  const [part, setPart] = useState("M-1010");
+  return (
+    <div className="max-w-sm">
+      <KouField label="物料">
+        <KouSelect value={part} onChange={setPart} options={PARTS} searchable />
+      </KouField>
+    </div>
+  );
+}
+
 function TabsDemo() {
   const [tab, setTab] = useState<"all" | "open" | "done">("all");
   return (
@@ -154,6 +172,13 @@ export const FORM_COMPONENT_DOCS: readonly ComponentDocSpec[] = [
 <KouCheckbox checked={notify} onChange={setNotify} label="到货后通知我" />
 <KouSwitch checked={urgent} onChange={setUrgent} label="加急" />`,
         render: () => <FormDemo />
+      },
+      {
+        id: "select-search",
+        title: "选项很多时可以搜索",
+        description: "打开后直接输入，名称和编号都能匹配。",
+        tsxCode: `<KouSelect value={part} onChange={setPart} options={parts} searchable />`,
+        render: () => <SearchSelectDemo />
       }
     ],
     props: [
@@ -164,6 +189,8 @@ export const FORM_COMPONENT_DOCS: readonly ComponentDocSpec[] = [
       { prop: "KouSelect.options", description: "选项", type: "readonly KouSelectOption[]", defaultVal: "-" },
       { prop: "KouSelectOption.hint", description: "选项右侧的灰色小字", type: "string", defaultVal: "-" },
       { prop: "KouSelect.onChange", description: "选择后调用", type: "(value: string) => void", defaultVal: "-" },
+      { prop: "KouSelect.searchable", description: "显示搜索框", type: "boolean", defaultVal: "false" },
+      { prop: "KouSelect.quiet", description: "不带边框，适合放在工具栏里", type: "boolean", defaultVal: "false" },
       { prop: "KouCheckbox.indeterminate", description: "显示为部分选中", type: "boolean", defaultVal: "false" },
       { prop: "KouSwitch.label", description: "给读屏软件的名称，不显示", type: "string", defaultVal: "-" }
     ],

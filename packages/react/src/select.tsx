@@ -7,12 +7,15 @@ import {
   type KeyboardEvent
 } from "react";
 import { KouPopup } from "./popup.js";
+import { useKouLocale } from "./locale-context.js";
 
 export interface KouSelectOption {
   value: string;
   label: string;
   /** Short grey text on the right */
   hint?: string;
+  /** Second line in the list, for what the option means */
+  note?: string;
   disabled?: boolean;
 }
 
@@ -23,36 +26,52 @@ export interface KouSelectProps
   onChange: (next: string) => void;
   /** Shown while value is an empty string */
   placeholder?: string;
+  /** Adds a search field above the list, for long lists */
+  searchable?: boolean;
+  /** Without a frame and only as wide as its text, for toolbars. Give it an aria-label. */
+  quiet?: boolean;
 }
 
 /** Drop-down list. Works with arrow keys, Home, End, Enter, Escape and typing a label. */
 export function KouSelect({
-  options,
+  options: all,
   value,
   onChange,
   placeholder,
+  searchable = false,
+  quiet = false,
   className = "",
   name,
   disabled,
   ...rest
 }: KouSelectProps) {
+  const { t } = useKouLocale();
   const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState("");
   const [active, setActive] = useState(-1);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
   const typed = useRef({ text: "", at: 0 });
   const listId = useId();
-  const selected = options.find((opt) => opt.value === value);
+  const searchRef = useRef<HTMLInputElement>(null);
+  const selected = all.find((opt) => opt.value === value);
+  const text = query.trim().toLowerCase();
+  const options = text ? all.filter((opt) => `${opt.label} ${opt.hint ?? ""} ${opt.note ?? ""}`.toLowerCase().includes(text)) : all;
 
   const show = () => {
     const current = options.findIndex((opt) => opt.value === value);
     setActive(current >= 0 ? current : options.findIndex((opt) => !opt.disabled));
     setOpen(true);
   };
+  const close = () => {
+    setOpen(false);
+    setQuery("");
+    if (searchable) triggerRef.current?.focus();
+  };
   const pick = (idx: number) => {
     const option = options[idx];
     if (!option || option.disabled) return;
-    setOpen(false);
+    close();
     if (option.value !== value) onChange(option.value);
   };
   /** Nearest enabled option from idx in one direction */
@@ -67,7 +86,12 @@ export function KouSelect({
     listRef.current?.children[active]?.scrollIntoView({ block: "nearest" });
   }, [open, active]);
 
+  useEffect(() => {
+    if (open) searchRef.current?.focus();
+  }, [open]);
+
   const onKeyDown = (e: KeyboardEvent) => {
+    if (e.nativeEvent.isComposing) return;
     if (!open) {
       if (["ArrowDown", "ArrowUp", "Enter", " "].includes(e.key)) {
         e.preventDefault();
@@ -75,14 +99,16 @@ export function KouSelect({
       }
       return;
     }
-    if (e.key === "Tab") return setOpen(false);
+    if (e.key === "Tab") return close();
+    const typing = e.target === searchRef.current;
+    if (typing && ["Home", "End", " "].includes(e.key)) return;
     if (e.key === "ArrowDown") seek(active + 1, 1);
     else if (e.key === "ArrowUp") seek(active - 1, -1);
     else if (e.key === "Home") seek(0, 1);
     else if (e.key === "End") seek(options.length - 1, -1);
     else if (e.key === "Enter" || e.key === " ") pick(active);
-    else if (e.key === "Escape") setOpen(false);
-    else if (e.key.length === 1 && !e.metaKey && !e.ctrlKey) {
+    else if (e.key === "Escape") close();
+    else if (!typing && e.key.length === 1 && !e.metaKey && !e.ctrlKey) {
       const recent = e.timeStamp - typed.current.at < 700;
       const text = ((recent ? typed.current.text : "") + e.key).toLowerCase();
       typed.current = { text, at: e.timeStamp };
@@ -94,7 +120,7 @@ export function KouSelect({
   };
 
   return (
-    <span className={`relative block ${className}`.trim()}>
+    <span className={`relative ${quiet ? "inline-flex min-w-0" : "block"} ${className}`.trim()}>
       <button
         {...rest}
         ref={triggerRef}
@@ -106,9 +132,9 @@ export function KouSelect({
         aria-activedescendant={open && active >= 0 ? `${listId}-${active}` : undefined}
         disabled={disabled}
         data-open={open || undefined}
-        onClick={() => (open ? setOpen(false) : show())}
+        onClick={() => (open ? close() : show())}
         onKeyDown={onKeyDown}
-        className="kou-input kou-control w-full pl-3 pr-2.5 flex items-center gap-2 text-left cursor-pointer"
+        className={quiet ? "kou-quiet-button kou-select-quiet" : "kou-input kou-control w-full pl-3 pr-2.5 flex items-center gap-2 text-left cursor-pointer"}
       >
         <span className="flex-1 min-w-0 truncate" style={selected ? undefined : { color: "var(--ink-3)" }}>
           {selected?.label ?? placeholder ?? ""}
@@ -119,8 +145,31 @@ export function KouSelect({
       </button>
       {name ? <input type="hidden" name={name} value={value} /> : null}
       {open ? (
-        <KouPopup anchorRef={triggerRef} onClose={() => setOpen(false)} matchWidth>
-          <ul ref={listRef} id={listId} role="listbox" className="list-none m-0 p-1 max-h-[280px] overflow-y-auto">
+        <KouPopup anchorRef={triggerRef} onClose={() => {
+          setOpen(false);
+          setQuery("");
+        }} matchWidth>
+          {searchable ? (
+            <input
+              ref={searchRef}
+              autoComplete="off"
+              role="combobox"
+              aria-expanded="true"
+              aria-controls={listId}
+              aria-activedescendant={options[active] ? `${listId}-${active}` : undefined}
+              aria-label={t("search")}
+              placeholder={t("search")}
+              value={query}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                setActive(0);
+              }}
+              onKeyDown={onKeyDown}
+              className="kou-search"
+            />
+          ) : null}
+          {options.length === 0 ? <div className="kou-no-match">{t("noMatch")}</div> : null}
+          <ul ref={listRef} id={listId} role="listbox" hidden={options.length === 0} className="list-none m-0 p-1 max-h-[280px] overflow-y-auto">
             {options.map((opt, idx) => (
               <li
                 key={opt.value}
@@ -134,7 +183,10 @@ export function KouSelect({
                 onClick={() => pick(idx)}
                 className="kou-option"
               >
-                <span className="flex-1 truncate">{opt.label}</span>
+                <span className="flex-1 min-w-0">
+                  <span className="block truncate">{opt.label}</span>
+                  {opt.note ? <span className="block text-xs font-normal" style={{ color: "var(--ink-2)" }}>{opt.note}</span> : null}
+                </span>
                 {opt.hint ? <span className="text-xs kou-tabular" style={{ color: "var(--ink-3)" }}>{opt.hint}</span> : null}
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" className="shrink-0" style={{ visibility: opt.value === value ? "visible" : "hidden", color: "var(--accent-ink)" }}>
                   <path d="M3 7.4l2.7 2.7L11 4.6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />

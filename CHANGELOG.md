@@ -2,19 +2,26 @@
 
 三个包 `@kou-ui/tokens`、`@kou-ui/react` 和 `@kou-ui/vue` 使用同一个版本号。1.0 之前接口还可能调整。
 
-## [未发布]
+## [0.0.6] - 2026-12-28
+
+这一版加入了助手对话组件、Markdown 显示和 16 个常用组件。React 版和 Vue 版改动相同，没有不兼容的改动。
 
 ### 新增
 
 - 助手对话组件，React 版和 Vue 版相同：
-  - `KouComposer` 输入框，支持粘贴截图、拖入文件和停止回答，`compact` 可以收成一行。
-  - `KouChat` 消息列表，自动跟到最新内容；往上翻看时不会被拉回底部。
-  - `KouChatMessage` 显示处理过程、出处和附件，`KouChatAction` 在助手改数据前请人确认，`KouSuggestions` 列出推荐问题。
-- 组件不含 Markdown 渲染和模型接口，由你的项目决定。
-- 12 个常用组件，React 版和 Vue 版相同：
-  - 录入：`KouNumberInput` 数字输入框，`KouTimePicker` 时间选择，`KouMultiSelect` 可搜索的多选下拉框，`KouTreeSelect` 树选择，`KouTransfer` 穿梭框。
-  - 数据：`KouTree` 树，`KouList` 列表，`KouEmpty` 空状态，`KouSkeleton` 骨架屏。
+  - `KouComposer` 输入框，支持粘贴截图、拖入文件和停止回答，`compact` 可以收成一行。`pickers` 在发送按钮前放模型、思考强度等选择；文字上方、附件按钮旁、发送按钮前和输入框下方都可以放自己的内容。
+  - `KouChat` 消息列表，自动跟到最新内容；往上翻看时不会被拉回底部，并显示“回到最新”按钮。
+  - `KouChatMessage` 显示思考过程、处理过程、出处和附件，`KouChatAction` 在助手改数据前请人确认，`KouSuggestions` 列出推荐问题。
+- `KouMarkdown`，从 `@kou-ui/react/markdown` 或 `@kou-ui/vue/markdown` 导入，不用时不会打包：
+  - 显示表格、代码、任务列表、图片和 SVG，内容可以边生成边更新。代码块可以按语言换成你自己的组件，比如流程图和公式。
+  - 内容里的 HTML 只显示成文字，危险链接会去掉。图片默认会从原地址加载，内容不可信时用 `allowImage` 限制来源。
+- `KouSelect` 新增 `searchable` 搜索和 `quiet` 无边框样式，选项新增 `note` 说明。
+- 组件不含模型接口，由你的项目决定。
+- 16 个常用组件，React 版和 Vue 版相同：
+  - 录入：`KouNumberInput` 数字输入框，`KouTimePicker` 时间选择，`KouMultiSelect` 可搜索的多选下拉框，`KouTreeSelect` 树选择，`KouTransfer` 穿梭框，`KouAutocomplete` 自动补全，`KouAnchor` 锚点导航。
+  - 数据：`KouTree` 树，`KouList` 列表，`KouEmpty` 空状态，`KouSkeleton` 骨架屏，`KouImage` 可放大的图片，`KouWatermark` 水印。
   - 反馈：`KouToastProvider` 和 `useKouToast` 轻提示，`KouTooltip` 气泡提示，`KouPopconfirm` 气泡确认。
+- `KouCopyButton` 复制按钮。
 
 ### 修复
 
@@ -92,6 +99,7 @@
 - 亮色和暗色两种模式，默认主色为橙色。
 - 选好侧边栏、内容区和主色三个颜色，其余颜色自动算出。
 
+[0.0.6]: https://github.com/hikariming/kou_UI/compare/v0.0.5...v0.0.6
 [0.0.5]: https://github.com/hikariming/kou_UI/compare/v0.0.4...v0.0.5
 [0.0.4]: https://github.com/hikariming/kou_UI/compare/v0.0.3...v0.0.4
 [0.0.3]: https://github.com/hikariming/kou_UI/compare/v0.0.2...v0.0.3

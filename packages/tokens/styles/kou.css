@@ -981,12 +981,15 @@
   display: flex;
   flex: 1 0 100%;
   flex-wrap: wrap;
+  align-items: flex-end;
   gap: 8px;
   padding: 2px 6px 6px;
   list-style: none;
 }
 
 .kou-composer-tools {
+  flex-wrap: wrap;
+  white-space: nowrap;
   display: flex;
   flex: 1 0 100%;
   align-items: center;
@@ -1006,10 +1009,6 @@
 .kou-composer-button:disabled {
   opacity: 0.45;
   cursor: not-allowed;
-}
-
-.kou-composer-send {
-  margin-left: auto;
 }
 
 /* Attach, text and send on one line */
@@ -1122,6 +1121,507 @@
 .kou-suggestion:hover {
   color: var(--ink-1);
   border-color: var(--ink-3);
+}
+
+.kou-composer-header {
+  flex: 1 0 100%;
+  min-width: 0;
+  margin-bottom: 6px;
+  padding: 2px 6px 8px;
+  font-size: 12px;
+  color: var(--ink-2);
+  border-bottom: 1px solid var(--rule);
+}
+
+.kou-composer-footer {
+  padding-top: 8px;
+  font-size: 12px;
+  color: var(--ink-3);
+  text-align: center;
+}
+
+.kou-composer-gap {
+  flex: 1;
+}
+
+/* Stays on the right when the row wraps */
+.kou-composer-send {
+  margin-left: auto;
+}
+
+.kou-composer-picker {
+  max-width: 40%;
+}
+
+.kou-composer-picture {
+  position: relative;
+}
+
+.kou-composer-picture > img {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border: 1px solid var(--rule);
+  border-radius: var(--ctrl-radius);
+}
+
+.kou-composer-picture > button {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 18px;
+  height: 18px;
+  font-size: 13px;
+  line-height: 1;
+  color: var(--vp-bg);
+  background-color: var(--ink-1);
+  border-radius: 50%;
+}
+
+.kou-composer[data-compact] .kou-composer-gap {
+  display: none;
+}
+
+.kou-composer[data-compact] .kou-composer-picker {
+  order: 1;
+  align-self: center;
+}
+
+.kou-quiet-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 3px 6px;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--ink-2);
+  border-radius: var(--chip-radius);
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.kou-quiet-button:is(:hover, [data-open]):not(:disabled) {
+  color: var(--ink-1);
+  background-color: var(--vp-hover);
+}
+
+.kou-select-quiet {
+  height: 32px;
+  padding: 0 6px 0 8px;
+  border-radius: var(--ctrl-radius);
+}
+
+.kou-chat-frame {
+  position: relative;
+  height: 100%;
+  min-height: 0;
+}
+
+.kou-chat-latest {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background-color: var(--vp-raised);
+  border-radius: 50%;
+  box-shadow: var(--shadow-pop);
+  transform: translateX(-50%);
+  cursor: pointer;
+}
+
+.kou-chat-thoughts {
+  margin: 6px 0 2px;
+  padding-left: 12px;
+  white-space: pre-line;
+  border-left: 1px solid var(--rule-strong);
+}
+
+.kou-chat-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin-left: -6px;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.kou-chat-foot > span {
+  padding-left: 6px;
+}
+
+.kou-chat-picture > img {
+  max-height: 180px;
+}
+
+/* ==========================================================================
+   Markdown: rules and spacing instead of boxes
+   ========================================================================== */
+.kou-md {
+  font-size: 13px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+.kou-md > * + *,
+.kou-md :is(li, blockquote, li > div) > * + :is(p, ul, ol, blockquote, .kou-md-code, .kou-md-table) {
+  margin-top: 12px;
+}
+
+.kou-md :is(h3, h4, h5, h6) {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.kou-md > * + :is(h3, h4, h5, h6) {
+  margin-top: 20px;
+}
+
+.kou-md [data-level="1"] {
+  font-size: 17px;
+}
+
+.kou-md [data-level="2"] {
+  font-size: 15px;
+}
+
+.kou-md :is(ul, ol) {
+  padding-left: 22px;
+}
+
+.kou-md ul {
+  list-style: disc;
+}
+
+.kou-md ol {
+  list-style: decimal;
+}
+
+.kou-md li + li {
+  margin-top: 4px;
+}
+
+.kou-md li > :is(ul, ol) {
+  margin-top: 4px !important;
+}
+
+.kou-md li::marker {
+  color: var(--ink-3);
+}
+
+.kou-md li[data-task] {
+  display: flex;
+  gap: 8px;
+  margin-left: -22px;
+}
+
+.kou-md li[data-task] > .kou-checkbox {
+  margin-top: 3px;
+  opacity: 1;
+}
+
+.kou-md a {
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 3px;
+}
+
+.kou-md a:hover {
+  text-decoration-color: currentColor;
+}
+
+.kou-md blockquote {
+  padding-left: 14px;
+  color: var(--ink-2);
+  border-left: 2px solid var(--rule-strong);
+}
+
+.kou-md hr {
+  margin: 20px 0;
+  border: 0;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.kou-md :is(p, li, td, th, h3, h4, h5, h6) code {
+  padding: 1px 5px;
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  background-color: var(--vp-hover);
+  border-radius: var(--chip-radius);
+}
+
+.kou-md-code {
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: var(--ctrl-radius);
+}
+
+.kou-md-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 34px;
+  padding: 3px 6px 3px 12px;
+  font-size: 12px;
+  color: var(--ink-3);
+  border-bottom: 1px solid var(--rule);
+}
+
+.kou-md-bar > .kou-segment {
+  margin-left: -8px;
+}
+
+.kou-md-bar > .kou-segment > button {
+  padding: 1px 8px;
+  font-size: 12px;
+}
+
+.kou-md-code pre {
+  max-height: 420px;
+  margin: 0;
+  padding: 12px;
+  overflow: auto;
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.65;
+  overflow-wrap: normal;
+  background-color: var(--vp-well);
+}
+
+/* Drawings are made for white paper, in dark mode too */
+.kou-md-svg {
+  padding: 16px;
+  text-align: center;
+  background-color: #ffffff;
+}
+
+.kou-md-svg > .kou-image > img {
+  width: 480px;
+  max-height: 360px;
+  object-fit: contain;
+}
+
+.kou-md-table {
+  overflow-x: auto;
+}
+
+.kou-md-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.kou-md-table :is(th, td) {
+  min-width: 72px;
+  padding: 7px 12px 7px 0;
+  text-align: left;
+  border-bottom: 1px solid var(--rule);
+}
+
+.kou-md-table th {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-2);
+  border-bottom-color: var(--rule-strong);
+}
+
+.kou-md-table :is(th, td):last-child {
+  padding-right: 0;
+}
+
+.kou-md-source {
+  min-width: 16px;
+  height: 16px;
+  margin: 0 2px;
+  padding: 0 4px;
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--accent-ink);
+  background-color: var(--accent-soft);
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   Pictures
+   ========================================================================== */
+.kou-image {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  vertical-align: top;
+  border-radius: var(--ctrl-radius);
+}
+
+button.kou-image {
+  cursor: zoom-in;
+}
+
+.kou-image > img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+}
+
+/* An SVG with only a viewBox has no width of its own */
+.kou-image > img[data-sizeless] {
+  width: 300px;
+}
+
+.kou-image[style*="height"] > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.kou-image-failed {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 120px;
+  max-width: 100%;
+  padding: 16px;
+  font-size: 12px;
+  color: var(--ink-3);
+  background-color: var(--vp-well);
+  border: 1px dashed var(--rule-strong);
+  border-radius: var(--ctrl-radius);
+}
+
+.kou-viewer {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  color: #f2f3f5;
+  background: transparent;
+  border: 0;
+}
+
+.kou-viewer::backdrop {
+  background-color: rgba(9, 10, 14, 0.88);
+}
+
+.kou-viewer-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 32px 24px 88px;
+}
+
+.kou-viewer-stage > img {
+  min-width: min(320px, 80vw);
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  background-color: #ffffff;
+  transition: transform 0.16s ease;
+  touch-action: none;
+}
+
+.kou-viewer-stage > img[data-zoomed] {
+  cursor: grab;
+}
+
+.kou-viewer-stage > img[data-zoomed]:active {
+  cursor: grabbing;
+  transition: none;
+}
+
+.kou-viewer-bar {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  font-size: 13px;
+  white-space: nowrap;
+  background-color: #1d1f24;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--panel-radius);
+  transform: translateX(-50%);
+}
+
+.kou-viewer-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--ctrl-radius);
+  cursor: pointer;
+}
+
+.kou-viewer-button:hover:not(:disabled) {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.kou-viewer-button:focus-visible {
+  outline-color: #f2f3f5 !important;
+  outline-offset: -2px !important;
+}
+
+.kou-viewer-button:disabled {
+  opacity: 0.4;
+}
+
+.kou-anchor {
+  display: flex;
+  flex-direction: column;
+  font-size: 12px;
+  line-height: 20px;
+  border-left: 1px solid var(--rule);
+}
+
+.kou-anchor > button {
+  margin-left: -1px;
+  padding: 4px 12px;
+  color: var(--ink-2);
+  text-align: left;
+  border-left: 1px solid transparent;
+  cursor: pointer;
+}
+
+.kou-anchor > button[data-level="2"] {
+  padding-left: 26px;
+}
+
+.kou-anchor > button:hover {
+  color: var(--ink-1);
+}
+
+.kou-anchor > button[aria-current] {
+  font-weight: 600;
+  color: var(--ink-1);
+  border-left-color: var(--accent-ink);
+}
+
+.kou-watermark {
+  position: relative;
+}
+
+.kou-watermark > div:last-child {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  background-color: var(--ink-1);
+  pointer-events: none;
 }
 
 /* ==========================================================================
@@ -1883,5 +2383,22 @@ button.kou-list-body:focus-visible {
 
   .kou-time-column ul {
     height: 220px;
+  }
+
+  .kou-select-quiet {
+    height: 44px;
+  }
+
+  .kou-composer-picker {
+    max-width: 34%;
+  }
+
+  .kou-viewer-button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .kou-anchor > button {
+    padding-block: 12px;
   }
 }

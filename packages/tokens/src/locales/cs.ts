@@ -96,7 +96,20 @@ export const cs: KouLocale = {
     available: "Dostupné",
     chosen: "Vybrané",
     addSelected: "Přidat označené",
-    removeSelected: "Odebrat označené"
+    removeSelected: "Odebrat označené",
+    copy: "Kopírovat",
+    thoughts: "Postup uvažování",
+    showPicture: "Obrázek",
+    showCode: "Kód",
+    viewImage: "Zvětšit obrázek",
+    zoomIn: "Přiblížit",
+    zoomOut: "Oddálit",
+    rotate: "Otočit",
+    previous: "Předchozí",
+    next: "Další",
+    imageFailed: "Obrázek se nepodařilo načíst",
+    onThisPage: "Na této stránce",
+    toLatest: "Přejít na nejnovější"
   },
   names: {
     "亮色": "Světlý",

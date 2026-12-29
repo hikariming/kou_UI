@@ -96,7 +96,20 @@ export const fr: KouLocale = {
     available: "Disponibles",
     chosen: "Choisis",
     addSelected: "Ajouter la sélection",
-    removeSelected: "Retirer la sélection"
+    removeSelected: "Retirer la sélection",
+    copy: "Copier",
+    thoughts: "Raisonnement",
+    showPicture: "Image",
+    showCode: "Code",
+    viewImage: "Agrandir l’image",
+    zoomIn: "Agrandir",
+    zoomOut: "Réduire",
+    rotate: "Pivoter",
+    previous: "Précédent",
+    next: "Suivant",
+    imageFailed: "Impossible de charger l’image",
+    onThisPage: "Sur cette page",
+    toLatest: "Aller au plus récent"
   },
   names: {
     "亮色": "Clair",
